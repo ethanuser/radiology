@@ -22,12 +22,25 @@ correlations (e.g. faster AI -> earlier capability AND larger new-application de
 """
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import numpy as np
 from scipy import stats
 
 FACTORS = ("z_ai", "z_reg", "z_dem")
+
+# Calibrated inputs fitted to data/ by model/calibrate.py (market history, adoption timing, AI-regime weights)
+_CAL_PATH = Path(__file__).with_name("calibration.json")
+if _CAL_PATH.exists():
+    CAL = json.loads(_CAL_PATH.read_text())
+else:  # placeholder so `python -m model.calibrate` can import the model and write the real file; run_model.py refuses
+    CAL = {"inputs_hash": "missing",  # to run on it (hash check) and tests/test_model.py fails
+           "market": {"table": {k: [0.0, 0.1] for k in ("lam", "b_down", "b_up", "adj2026", "ratio2026", "beta")}},
+           "regimes": {"weights": [0.25, 0.25, 0.25, 0.25], "trend_share_of_moderate": 0.75},
+           "adoption": {"ahalf_median": 4.0, "ahalf_sigma": 0.3, "awidth": [1.0, 3.0]}}
+MARKET = {k: np.asarray(v) for k, v in CAL["market"]["table"].items()}
 
 
 @dataclass
@@ -64,6 +77,8 @@ class Param:
             return stats.beta(a["a"], a["b"]).ppf(u)
         if d == "ai_mixture":
             return ai_multiplier(u)
+        if d == "market":
+            return u  # quantile of the posterior table; model/sampling.py looks up the whole row
         raise ValueError(d)
 
     def summary(self) -> str:
@@ -84,11 +99,19 @@ class Param:
             m = a["a"] / (a["a"] + a["b"])
             return f"Beta({a['a']:g}, {a['b']:g}) [mean {m:.2f}]"
         if d == "ai_mixture":
-            return ("Regime mixture: 15% stall (M 1.6-3.0), 55% trend (lognormal, median 1, σ_log 0.25), "
-                    "18% fast (M 0.40-0.65), 12% transformative (M 0.25-0.45, task ceilings lifted)")
+            w = [f"{100 * x:.0f}%" for x in REGIME_WEIGHTS]
+            return (f"Regime mixture: {w[0]} stall (M 1.6-3.0), {w[1]} trend (lognormal, median 1, σ_log 0.25), "
+                    f"{w[2]} fast (M 0.40-0.65), {w[3]} transformative (M 0.25-0.45, task ceilings lifted)")
+        if d == "market":
+            q = lambda k: "/".join(f"{np.percentile(MARKET[k], p):.2f}" for p in (10, 50, 90))  # noqa: E731
+            return (f"Joint draw from the fitted market history ({len(MARKET['lam'])} posterior rows): speed {q('lam')}, "
+                    f"shortage-side limit {q('b_down')}, surplus-side limit {q('b_up')}, 2026 supply ÷ demand {q('ratio2026')}, "
+                    f"2026 adjustment state {q('adj2026')} (P10/P50/P90)")
         return d
 
     def quantiles(self, qs=(0.1, 0.5, 0.9)) -> list:
+        if self.dist == "market":  # rows are ordered by the surplus-side limit; report that
+            return [float(np.percentile(MARKET["b_up"], 100 * q)) for q in qs]
         # sorted so P10 <= P50 <= P90 even for decreasing transforms (e.g. AI-speed quantile -> timeline multiplier)
         return sorted(float(self.ppf(np.array([q]))[0]) for q in qs)
 
@@ -99,9 +122,12 @@ class Param:
 # Loosely informed by METR time-horizon trends and AI 2027 (fast tail) and by superforecaster scepticism
 # in the XPT tournament (slow tail). This is NOT a medical forecast; it only scales capability arrival dates.
 # -------------------------------------------------------------------------------------------------------------
-# Regime weights (subjective). Quantile u = Phi(z_ai) of the AI-speed factor selects the regime:
-#   [0, 0.15) stall | [0.15, 0.70) trend | [0.70, 0.88) fast | [0.88, 1] transformative
-REGIME_CUTS = (0.15, 0.70, 0.88)
+# Regime weights from the Longitudinal Expert AI Panel's latest wave (data/ai_forecasts.csv, model/calibrate.py): experts'
+# and superforecasters' probabilities of slow / moderate / rapid AI progress by 2030, averaged, with slow -> stall,
+# rapid -> transformative and moderate split 55:18 between trend and fast (a judgment). Through v1.7 the weights were a
+# judgment, 15/55/18/12. Quantile u = Phi(z_ai) of the AI-speed factor selects the regime.
+REGIME_WEIGHTS = tuple(CAL["regimes"]["weights"])
+REGIME_CUTS = tuple(float(x) for x in np.cumsum(REGIME_WEIGHTS)[:3])
 REGIME_NAMES = ("Stall", "Trend", "Fast", "Transformative")
 
 # In the transformative branch, AI eventually performs nearly all radiologist cognitive work and the
@@ -158,10 +184,9 @@ PARAMS: list[Param] = [
       "+25% (CT) by 2055. Older health-system data show faster CT growth (3.7-5.2%/yr, 2013-16) and ED CT per Medicare "
       "beneficiary nearly doubled 2013-2023. Each end of the trend range is a single modality (CT up, nuclear medicine down), "
       "so a work-weighted claims-based figure is lower than CT's. Version 1.5 centred per-person growth at 0.6%/yr (σ 0.7). The "
-      "history test (model/history.py) needs radiologist work per person to have grown about 2.2%/yr in 2022-2026 (80%: "
-      "1.1-2.9; about 1.8%/yr after removing complexity growth) to explain today's shortage, but that estimate is barely "
-      "narrower than the range it started from, shares sources with the claims-based view, and is about 0.5 points lower "
-      "without the market adjustment. The centre, 1.2%/yr, halfway between, is therefore a judgment informed by both. The "
+      "market history fit (model/market_fit.py, §6.3) estimates radiologist work per person in 2022-2026 (its fitted rate "
+      "is in §4.1), but that estimate is barely narrower than the range it started from and shares sources with the "
+      "claims-based view. The centre, 1.2%/yr, halfway between, is therefore a judgment informed by both. The "
       "spread is 1.5 times v1.5's, a width that tied with 1.0 on the fitting episodes and did better on the held-out ones (wider "
       "still did better there, but choosing on held-out years would leak). Growth decays toward ~0.2%/yr. The 'imaging restraint' prior set "
       "(near claims-based trends) and 'imaging growth' (the history estimate) bracket it.",
@@ -182,24 +207,16 @@ PARAMS: list[Param] = [
       "triangular", dict(lo=0.0, mode=0.04, hi=0.15), "share", "S"),
     P("alt_mid", "demand", "Midpoint year of alternative-diagnostic substitution",
       "uniform", dict(lo=2035, hi=2055), "year", "S"),
-    P("ratio0", "demand", "Supply ÷ demand for radiologist FTEs in 2026 (current shortage)",
-      "triangular", dict(lo=0.88, mode=0.945, hi=0.99), "ratio", "S",
-      ["rula_2026", "zamani_2026", "parikh_2026", "doximity_2026", "nrmp_2026", "dibble_2025"],
-      "No measured national figure exists; this is a judgment from indirect signals. HRSA projects radiology at ≈90% adequacy "
-      "in 2038 (a projection, not today's gap), and the Neiman Institute calls the shortage 'fairly static'. Compensation rose "
-      "6.6% in a year and DR positions keep expanding. Average exams read per radiologist-day were flat 2018-2024 (+0.6%) but the busiest quartile read 31% "
-      "more, and practice turnover rose from 5.3% to 8.5% (2013-2022): a real but uneven, moderate shortage. The history "
-      "reconstruction (model/history.py), which fits the documented job market since 1995, puts 2026 at 0.95 (80%: 0.92-0.98) "
-      "with the market adjustment and 0.88 without it, and its 2022-2025 episode was coded from some of the same signals. "
-      "v1.5's judgment was Triangular(0.85, 0.93, 0.99); this prior is one judgment informed by that model-dependent "
-      "reconstruction, not an independent second estimate."),
 
     # ======================================= 2. AI CAPABILITY & ASSISTIVE PRODUCTIVITY =========================
     P("ai_u", "ai_capability", "AI progress speed (quantile → timeline multiplier M)",
       "ai_mixture", {}, "multiplier", "S", ["metr_2025", "metr_2026", "ai2027", "grace_2025", "leap_2025", "karger_2023"],
-      "Loose guidance only; M multiplies the years from 2026 until each capability arrives. AI researchers put 50% odds on "
-      "machines outperforming humans at every task by 2047 but on full automation of occupations only by 2116; expert "
-      "panels put far lower odds on near-term transformative AI than lab leaders. Fast + transformative = 30% of worlds.",
+      "M multiplies the years from 2026 until each capability arrives. Regime weights come from the Longitudinal Expert AI "
+      "Panel (wave 6, February-March 2026): experts and superforecasters gave slow, moderate and rapid AI progress by 2030 "
+      "about 26%, 53% and 21% on average, where rapid means AI better than any human software engineer and compressing years "
+      "of research into days. Slow maps to stall, rapid to transformative, and moderate is split 55:18 between trend and fast "
+      "(judgment). AI-lab leaders and the AI Futures Project expect much faster progress; earlier superforecaster waves "
+      "slower (prior sets in §8.4).",
       {"z_ai": 1.0}),
     P("cap_draft_T0", "ai_capability", "Midpoint year: reliable draft reports & automated measurements (M=1)",
       "normal", dict(mu=2028.0, sd=1.5), "year", "A", ["huang_2025", "hong_2025", "tanno_2025", "aidoc_2026", "langlotz_2025"],
@@ -269,34 +286,49 @@ PARAMS: list[Param] = [
     P("w3", "autonomy", "Tier 3 share: complex diagnostic CT/MR/US/NM",
       "triangular", dict(lo=0.35, mode=0.47, hi=0.57), "share", "S", [], "", {"z_ai": 0.2}),
     P("tcap1_T0", "autonomy", "Tier 1 technical capability year (not AI-speed scaled)",
-      "normal", dict(mu=2025, sd=1.0), "year", "A", ["oxipit_2022"],
-      "An autonomous normal-chest-radiograph product received EU CE Class IIb marking in 2022."),
+      "normal", dict(mu=2022.5, sd=0.5), "year", "A", ["oxipit_2022"],
+      "An autonomous normal-chest-radiograph product received EU CE Class IIb marking in 2022, so tier-1 capability is dated "
+      "2022-2023 (v2.0; v1.9 centred it on 2025 to keep its thin-tailed lags consistent with no U.S. authorization yet)."),
     P("tcap2_T0", "autonomy", "Tier 2 technical capability year (M=1)", "normal", dict(mu=2031, sd=3.0), "year", "S"),
     P("tcap3_T0", "autonomy", "Tier 3 technical capability year (M=1)", "normal", dict(mu=2040, sd=5.0), "year", "S"),
     P("tcap4_T0", "autonomy", "Tier 4 (residual hardest work) capability year (M=1)", "normal", dict(mu=2052, sd=8.0), "year", "S"),
     P("lval", "regulation", "Clinical-validation lag (prospective, multi-site) after capability; tier-1 median",
-      "lognormal", dict(median=2.5, sigma=0.4), "years", "A", ["gommers_2026", "lang_2023", "chouffani_2024"],
+      "lognormal", dict(median=2.5, sigma=0.6), "years", "A", ["gommers_2026", "lang_2023", "chouffani_2024"],
       "MASAI randomised from April 2021; its interval-cancer endpoint was published in January 2026 (~5 years). 43% of "
       "FDA-authorised AI devices had no published clinical validation and only 4% had randomised trials. "
-      "Tiers 2-4 multiply by 1.2/1.5/1.8.",
-      {"z_reg": 0.3, "z_ai": -0.3}),
+      "Tiers 2-4 multiply by 1.2/1.5/1.8. v2.0: heavier tail (sigma 0.6, was 0.4) and no loading on AI progress (see lfda).",
+      {"z_reg": 0.3}),
     P("lfda", "regulation", "FDA authorization lag for autonomous claims; tier-2 median",
-      "lognormal", dict(median=2.0, sigma=0.5), "years", "A",
+      "lognormal", dict(median=2.0, sigma=0.8), "years", "A",
       ["fda_ai_2026", "fda_draft_2025", "aidoc_2026", "deephealth_2026", "abramoff_2018"],
       "As of October 2026 no autonomous radiology read is FDA-authorized; generative report drafting has reached FDA "
       "Breakthrough designation (2026) and one 510(k) report-generating tool keeps the radiologist in control; FDA's AI "
-      "lifecycle guidance remains a draft. IDx-DR (2018) is the main autonomous precedent. Tier multipliers 0.75/1.0/1.5/2.0.",
-      {"z_reg": 0.7, "z_ai": -0.3}),
+      "lifecycle guidance remains a draft. IDx-DR (2018) is the main autonomous precedent. Tier multipliers 0.75/1.0/1.5/2.0. "
+      "v2.0: four years after European marking of an autonomous normal-radiograph product the U.S. pathway is still closed, so "
+      "the lag distributions get heavier tails (sigma 0.8, was 0.5). Their loading on AI progress is removed: with it, the "
+      "fact that no autonomous read is authorized yet counted as evidence against fast general AI progress (it cut the "
+      "transformative share from 20% to 12% once tier 1 was dated 2022), when it is evidence about regulatory friction; the "
+      "transformative branch already shortens institutional lags structurally (TAI_LAG_MULT).",
+      {"z_reg": 0.7}),
     P("lpay", "regulation", "Liability + reimbursement + scope-of-practice acceptance lag; tier-2 median",
-      "lognormal", dict(median=4.0, sigma=0.6), "years", "A", ["abramoff_2018", "bernstein_2025", "mello_2024", "cms_pfs_2026"],
+      "lognormal", dict(median=4.0, sigma=0.9), "years", "A", ["abramoff_2018", "bernstein_2025", "mello_2024", "cms_pfs_2026"],
       "Autonomous retinal AI: FDA 2018 → Category I CPT 92229 in 2021. Mock jurors penalize radiologists who disagree with AI. "
-      "Medicare professional-component billing presumes physician interpretation. Tier multipliers 0.75/1.0/1.4/1.8.",
-      {"z_reg": 0.7, "z_ai": -0.3}),
+      "Medicare professional-component billing presumes physician interpretation. Tier multipliers 0.75/1.0/1.4/1.8. "
+      "v2.0: heavier tail (sigma 0.9, was 0.6) and no loading on AI progress (see lfda).",
+      {"z_reg": 0.7}),
     P("ahalf", "regulation", "Hospital adoption: years from 'ready' to half of eventual uptake",
-      "lognormal", dict(median=5.5, sigma=0.35), "years", "A", ["adler_milstein_2017", "lehman_2015", "wu_2024"],
-      "Hospital EHR adoption passed 50% about four years after the 2009 HITECH subsidies; reimbursed mammography CAD diffused within ≈4-6 years.",
+      "lognormal", dict(median=round(CAL["adoption"]["ahalf_median"], 2), sigma=round(CAL["adoption"]["ahalf_sigma"], 3)),
+      "years", "A", ["onc_2016", "fenton_2013", "rao_2010", "itn_dbt_2018", "nasem_2005", "lehman_2015"],
+      "Fitted to four U.S. precedents timed from the date each was permitted and paid for (model/diffusion.py): mammography "
+      "CAD from Medicare payment (2001), hospital EHRs from the HITECH subsidies (2009), breast tomosynthesis from its CPT code "
+      "(2015) and digital mammography from its payment codes (2002) reached half of eventual uptake after 3.9, 3.8, 3.5 and "
+      "7.1 years. Median and spread are those of the four, widened for the small sample. Unlike them, AI-first reading takes "
+      "billable work from the radiologists who would adopt it; that conflict is meant to sit in the payment and liability "
+      "lag, which ends before this clock starts. Through v1.7: median 5.5 years by judgment.",
       {"z_reg": 0.4, "z_ai": -0.2}),
-    P("awidth", "regulation", "Autonomy adoption S-curve width", "uniform", dict(lo=1.5, hi=3.5), "years", "S"),
+    P("awidth", "regulation", "Autonomy adoption S-curve width", "uniform",
+      dict(lo=round(CAL["adoption"]["awidth"][0], 2), hi=round(CAL["adoption"]["awidth"][1], 2)), "years", "A",
+      ["onc_2016", "fenton_2013", "itn_dbt_2018", "nasem_2005"], "Range of the shapes fitted to the same four precedents."),
     P("amax1", "regulation", "Eventual uptake of tier-1 autonomy (share of eligible work)", "beta", dict(a=17, b=3), "share", "S",
       [], "", {"z_reg": -0.4, "z_ai": 0.3}),
     P("amax2", "regulation", "Eventual uptake of tier-2 autonomy", "beta", dict(a=14, b=6), "share", "S", [], "",
@@ -307,8 +339,9 @@ PARAMS: list[Param] = [
       {"z_reg": -0.4, "z_ai": 0.3}),
     P("f_sub", "regulation", "Share of interpretation+drafting time actually removed per AI-first/autonomous study",
       "uniform", dict(lo=0.60, hi=0.95), "share", "S", ["agarwal_2023", "tanno_2025"],
-      "Residual human time: sampling QA, sign-off, escalations, liability review. Clinically significant errors still "
-      "appeared in 22.8% of AI-only versus 14.0% of human-only chest-radiograph reports in a 2025 evaluation.", {"z_ai": 0.3}),
+      "Residual human time: sampling QA, sign-off, escalations, liability review. In a 2025 expert evaluation of outpatient "
+      "chest radiographs, clinically significant errors appeared only in the AI report in 22.8% of cases, only in the "
+      "radiologist's report in 14.0%, and in both in 24.8%.", {"z_ai": 0.3}),
 
     # ======================================= 4. JEVONS / REBOUND ================================================
     P("pc_share", "jevons", "Professional (interpretation) share of the all-in price of an imaging exam",
@@ -356,7 +389,7 @@ PARAMS: list[Param] = [
       {"z_dem": -0.4}),
     P("scope_max", "jevons", "Reads shifting to non-radiologists with AI support by 2066",
       "triangular", dict(lo=0.0, mode=0.03, hi=0.10), "share", "S"),
-    P("nt_max", "jevons", "New radiologist tasks created alongside AI (reinstatement), share of 2026 FTE",
+    P("nt_max", "jevons", "New radiologist tasks created alongside AI (reinstatement), share of baseline work",
       "triangular", dict(lo=0.0, mode=0.04, hi=0.12), "share", "S", ["acemoglu_restrepo_2019", "autor_2024", "kwee_2025"],
       "e.g. AI governance roles, theranostics, quantitative-imaging consults, multidisciplinary precision-medicine work.",
       {"z_ai": 0.3}),
@@ -385,28 +418,21 @@ PARAMS: list[Param] = [
       ["sharafinski_2016"]),
     P("fear", "supply", "Applicant deterrence from visible AI progress (max fill-rate loss)",
       "uniform", dict(lo=0.0, hi=0.08), "share", "A", ["nrmp_2026", "reeder_2022"],
-      "DR PGY-1 applicants fell 14% over 2023-2026 even as positions hit records and still filled 97.6%. In a 32-school "
+      "DR PGY-1 applicants fell 14% over 2023-2026 even as positions hit records and 98% of them still filled. In a 32-school "
       "survey, radiology's first-choice share fell from 21.4% to 17.7% when students considered AI."),
     P("fte_drift", "supply", "Drift in FTE per radiologist (part-time, generational preferences)",
       "normal", dict(mu=-0.10, sd=0.15), "%/yr", "S"),
 
     # ======================================= 6. MARKET ADJUSTMENT ==============================================
-    P("adj_speed", "market", "Market adjustment speed: share of the remaining shortage or surplus closed each year",
-      "normal", dict(mu=0.44, sd=0.18, lo=0.0, hi=0.6), "per year", "S", ["sunshine_2007", "levin_2011", "bhargavan_2009"],
-      "A truncated normal matching the 10th, 50th and 90th percentiles of the history test's fit to the documented job market of "
-      "1995-2013 (0.20, 0.40, 0.55, under a 0-0.6 prior). History disfavours slow adjustment (below about 0.2 per year) but with a wider prior allows up to about 0.7, so "
-      "the cut at 0.6 is a judgment. With it, the held-out "
-      "2015-2025 episodes are predicted far better than without. The radiology job market has repeatedly self-corrected "
-      "within a few years, faster than the training pipeline allows: work moved to non-radiologists while radiologists were "
-      "scarce (their imaging grew twice as fast in 1998-2005), and radiologists' output per FTE rose 70% in 1992-2007 as PACS "
-      "and teleradiology spread. The reverse flows during surpluses are assumed, not observed directly."),
-    P("adj_max", "market", "Largest cumulative market adjustment (share of radiologist work that can shift)",
-      "normal", dict(mu=0.215, sd=0.105, lo=0.0, hi=0.3), "share", "S", ["levin_2011"],
-      "A truncated normal matching the 10th, 50th and 90th percentiles of the history test's fit to 1995-2013 (0.08, 0.19, 0.28, "
-      "under a 0-0.3 prior). History disfavours a weak "
-      "adjustment (about 10% of the weight below 0.08, against a prior share of 27%) but cannot bound it from above, because past "
-      "imbalances never exceeded about 10-15%; the cut at 0.3 is a judgment. Beyond the limit, imbalances are not absorbed: "
-      "AI-driven changes larger than the historical swings still show up as shortage or surplus."),
+    P("market_u", "market", "Market history: speed, shortage- and surplus-side limits, today's balance and adjustment state",
+      "market", {}, "surplus-side limit, log", "A",
+      ["meghea_2005", "soni_2010", "sunshine_2007", "sunshine_2008", "bluth_2012", "bender_2019", "doximity_2026", "maitino_2003"],
+      "Each future draws one row of a posterior sample from model/market_fit.py, which fits radiology's job market in 1995-2026 "
+      "to measured indicators (job listings per seeker, desired workload, job advertisements, hires per graduate, relative pay; "
+      "data/market_indicators.csv). Drawing whole rows keeps the parameters' correlations. History bounds both limits only "
+      "from below (about 0.1); the surplus-side limit is capped at ln 1.5, the most radiologists' work could grow if every "
+      "imaging study non-radiologists read moved to them (1993-1999 Medicare volumes). The shortage-side limit's cap of 0.5 "
+      "is a judgment."),
 ]
 
 PARAM_INDEX = {p.name: p for p in PARAMS}
@@ -445,7 +471,7 @@ SHORT = {
     "dem_rate": "Demographic growth", "dem_late": "Late demographic slowdown", "util_g0": "Per-capita imaging growth (now)",
     "util_ginf": "Per-capita imaging growth (long run)", "util_half": "Utilization convergence speed",
     "cmplx_g0": "Work-per-exam growth", "alt_max": "Alternative diagnostics", "alt_mid": "Alt. diagnostics timing",
-    "ratio0": "Today's shortage (2026 S/D)", "ai_u": "AI progress speed / regime", "cap_draft_T0": "Drafting-AI arrival",
+    "ratio0": "Today's shortage (2026 S/D)", "market_u": "Market history draw", "ai_u": "AI progress speed / regime", "cap_draft_T0": "Drafting-AI arrival",
     "cap_admin_T0": "Admin-AI arrival", "cap_interp_T0": "Interpretation-assist arrival",
     "cap_consult_T0": "Consultation-AI arrival", "cap_proc_T0": "Procedural automation arrival",
     "cap_width": "Capability S-curve width", "m_interp": "Ceiling: interpretation savings",
@@ -466,7 +492,18 @@ SHORT = {
     "nt_max": "New radiologist tasks", "attr_mult": "Attrition rate", "slot_g": "Residency slot growth",
     "resid_gamma": "Residency responsiveness", "fill_kappa": "Applicant flight if oversupplied",
     "resid_lag": "Pipeline reaction lag", "fear": "AI deterrence of applicants", "fte_drift": "FTE-per-radiologist drift",
-    "adj_speed": "Market adjustment speed", "adj_max": "Market adjustment limit",
+    "adj_speed": "Market adjustment speed", "adj_max": "Shortage-side adjustment limit",
+    "adj_max_up": "Surplus-side adjustment limit", "adj0": "Adjustment state in 2026",
     "s_interp": "Task share: interpretation", "s_draft": "Task share: drafting", "s_consult": "Task share: consultation",
     "s_admin": "Task share: administration", "s_proc": "Task share: procedures",
+}
+
+
+# Inputs that are not sampled directly but come with a market_u row (model/sampling.py); listed for sensitivity tables
+DERIVED = {
+    "ratio0": ("Supply ÷ demand for radiologist FTEs in 2026 (from the market fit)", "A"),
+    "adj_speed": ("Market adjustment speed (from the market fit)", "A"),
+    "adj_max": ("Shortage-side adjustment limit (from the market fit)", "A"),
+    "adj_max_up": ("Surplus-side adjustment limit (from the market fit, capped at ln 1.5)", "A"),
+    "adj0": ("Market adjustment state in 2026 (from the market fit)", "A"),
 }

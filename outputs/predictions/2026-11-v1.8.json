@@ -1,0 +1,35 @@
+{
+  "release": "2026-11-v1.8",
+  "predictions": [
+    {
+      "id": "fda_tier1_2029",
+      "check": "By 31 Dec 2029",
+      "event": "FDA authorizes a device that finalizes some normal chest radiographs without radiologist review",
+      "resolution": "FDA device database (510(k)/De Novo/PMA) decision summary states autonomous reporting without radiologist review",
+      "p": 0.6431437590284094
+    },
+    {
+      "id": "paid_tier1_2032",
+      "check": "By 31 Dec 2032",
+      "event": "Medicare pays separately for such autonomous reads",
+      "resolution": "A national Medicare payment rate (physician fee schedule or OPPS) for autonomous AI interpretation, not contractor pricing",
+      "p": 0.5471617355946712
+    },
+    {
+      "id": "positions_2030",
+      "check": "2030 Match",
+      "event": "Diagnostic-radiology residency positions offered in the Main Match (2026: 1,241)",
+      "resolution": "NRMP Main Residency Match Results and Data, Table 2, positions offered: Radiology-Diagnostic PGY-1 plus PGY-2 plus Radiology-Nuclear Medicine (156 + 1,083 + 2 = 1,241 in 2026); reserved (R) positions and positions filled after the Match are not counted",
+      "p50": 1332.0866124265995,
+      "p10": 1278.522463779741,
+      "p90": 1387.8728932310923,
+      "q": {
+        "5": 1263.3199441702095,
+        "25": 1303.6417404502795,
+        "50": 1332.0866124265995,
+        "75": 1361.2696822099847,
+        "95": 1403.3090650858694
+      }
+    }
+  ]
+}

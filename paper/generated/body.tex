@@ -1,0 +1,1696 @@
+\section*{Summary}
+\addcontentsline{toc}{section}{Summary}
+
+\textbf{Question.} Diagnostic radiology is the specialty most often named as a likely casualty of AI. For someone choosing the specialty now, or already training in it, what will the market for radiologists' labor look like when they enter practice and over the following decades? How much does AI change it?
+
+\textbf{Approach.} We built a probabilistic model with five separately specified components: baseline imaging demand, task-level AI productivity, the regulatory and adoption pipeline for autonomous AI, Jevons/rebound effects, and a cohort model of radiologist supply with an endogenous residency response.\textsuperscript{\secref{4}} Its 66 uncertain inputs are drawn from explicit probability distributions, correlated through three latent factors (AI progress, regulatory friction, appetite for imaging), and propagated through 40,000 simulated futures, of which the 20,440 not already contradicted by events are kept (\secref{10}).\textsuperscript{\secref{4.6}} Version 1.6 adds a market adjustment fitted to radiology's own job market since 1995. Version 1.8 fits the market's behavior to 33 measurements of that market (job listings per seeker, radiologists' desired workload, job advertisements, hires and pay), times hospital adoption on four past imaging and health-IT technologies, and takes the weights on AI-progress scenarios from a standing expert panel (\secref{4.6}, \secref{4.7}, \secref{6.3}).\textsuperscript{\secref{6.3}} Each input is graded \textbf{empirical} (E), \textbf{anchored} (A: an empirical anchor plus judgment) or \textbf{subjective} (S).\textsuperscript{\secref{5}}
+
+\textbf{Headline results} (median with 10th--90th percentile range; indices relative to 2026):
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.3564}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1287}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1287}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1287}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1287}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1287}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Metric
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2030
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2035
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2045
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2055
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2066
+\end{minipage} \\
+\midrule
+\textbf{FTE demand} (2026 demand = 1): median (P10--P90) & 1.01 (0.93--1.07) & 1.00 (0.79--1.11) & 1.11 (0.71--1.27) & 1.17 (0.64--1.43) & 1.23 (0.64--1.63) \\
+FTE demand: P25--P75 & 0.97--1.04 & 0.93--1.06 & 0.99--1.18 & 0.99--1.29 & 0.98--1.42 \\
+\textbf{FTE supply} (2026 demand = 1): median (P10--P90) & 0.97 (0.93--1.00) & 1.02 (0.97--1.05) & 1.13 (1.05--1.20) & 1.19 (1.00--1.34) & 1.24 (0.89--1.52) \\
+FTE supply: P25--P75 & 0.95--0.99 & 0.99--1.04 & 1.09--1.16 & 1.11--1.27 & 1.09--1.39 \\
+\textbf{Supply ÷ demand} (2026 ≈ 0.94): median (P10--P90) & 0.96 (0.89--1.04) & 1.02 (0.91--1.27) & 1.02 (0.90--1.50) & 1.03 (0.90--1.57) & 1.02 (0.89--1.41) \\
+Supply ÷ demand: P25--P75 & 0.92--1.00 & 0.96--1.09 & 0.98--1.12 & 0.98--1.15 & 0.98--1.14 \\
+\textbf{AI productivity} (work per radiologist-hour, 2026 = 1) & 1.06 (1.02--1.28) & 1.21 (1.08--1.99) & 1.36 (1.20--2.99) & 1.43 (1.26--3.96) & 1.50 (1.30--4.32) \\
+AI productivity: P25--P75 & 1.03--1.12 & 1.13--1.35 & 1.27--1.52 & 1.33--1.65 & 1.38--1.77 \\
+\textbf{AI-first / autonomous share} of interpretive work & 0\% (0\%--1\%) & 1\% (0\%--6\%) & 7\% (\textless1\%--43\%) & 18\% (5\%--88\%) & 35\% (10\%--95\%) \\
+AI-first share: P25--P75 & 0\%--0\% & 0\%--4\% & 4\%--16\% & 9\%--40\% & 17\%--56\% \\
+P(demand \textless{} 2026 level), after the market adjustment & 43\% & 48\% & 26\% & 26\% & 26\% \\
+P(workload \textless{} 2026 level) before the market adjustment & 25\% & 39\% & 36\% & 36\% & 36\% \\
+P(demand \textless{} 80\% of 2026) & 1\% & 10\% & 14\% & 16\% & 17\% \\
+P(demand \textless{} 50\% of 2026) & 0\% & \textless1\% & 2\% & 4\% & 5\% \\
+P(supply \textgreater{} demand) & 24\% & 58\% & 63\% & 65\% & 64\% \\
+\textbf{P(meaningful oversupply: S/\allowbreak{}D \textgreater{} 1.10)} & 4\% & 23\% & 28\% & 30\% & 30\% \\
+P(meaningful oversupply), stall, trend and fast AI only & \textless1\% & 5\% & 12\% & 15\% & 17\% \\
+P(surplus of 10\%+ before the market adjustment) & 4\% & 25\% & 40\% & 45\% & 47\% \\
+P(meaningful oversupply) if surpluses are not absorbed (\secref{8.4}) & 5\% & 29\% & 46\% & 49\% & 48\% \\
+P(severe oversupply: S/\allowbreak{}D \textgreater{} 1.25) & \textless1\% & 11\% & 17\% & 19\% & 17\% \\
+P(shortage worse than 10\%: S/\allowbreak{}D \textless{} 0.90) & 13\% & 8\% & 10\% & 10\% & 11\% \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+\emph{How to read the table.} \textbf{These are shares of simulated futures under this model's assumptions, not measured odds, and not any one person's chance of unemployment.} Since v2.0 results come in two layers: the stall, trend and fast regimes (79\% of futures, renormalized), where the pipeline, fees and relative pay this model holds as its setting stay coherent, and all futures including transformative AI, where they would not and other cognitive specialties would be disrupted too. Two things drive them. First, the transformative-AI branch: it is 21\% of futures (a 21\% prior, the probability an expert panel gives to rapid AI progress by 2030, less the futures already contradicted by events), 90\% of them are oversupplied in 2045 against 12\% of the rest, so it supplies 66\% of the 2045 oversupply; holding the risks within and outside the branch fixed, the 2045 headline for a branch weight \(w\) is about 0.12 + 0.78\(\,w\). Second, the market adjustment: ``FTE demand'' is demand \emph{after} it, so in a shortage it falls as work moves away from scarce radiologists. That is why demand is below its 2026 level in 43\% of futures in 2030, although the underlying workload is below 2026 in only 25\%; the first figure mostly records today's shortage being relieved, not a shrinking job market. The pre-adjustment rows count workload and surpluses before the adjustment. In 2030 the pre-adjustment surplus is slightly below the headline (3.5\% vs 3.9\%, both rounded to 4\%) because by then the adjustment has shifted a median 3\% of radiologist work away from radiologists, and that work has not yet returned.
+
+\textbf{Key findings}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Over the next decade today's shortage most likely eases into rough balance.} Radiologists who will practice in 2035 have mostly already matched or started medical school, imaging keeps growing with an aging population, and the job market has historically corrected imbalances within a few years (\secref{6.3}). The median supply/demand ratio in 2035 is 1.02 (below 1 means a shortage). Meaningful oversupply (more than 10\% excess radiologist capacity) has probability 23\% in 2035 and a meaningful shortage 8\%; most of the oversupply risk sits in a ``transformative AI'' branch, weighted 21\% from an expert panel's probability of rapid AI progress by 2030 (\secref{4.6}), and outside it the risk is 5\%. Much of the easing comes from the assumed market adjustment, which by 2030 has shifted a median 3\% of radiologist work to other physicians (\secref{4.7}); the workforce projections that see a lasting shortage leave this out.\textsuperscript{\secref{7.2},\,\secref{7.5}}
+\item
+  \textbf{Long-run risk is concentrated in very fast AI.} Median FTE demand rises +11\% by 2045 and +17\% by 2055, because AI productivity absorbs much of the growth in imaging. Meaningful oversupply has probability 28\% in 2045 and 30\% in 2055; a slight surplus is common (\(R>1\) in 63\% of futures in 2045) because the market adjustment absorbs moderate imbalances. Those figures assume surpluses are absorbed the way the history fit suggests; if the market absorbed shortages but not surpluses, meaningful oversupply would be 46\% in 2045 and 49\% in 2055. Before the market adjusts, a surplus of 10\% or more arises in 40\% of futures in 2045. Outside the transformative branch, meaningful oversupply is 12\% likely in 2045 and 15\% in 2055. With no further AI it would be 4\% and 8\%; with assistive AI but no AI-first reading, 22\% and 18\%.\textsuperscript{\secref{7.1}}
+\item
+  \textbf{A collapse is a tail under these assumptions, not the central case.} Demand falls below half of today's level with probability 2\% in 2045 and 5\% in 2066, almost entirely in transformative-AI worlds. Before the market adjustment pulls work back to radiologists, demand falls below half of today's in 5\% of all futures in 2045 and 8\% in 2066 (24\% and 40\% inside transformative AI, vs 9\% and 23\% after adjustment); AI oversight and new radiologist tasks also provide about 35\% of remaining 2066 work in transformative futures (\secref{7.5}).\textsuperscript{\secref{7.5}}
+\item
+  \textbf{AI productivity is real but slow to be realized.} Median time saved per unit of imaging work is 17\% in 2035 and 30\% in 2055. AI-first or autonomous reading reaches a median 7\% of interpretive work by 2045. For each tier of exam difficulty, the chain from technical capability to clinical validation, FDA authorization, liability and payment acceptance, and hospital adoption takes one to two decades by assumption (the lag priors in \secref{4.3}, anchored on past diffusion); it is an input, not a finding.\textsuperscript{\secref{7.3},\,\secref{4.3}}
+\item
+  \textbf{A true Jevons paradox is unlikely under the main assumptions, but this depends on the demand channels assumed.} AI-induced demand (cheaper and faster reads, new applications, follow-up of AI-detected findings, scanner throughput, new radiologist tasks) offsets a median 49\% of the labor AI saves by 2045 and exceeds it in only 4\% of simulated futures. If AI creates three times as many new imaging uses (and twice the new radiologist tasks) as assumed, that rises to 29\%.\textsuperscript{\secref{7.4},\,\secref{8.4}}
+\item
+  \textbf{What drives the forecast:} the AI-progress regime, then per-person imaging growth, then the market adjustment and the size of assistive-AI time savings. Most of the spread comes from inputs graded subjective.\textsuperscript{\secref{8}}
+\item
+  \textbf{The model's signals of a surplus are pay and hiring; it does not model unemployment.} In a readout calibrated on radiology's pay history (\secref{9.2}), median pay relative to other physicians across all futures is 0.85 times its 2026 level in 2045 (80\%: 0.65--1.34), as today's shortage premium erodes, and a job market at least as weak as 2012--13 has probability 39\% in 2045. The pay response is estimated jointly with the market history from six single-years of pay data, all with imbalances of a few percent, so treat pay figures as rough. A severe surplus (\(R>1.25\)) lasting five or more years at some point before 2066 occurs in 22\% of futures (6\% outside the transformative branch).\textsuperscript{\secref{9.2}}
+\item
+  \textbf{Radiology's own history supports a market adjustment but shows the model's limits.} Fitted to 33 measurements of the job market from 1995 to 2025, the model reproduces nearly all of them within their stated errors. Refitted at 2002, 2007, 2012 and 2016 on what was known then, the version with the market adjustment forecast the later measurements better than accounting alone under both demand rules compared (mean log score −1.59 against −2.08 with long-run demand growth), but neither beat simply assuming a balanced market (−1.39): radiology's market has corrected itself more than the model can explain. History bounds the adjustment's limits only from below; the surplus-side limit is capped by the imaging non-radiologists read, which radiologists could take back. Removing the adjustment raises the 2045 oversupply probability to 41\%; absorbing shortages but not surpluses, to 46\%. For three other occupations a simple average of official projections and trends beat the full method.\textsuperscript{\secref{6.3},\,\secref{6.2}}
+\item
+  \textbf{The direction is robust; the exact numbers are not.} Under 9 alternative prior sets (two of them combinations) and 25 alternative model structures (including weaker or no market adjustment, reads with no radiologist, automation that does not follow a difficulty ladder, and little or no shortage today), the 2045 oversupply probability ranges from 18\% to 59\% (main model 28\%); changing the AI and imaging priors together widens this to 15\%--67\%. Combining high-efficiency assistive AI with no surplus absorption yields 54\% in 2045 (42\% outside transformative AI). In all of the variants oversupply risk is lower in 2035 than later (before rounding; the wide-cap variant rounds to 23\% in both 2035 and 2055). The largest single mover is the weight on transformative AI: with the AI Futures Project's view (about 60\%) the 2045 figure is 59\%, with mid-2025 superforecasters' (14\%) 23\%; the website lets you set your own.\textsuperscript{\secref{8.4}}
+\item
+  \textbf{Medicare claims support the growth assumption and suggest a slower market.} Public claims for 2010--2025, added in v2.1 as a check, show imaging work per person growing about as fast as the model assumes (1.5--1.6\%/yr for all ages against 1.6\%). Work moved between radiologists and other clinicians in the direction the model expects but by half as much or less. Refitting the market to the claims puts 2045 oversupply at 32\%--33\% instead of 28\% (\secref{6.4}).
+\end{enumerate}
+
+\textbf{By career stage} (details in \secref{9}):
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.2239}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0796}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.2886}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0746}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0746}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0746}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0746}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.1095}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Where you are in fall 2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Typical first attending year*
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P(meaningful oversupply) when you start
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+10 years in
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+20 years in
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+30 years in (or 2066)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+In at least one year from your start to 2066
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P(meaningful shortage) when you start
+\end{minipage} \\
+\midrule
+Pre-med (college junior) & 2038 & 8\% / 26\% & 13\% / 29\% & 16\% / 31\% & 17\% / 30\% (2066) & 24\% / 39\% & 11\% / 9\% \\
+Medical student, year 1 & 2036 & 6\% / 24\% & 12\% / 28\% & 15\% / 30\% & 17\% / 30\% (2066) & 24\% / 39\% & 11\% / 8\% \\
+Medical student, year 2 & 2035 & 5\% / 23\% & 12\% / 28\% & 15\% / 30\% & 17\% / 30\% (2065) & 24\% / 39\% & 11\% / 8\% \\
+Medical student, year 3 & 2034 & 3\% / 21\% & 12\% / 28\% & 14\% / 30\% & 17\% / 30\% (2064) & 24\% / 39\% & 11\% / 9\% \\
+Medical student, year 4 & 2033 & 2\% / 19\% & 11\% / 28\% & 14\% / 30\% & 17\% / 31\% (2063) & 24\% / 39\% & 12\% / 9\% \\
+Intern (PGY-1) & 2032 & 1\% / 15\% & 11\% / 27\% & 14\% / 29\% & 17\% / 31\% (2062) & 24\% / 39\% & 12\% / 10\% \\
+Radiology resident, R1 & 2031 & \textless1\% / 9\% & 10\% / 27\% & 13\% / 29\% & 16\% / 31\% (2061) & 24\% / 39\% & 14\% / 11\% \\
+Radiology resident, R2 & 2030 & \textless1\% / 4\% & 10\% / 27\% & 13\% / 29\% & 16\% / 31\% (2060) & 24\% / 39\% & 15\% / 13\% \\
+Radiology resident, R3 & 2029 & 0\% / 1\% & 9\% / 26\% & 13\% / 29\% & 16\% / 31\% (2059) & 24\% / 39\% & 16\% / 15\% \\
+Radiology resident, R4 & 2028 & 0\% / \textless1\% & 8\% / 26\% & 13\% / 29\% & 16\% / 31\% (2058) & 24\% / 39\% & 15\% / 14\% \\
+Fellow & 2027 & 0\% / 0\% & 8\% / 25\% & 12\% / 28\% & 15\% / 31\% (2057) & 24\% / 39\% & 11\% / 11\% \\
+Practicing radiologist & 2026 & 0\% / 0\% & 6\% / 24\% & 12\% / 28\% & 15\% / 30\% (2056) & 24\% / 39\% & 8\% / 8\% \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+*Assumes a 1-year fellowship; subtract one year without it. Each cell is stall, trend and fast AI only / all futures.
+
+\section{1. Question, scope and definitions}\label{sec:1}
+
+\textbf{Population.} U.S. radiologists: the pooled diagnostic, interventional and nuclear-medicine workforce that the supply projection, the Medicare counts and the job-market data describe (\secref{4.5}). Supply is calibrated to the Harvey L. Neiman Health Policy Institute count of 37,482 radiologists enrolled to serve Medicare patients in 2023 \citep{christensenProjectedUSRadiologist2025}, a broader definition than the AAMC's 28,618 ``radiology and diagnostic radiology'' physicians \citep{associationofamericanmedicalcollegesActivePhysiciansLargest}. All outputs are indices relative to 2026, so the definitional difference matters mainly through the ratio of entrants to the existing stock.
+
+\textbf{Career timelines.} The stage table above shows when people at each stage in 2026 would typically start independent practice: a pre-med around 2038, a first-year medical student around 2035--2036, a current R1 around 2031. The forecast reports calendar years. Read across to your own start year.
+
+\textbf{Definitions.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{FTE demand \(D(t)\)}: radiologist full-time equivalents needed to perform the imaging work demanded of radiologists in year \(t\), given the AI in use and after the market adjustment (\secref{4.7}), as an index with \(D(2026)=1\). It includes work that is currently backlogged or outsourced.
+\item
+  \textbf{FTE supply \(S(t)\)}: practicing radiologists × FTE per head, as an index with \(S(2026)=1\).
+\item
+  \textbf{Supply/demand ratio \(R(t)\)}, in absolute FTEs. Today's market is short: \(R(2026)\) ≈ 0.94 (80\%: 0.90--0.97).\textsuperscript{\secref{4.1}} \textbf{Meaningful oversupply} is \(R>1.10\), a convention for a clearly noticeable surplus. For scale, the market history fit (\secref{6.3}) puts the 2012--13 market, when new graduates struggled to find jobs \citep{bluth2014ACRCommission2014, pfeiferRadiologyResidentSupply2017}, at about 1.05, so meaningful oversupply is about twice that surplus. We also report \(P(R>1)\). \textbf{Severe oversupply} is \(R>1.25\).
+\item
+  \textbf{AI productivity \(P(t)\)}: imaging work completed per radiologist-hour relative to 2026. Time saved is \(1-1/P\).
+\item
+  \textbf{AI-first/autonomous share}: share of interpretive work where AI is the primary reader and the radiologist audits, signs off or handles escalations.
+\end{itemize}
+
+\section{2. Forecasting approach: outside view first}\label{sec:2}
+
+We follow practices that distinguish accurate forecasters in tournaments: decompose the question, start from base rates (the ``outside view''), state explicit probabilities with wide intervals, and name the observations that should move the forecast \citep{tetlockSuperforecastingArtScience2015, mellersPsychologicalStrategiesWinning2014, kahnemanTimidChoicesBold1993, metaculusTrackRecord}. Four reference classes anchor the priors.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Confident predictions that AI would displace radiologists have so far failed.} In 2016 Geoffrey Hinton said that people ``should stop training radiologists now'' \citep{hintonGeoffHintonRadiology2016}. A decade later, diagnostic-radiology programs offered a record 1,241 positions, 98\% of them filled \citep{MatchDay20262026}, and average radiology compensation rose 6.6\% in the latest annual survey \citep{InterventionalRadiologyTops2026}. The FDA lists more than 1,600 AI-enabled devices, about three-quarters in radiology \citep{usfoodanddrugadministrationArtificialIntelligenceenabledMedical2026}, but claims data show clinical use concentrated in a handful of products \citep{wuCharacterizingClinicalAdoption2024}. Langlotz's framing since 2019 has been that AI changes the work rather than replacing the worker \citep{langlotzWillArtificialIntelligence2019, mousaAIIsntReplacing2025}.
+\item
+  \textbf{The radiology labor market cycles with supply and utilization shocks.} After the mid-1990s downturn, radiology trainee numbers fell to a nadir of 3,080 in 1997 and then rose 84\% by 2011 \citep{rosenkrantzUSRadiologistWorkforce2016}. Positions kept expanding despite a softening job market, and the market was oversupplied by the mid-2010s \citep{sharafinskiSupplyDemandRadiology2016}. In the 2015 Match only 86\% of advanced DR positions filled and U.S. graduates took 67\% of matched positions \citep{shiMayMatchBe2015}. Students respond to market signals within a few years \citep{nicholsonPhysicianSpecialtyChoice2002, reederImpactArtificialIntelligence2022}.
+\item
+  \textbf{Clinical technology diffuses only after payment and liability are resolved, and then it can diffuse quickly.} Mammography computer-aided detection (FDA 1998, Medicare payment 2002) was used for most U.S. screening mammograms within a few years, despite no measurable accuracy benefit \citep{lehmanDiagnosticAccuracyDigital2015}. Hospital EHR adoption passed 50\% about four years after the 2009 HITECH subsidies \citep{adler-milsteinHITECHActDrove2017}. Autonomous diabetic-retinopathy AI took three years from FDA authorization (2018) to a payable CPT code \citep{abramoffPivotalTrialAutonomous2018}.
+\item
+  \textbf{Automation economics.} In the task framework, automation displaces labor from automated tasks, raises demand through productivity, and can reinstate labor through new tasks \citep{acemogluRaceManMachine2018, acemogluAutomationNewTasks2019}. Whether employment rises depends on demand elasticity, which was high early in industrialization and fell as demand saturated \citep{bessenAutomationJobsWhen2019}. Most of today's U.S. employment is in job specialties created after 1940 \citep{autorNewFrontiersOrigins2024}. Whether automation raises or lowers wages depends on whether it removes the expert or the inexpert parts of a job \citep{autorExpertise2025}. The idea that efficiency can increase total use goes back to Jevons \citep{jevonsCoalQuestionInquiry1865}.
+\end{enumerate}
+
+\textbf{AI-progress inputs.} METR's measured task horizons for frontier models doubled about every seven months from 2019 to 2024 \citep{kwaMeasuringAIAbility2025}, and faster after 2023 \citep{metrTimeHorizon112026}. AI 2027 sketches very rapid progress \citep{kokotajloAI20272025}. A survey of 2,778 AI researchers put even odds on machines outperforming humans at every task by 2047, but on full automation of occupations only by 2116 \citep{graceThousandsAIAuthors2025}. Expert and superforecaster panels assign far lower probabilities to near-term transformative AI than industry leaders do \citep{forecastingresearchinstituteIntroducingLEAPLongitudinal2025, kargerForecastingExistentialRisk2023}. We use these sources only to weight four AI-progress regimes and to scale when radiology capabilities arrive.\textsuperscript{\secref{4.6}} None of them is a forecast about medicine.
+
+\subsection{2.1 Ways to forecast a job market, and why this one}\label{sec:2.1}
+
+There are several ways to answer ``will there be jobs?'', each with a track record.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 6\tabcolsep) * \real{0.2350}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 6\tabcolsep) * \real{0.2250}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 6\tabcolsep) * \real{0.2050}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 6\tabcolsep) * \real{0.3350}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Approach
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Strength
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Weakness
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence on accuracy
+\end{minipage} \\
+\midrule
+Ask a domain expert or a famous thinker & Rich context, fast & Overconfident; experts rarely beat informed generalists on long-range questions & In 20 years of tracked political and economic forecasts, specialists did no better than generalists, and ``hedgehogs'' with one big idea did worst \citep{tetlockExpertPoliticalJudgment2005}. Hinton's 2016 call on radiology \citep{hintonGeoffHintonRadiology2016} \\
+Aggregate many forecasters (superforecasters, prediction markets) & Best record on 1--2 year questions & Few long-horizon or niche questions; thin markets & Teams of trained forecasters beat individuals and intelligence analysts \citep{mellersPsychologicalStrategiesWinning2014, tetlockSuperforecastingArtScience2015}; markets aggregate dispersed information well \citep{arrowPromisePredictionMarkets2008, metaculusTrackRecord}. In a 2022 tournament, superforecasters and domain experts had nearly identical overall accuracy, and both underestimated AI benchmark progress, superforecasters more so (9.7\% vs 24.6\% average probability on what happened); the median of all forecasts beat individuals \citep{forecastingresearchinstituteWhatDidForecasters2025} \\
+Extend the trend / reference-class base rates & Simple, hard to beat over short horizons & Misses turning points & The ``outside view'' corrects planning optimism \citep{kahnemanTimidChoicesBold1993}; simple statistical methods were competitive in the M4 competition \citep{makridakisM4Competition1000002020} \\
+Official projections (BLS) & Careful, occupation-level, public & Assume slow technology change & BLS projected +14\% for medical transcriptionists over 2006--16; employment fell 41\% \citep{usbureauoflaborstatisticsMedicalTranscriptionists, usbureauoflaborstatisticsMedicalTranscriptionists201626} \\
+Task-exposure indices & Rank which jobs are exposed & No timing, regulation or demand response & Frey \& Osborne ranked transcription as highly automatable and software as not \citep{freyFutureEmploymentHow2013}; LLM exposure estimates \citep{eloundouGPTsAreGPTs2024} \\
+Scenarios & Make tails concrete & No probabilities & AI 2027 \citep{kokotajloAI20272025} \\
+Structured probabilistic model (this report) & Decomposes the question into parts with evidence; keeps every assumption explicit; outputs probabilities that can be updated & Only as good as its subjective inputs; can create false precision & Combining forecasts usually beats choosing one \citep{clemenCombiningForecastsReview1989, makridakisM4Competition1000002020}; backtests in \secref{6.2}--6.3\textsuperscript{\secref{6.3}} \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+We use the structured model as the main tool, but borrow from the others: base rates set the priors (\secref{2}), official projections and trends enter the backtest baseline, radiology's own history calibrates the market adjustment (\secref{6.3}), AI forecasts weight the regimes, and the signposts in \secref{9.3} are designed for updating, as superforecasters do. No method has a good record at 20--40-year horizons, so the long-range probabilities in this report should be read as structured judgment, not measurement.
+
+\section{3. Recent evidence (2024--2026)}\label{sec:3}
+
+For a general overview of what AI can and cannot yet do compared with radiologists, see the review by Rajpurkar and Lungren in the \emph{New England Journal of Medicine} \citep{rajpurkarCurrentFutureState2023} and Mousa's accessible essay on why AI has not replaced radiologists \citep{mousaAIIsntReplacing2025}. This section summarizes the empirical work most relevant to the model's least certain components. Full texts of RSNA and open-access journals were reviewed. For some Elsevier journals (including JACR), figures come from abstracts because full-text access was blocked for automated reading.
+
+\textbf{3.1 How much time does AI save radiologists today?}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 4\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 4\tabcolsep) * \real{0.3800}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 4\tabcolsep) * \real{0.3700}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Study
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Setting and design
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Measured effect on radiologist time or report quality
+\end{minipage} \\
+\midrule
+Huang et al, 2025 \citep{huangEfficiencyQualityGenerative2025} & 23,960 radiographs, live deployment, 12 hospitals (prospective cohort, not randomized) & 15.5\% faster documentation; no statistically significant difference in peer-reviewed accuracy in the subset checked \\
+Hong et al, 2025 \citep{hongValueUsingGenerative2025} & 758 chest radiographs, 5 readers, reader study & Reading time 34.2 s → 19.8 s (−42\%) \\
+Li et al, 2026 \citep{liFinetunedLargeLanguage2026} & LLM impressions trained on reports from 42 hospitals; blinded reader comparison & −0.46 min per report; AI impression rated at least as good as the original in 69\% of comparisons \\
+Liu et al, 2026 \citep{liuMeasuringImpactAI2026} & 185,044 chest CT reports, 2 hospitals, retrospective & No sustained efficiency gain at one of two sites \\
+Tanno et al, 2025 \citep{tannoCollaborationCliniciansVisionlanguage2025} & AI chest-radiograph reports vs radiologists, rated by expert panels (quality, not time) & Outpatient cases: AI report preferred or equivalent in 77.7\% (94\% of normal cases); clinically significant errors only in the AI report in 22.8\% of cases, only in the radiologist's in 14.0\%, in both in 24.8\% \\
+Wenderott et al, 2024 \citep{wenderottEffectsArtificialIntelligence2024} & Meta-analysis of real-world AI deployments & 67\% of studies reported time reductions; pooled effects not significant \\
+Yu et al, 2024 \citep{yuHeterogeneityPredictorsEffects2024} & 140 radiologists, 15 chest-radiograph tasks & Effects of AI assistance highly heterogeneous; erroneous AI output hurt performance \\
+Lauritzen et al, 2024 \citep{lauritzenEarlyIndicatorsImpact2024} & Danish screening program before vs after AI & 33.5\% fewer screening reads; higher cancer detection, lower recall \\
+MASAI, 2023--2026 \citep{langArtificialIntelligencesupportedScreen2023, hernstromScreeningPerformanceCharacteristics2025, gommersIntervalCancerSensitivity2026} & 105,934 women, randomised & 44\% lower screen-reading workload; 29\% more cancers detected; interval cancers non-inferior (rate ratio 0.88) \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+The screening savings come from replacing the second reader in European double reading, a substitution effect that does not transfer to single-read U.S. practice; we use them only to size tier 1, not to set assistive ceilings. The evidence supports large savings on drafting and in screening programs, modest and heterogeneous savings on interpretation, and little measured effect at system scale so far.\textsuperscript{\secref{4.2}}
+
+\textbf{3.2 How much work could be read autonomously?} A commercial tool could autonomously report 28\% of normal posteroanterior chest radiographs (7.8\% of all) with 99.1\% sensitivity for abnormal films \citep{plesnerAutonomousChestRadiograph2023}. With a tuned threshold, about 47\% of unremarkable films (roughly 17.5\% of all chest radiographs) could be excluded at 99\% sensitivity \citep{plesnerUsingAIIdentify2024}. An autonomous normal-chest-radiograph product has held EU CE Class IIb marking since 2022 \citep{oxipitCEMarkFirst2022}. In the U.S., no autonomous radiology read is FDA-authorized as of October 2026 \citep{usfoodanddrugadministrationArtificialIntelligenceenabledMedical2026}. Generative chest-radiograph drafting tools received FDA Breakthrough designations in 2026, and a cleared breast-ultrasound tool generates reports under radiologist control \citep{AidocsChestXray2026, DeepHealthGetsFDA2026}. FDA's AI lifecycle guidance remains a draft \citep{usfoodanddrugadministrationArtificialIntelligenceEnabledDevice2025}. Of FDA-authorized AI devices, 43\% had no published clinical validation and about 4\% had randomized evidence \citep{chouffanielfassiNotAllAI2024}. Liability rules are unsettled \citep{melloUnderstandingLiabilityRisk2024}, and mock jurors judge radiologists more harshly when they miss something AI flagged \citep{bernsteinRandomizedStudyImpact2025}.\textsuperscript{\secref{4.3}}
+
+\textbf{3.3 Adoption.} In 2020, 33.5\% of surveyed U.S. radiologists used any AI \citep{allen2020ACRData2021}. By 2025, 75\% of UK radiology departments used AI clinically, but the Royal College of Radiologists found no overall reduction in workload. The UK consultant shortfall was 32\% \citep{royalcollegeofradiologistsClinicalRadiologyWorkforce2026}. In China, AI use was associated with \emph{higher} burnout odds among radiologists with high workloads \citep{liuArtificialIntelligenceRadiologist2024}.
+
+\textbf{3.4 Workforce and demand.} Average exams read per radiologist-day were flat from 2018 to 2024 (+0.6\%), but the busiest quartile read 30.6\% more \citep{zamaniUSRadiologyImaging2026}. Practice turnover rose from 5.3\% to 8.5\% between 2013 and 2022 and followed a U-shaped relationship with workload \citep{parikhRadiologistTurnoverUnited2026}. Emergency-department CT per 100 Medicare beneficiaries nearly doubled from 2013 to 2023 even as ED visits fell \citep{rosenkrantzUtilizationEmergencyDepartment2025}. A review of 2024 imaging research found that 49\% of articles with direct patient-care impact would increase radiologist workload and fewer than 1\% would decrease it, in the judgment of two radiologist reviewers; these are anticipated effects of published research, not measured effects of deployed tools. AI studies had about 14 times higher odds of being judged to add work (odds ratio 14.3, 95\% CI 4.2--48.2) \citep{kweeWorkloadDiagnosticRadiologists2025}.\textsuperscript{\secref{4.1},\,\secref{4.4}}
+
+\textbf{3.5 Labor-market evidence from other occupations.} In payroll data, workers aged 22--25 in the most AI-exposed occupations saw a 16\% relative employment decline after 2022, while experienced workers did not. Firms adjusted headcount rather than pay \citep{brynjolfssonCanariesCoalMine2025}. Danish administrative data show near-zero effects of chatbots on earnings and hours, partly because AI created new oversight tasks \citep{humlumLargeLanguageModels2025}. Field experiments find meaningful productivity gains concentrated among less experienced workers \citep{brynjolfssonGenerativeAIWork2025}. Macro estimates of AI's productivity effect over a decade are modest \citep{acemogluSimpleMacroeconomicsAI2025}, and measured exposure is broad across occupations \citep{eloundouGPTsAreGPTs2024}. These findings shape the model's assumption that the first adjustment margin is new-graduate hiring rather than layoffs of incumbents.\textsuperscript{\secref{9.2}}
+
+\section{4. Model structure}\label{sec:4}
+
+\begin{figure}[tbp]\centering\input{model_diagram}\caption{Model structure: the five components, the market adjustment and the feedback loops.}\label{fig:model}\end{figure}
+
+\subsection{4.1 Baseline imaging demand (AI frozen at its 2026 level)}\label{sec:4.1}
+
+\[B(t)=\prod_{s=2027}^{t}\bigl(1+r_{\text{dem}}(s)\bigr)\bigl(1+r_{\text{util}}(s)\bigr)\bigl(1+r_{\text{cmplx}}(s)\bigr)\cdot\frac{1-a(t)}{1-a(2026)}\]
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Demographics, \(r_{\text{dem}}\).} Population growth and aging alone raise imaging 16.9\%--26.9\% from 2023 to 2055, depending on modality \citep{christensenProjectedUSImaging2025}, under Census 2023 population forecasts. CBO's 2026 outlook has markedly lower population growth (349 million in 2026 to 364 million in 2056) \citep{congressionalbudgetofficeDemographicOutlook20262026}, so we center demographic growth of radiologist work at 0.52\%/yr (A), declining after 2045.
+\item
+  \textbf{Per-capita utilization, \(r_{\text{util}}\).} Age-specific CT use grew 3.7--5.2\%/yr in 2013--2016 and MRI 1.3--2.2\%/yr, while nuclear medicine declined \citep{smith-bindmanTrendsUseMedical2019}. About 93 million CTs were performed in 2023 \citep{smith-bindmanProjectedLifetimeCancer2025}. ED CT per Medicare beneficiary nearly doubled from 2013 to 2023 \citep{rosenkrantzUtilizationEmergencyDepartment2025}. National 2018--22 claims data imply total utilization in 2055 that is 16.9\% to 26.9\% above 2023 by modality from population growth and aging alone, and between 5.6\% lower and 45.2\% higher if each modality's recent per-person trend continues to 2030 (radiography and nuclear medicine falling, CT and MRI rising) \citep{christensenProjectedUSImaging2025}. The Neiman Institute's 2026 update projects +17\% (MRI) to +25\% (CT) by 2055 and calls the shortage ``fairly static'' \citep{rulaRadiologistShortageWorkforce2026}. We start the per-person trend at 1.2\%/yr (σ 1.05) and let it converge to 0.2\%/yr (σ 0.75) with an uncertain half-life. Demographics times per-person use then grows a median 40\% from 2026 to 2055 (80\%: 6\% to 88\%). Each end of Christensen's trend range is a single modality (CT up, nuclear medicine down), so a work-weighted claims-based figure is lower than CT's; version 1.5 centered the trend at 0.6\%/yr (σ 0.7) on that basis. The market history fit (\secref{6.3}) puts radiologist work per person in 2022--2026 at 1.6\%/yr (80\%: 0.7--2.6), about 1.2\%/yr after removing complexity growth, but that estimate is barely narrower than the range it started from and shares sources with the claims-based view. The center, 1.2\%/yr, between the two, is a judgment informed by both; the spreads are 1.5 times v1.5's. A check against Medicare claims and a household survey, made after the model was fixed, puts past growth at 1.5--1.6\%/yr for all ages, against the 1.6\%/yr assumed here for use and work per exam together (\secref{6.4}). This remains the most consequential non-AI judgment (\secref{8.1}); the ``imaging restraint'' prior set in \secref{8.4} is close to the claims-based trends and ``imaging growth'' to the history estimate. The input is graded subjective.
+\item
+  \textbf{Work per exam, \(r_{\text{cmplx}}\).} Images per cross-sectional study rose about tenfold at Mayo Clinic from 1999 to 2010 \citep{mcdonaldEffectsChangesUtilization2015}. Work per exam grows far more slowly than image counts: 0.4\%/yr, decaying with a 20-year half-life.
+\item
+  \textbf{Alternative diagnostics, \(a(t)\).} Blood-based tests, AI-ECG and similar tools displace up to 15\% of imaging (mode 4\%).
+\item
+  \textbf{Today's gap.} No measured national figure exists. HRSA \emph{projects} radiology at about 90\% workforce adequacy in 2038, and the Neiman Institute describes the shortage as ``fairly static'' \citep{rulaRadiologistShortageWorkforce2026}. Pay is rising and positions are expanding, but per-radiologist volumes are flat on average and the strain is uneven \citep{zamaniUSRadiologyImaging2026, parikhRadiologistTurnoverUnited2026}. In 2022, 67\% of radiologists said their practices were understaffed \citep{dibbleWorkforceShortageStrategies2025}. Since v1.8, \(R(2026)\) comes from the market history fit (\secref{6.3}), drawn jointly with the adjustment: 0.94 (80\%: 0.90--0.97). For the recent years that fit rests mainly on measured pay (radiologists' pay outgrew other physicians' by about 4 points a year in 2022--2025) and on the growth drivers, so it is model-dependent; it was 0.92 without the adjustment. Graded anchored.
+\end{itemize}
+
+\subsection{4.2 AI productivity: a task-based model}\label{sec:4.2}
+
+Following Langlotz's task-based analysis \citep{langlotzEffectAIRadiologist2025} and the Acemoglu--Restrepo framework, radiologists' 2026 working time is drawn from a Dirichlet distribution centered on interpretation 42\%, measurement and drafting 18\%, clinical synthesis and consultation 13\%, administration 15\% and procedures 12\%. Langlotz allocates 66.7\% of time to performing and interpreting studies, 5.5\% to protocoling and 11.8\% to communication. A time-motion study found 36.4\% pure interpretation \citep{dhanoaEvolvingRoleRadiologist2013}. For each task \(k\), assistive AI saves
+
+\[\sigma_k(t)=m_k\cdot \text{cap}_k(t)\cdot \text{adopt}(t)\]
+
+where \(m_k\) is the eventual ceiling (anchored on §3.1), \(\text{cap}_k\) a logistic capability curve scaled by the AI-progress multiplier \(M\), and \(\text{adopt}\) the effective clinical adoption, whose clock runs faster while demand exceeds supply (new in v1.1). For the AI-first share \(\alpha(t)\), a fraction \(f_{\text{sub}}\) of interpretation and drafting time is removed. Oversight work \(o(t)\) grows with AI use \citep{humlumLargeLanguageModels2025}. Time per unit of work relative to a no-AI world is
+
+\[\tau(t)=s_I\bigl[(1-\alpha)(1-\sigma_I)+\alpha(1-f_{\text{sub}})\bigr]+s_D\bigl[(1-\alpha)(1-\sigma_D)+\alpha(1-f_{\text{sub}})\bigr]+\sum_{k\in\{C,A,P\}}s_k(1-\sigma_k)+o(t)\]
+
+and AI productivity is \(P(t)=\tau(2026)/\tau(t)\).
+
+\subsection{4.3 Regulation and adoption: from capability to labor substitution}\label{sec:4.3}
+
+Interpretive work is split into four autonomy tiers. Tier 1 is normal or negative radiographs and screening exams, ≈7\% of interpretive work after recalibration to the Danish evidence in §3.2. Tier 2 is all radiographs, screening mammography and standardized follow-ups (≈17\%). Tier 3 is complex diagnostic CT/MR/US/NM (≈47\%). Tier 4 is the hardest residual work. These tiers are this report's own construct, not a standard classification. The closest published framework, ``levels of autonomous radiology'' \citep{ghuwalewalaLevelsAutonomousRadiology2022}, grades \emph{how much} of a read AI performs (from assistance to fully autonomous reporting); our tiers instead group \emph{which exams} could plausibly become autonomous first, ordered by current evidence (normal chest radiographs and screening exams first, §3.2). The ordering is an assumption, tested by the ``tiers in any order'' structure in \secref{8.4}. AI-first reading of screening mammograms also needs a change to the Mammography Quality Standards Act rules on interpreting physicians, not just an FDA device authorization, so the archived FDA prediction (\secref{10.1}) refers to chest radiographs only.
+
+\textbf{Tier-1 timing (v2.0).} An autonomous normal-chest-radiograph product has held European marking since 2022 \citep{oxipitCEMarkFirst2022}, yet no autonomous radiology read is FDA-authorized four years later \citep{usfoodanddrugadministrationArtificialIntelligenceenabledMedical2026}. v2.0 dates tier-1 capability to 2022--2023 and gives the validation, FDA and payment lags heavier tails (lognormal spreads 0.6, 0.8 and 0.9; they were 0.4, 0.5 and 0.6), so that conditioning on that non-event keeps 51\% of the simulated futures. v1.9 dated capability to 2025 instead, so that its thin-tailed lags fitted the facts. The lags also no longer load on the AI-progress factor: with that loading, the missing U.S. authorization counted as evidence against fast general AI progress (it cut the transformative share of kept futures from about 20\% to 12\% once tier 1 was dated 2022), when it is evidence about regulatory friction. The transformative branch still shortens institutional lags for tiers 2--4 structurally. Each tier passes, in sequence:
+
+\begin{gather*}T^{\text{ready}}_j = T^{\text{cap}}_j + L^{\text{validation}}_j + L^{\text{FDA}}_j + L^{\text{liability/payment}}_j,\\ \alpha(t)=\sum_j w_j\,a^{\max}_j\,u\bigl(\tilde t_j(t)\bigr)\end{gather*}
+
+where \(\tilde t_j\) is time since readiness on the shortage-accelerated adoption clock and \(u\) is an S-shaped uptake curve that is exactly zero until the tier is ready and reaches one half \(h\) years later (a logistic curve rescaled to start from zero). Through v1.6 a plain logistic was used, which is already above zero at readiness: at the median, 9\% of a tier's eventual uptake was in place on the day it became permitted, and a little before. Version 1.7 removes that leak; it lowers the AI-first share of the early 2030s slightly and leaves the long run unchanged. Validation lags are anchored on MASAI, which took about five years from randomization (April 2021) to its interval-cancer endpoint (January 2026) \citep{gommersIntervalCancerSensitivity2026}, and on the scarcity of prospective validation \citep{chouffanielfassiNotAllAI2024}. FDA lags are anchored on the absence of any U.S. autonomous radiology authorization so far and on the IDx-DR precedent \citep{usfoodanddrugadministrationArtificialIntelligenceenabledMedical2026, abramoffPivotalTrialAutonomous2018}. Liability and payment lags are anchored on CPT 92229 for autonomous retinal AI, CPT 75577 for AI coronary plaque analysis \citep{centersformedicaremedicaidservicesMedicareMedicaidPrograms2025}, and liability research \citep{melloUnderstandingLiabilityRisk2024, bernsteinRandomizedStudyImpact2025}. All lags load on a common regulatory-friction factor.
+
+\textbf{Hospital adoption after readiness is fitted to four precedents} (\texttt{model/diffusion.py}, \texttt{data/diffusion.csv}), each timed from the date it was permitted and paid for, which is what ``ready'' means here:
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.2736}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.2935}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.0896}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.0796}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.0896}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1741}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Technology
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Permitted and paid for
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Years to half of eventual uptake
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Shape (width)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Eventual uptake
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sources
+\end{minipage} \\
+\midrule
+CAD for screening mammography & Medicare payment for CAD (April 2001) & 3.9 & 2.7 & 92\% & \citeplain{fentonShorttermOutcomesScreening2013, fentonComputeraidedDetectionMammography2014, AIMMedicareCoverage, raoHowWidelyComputeraided2010} \\
+Hospital electronic health records & HITECH Act subsidies (February 2009) & 3.8 & 1.2 & 93\% & \citeplain{officeofthenationalcoordinatorforhealthinformationtechnologyAdoptionElectronicHealth2016} \\
+Breast tomosynthesis & Category I CPT code and Medicare payment for screening tomosynthesis (January 2015) & 3.5 & 3.4 & 100\% & \citeplain{usfoodanddrugadministrationMammographyQualityStandards2026, zagoudisGreaterEvidencePayment2018} \\
+Digital mammography & Medicare payment codes for digital mammography (2002) & 7.1 & 1.6 & 99\% & \citeplain{QualityControlFull, butlerUpdateMQSAMammography, kishEvolutionMammographyQuality2016, instituteofmedicineImprovingBreastImaging2005} \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+The fitted lognormal across the four (median 4.4 years to half of eventual uptake, the geometric mean of the four; 80\%: 2.7--7.0, the spread across them widened for the small sample), replaces v1.7's judgment of 5.5 years. The two software precedents (CAD, EHRs) and tomosynthesis took 3--4 years; digital mammography, which meant replacing film machines, took about 7. AI-first reading is software, but unlike these it takes billable work away from the radiologists who would adopt it; that conflict is meant to be resolved in the payment and liability stage, before this clock starts, and if it is not, adoption would be slower than fitted.
+
+\subsection{4.4 Jevons and rebound effects}\label{sec:4.4}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 4\tabcolsep) * \real{0.3550}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 4\tabcolsep) * \real{0.4600}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 4\tabcolsep) * \real{0.1850}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Channel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Specification
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence
+\end{minipage} \\
+\midrule
+Cheaper interpretation (price) & \((1-\Delta p)^{\varepsilon}-1\); professional share ≈20\%, pass-through ≈40\%, elasticity ≈−0.2 & \citeplain{RadiologyAlignmentCommon, manningHealthInsuranceDemand1987, aron-dineRANDHealthInsurance2013, brot-goldbergWhatDoesDeductible2017} \\
+Faster turnaround \& availability & access × time saved & \citeplain{larsonNationalTrendsCT2011} \\
+Scanner throughput / latent demand & latent demand (2--12\%) released as AI-accelerated acquisition frees capacity & \citeplain{johnsonDeepLearningReconstruction2023, americansocietyofradiologictechnologistsASRTStaffingWorkplace2025} \\
+New applications \& screening & lognormal, median 18\% of baseline work by 2066 × radiologist intensity 0.4--1.0 & \citeplain{kweeWorkloadDiagnosticRadiologists2025, bandiLungCancerScreening2024, leeOpportunisticScreeningImaging2026, centersformedicaremedicaidservicesMedicareMedicaidPrograms2025} \\
+Incidental findings \& follow-up & up to 8\% at full AI-detection deployment & \citeplain{hernstromScreeningPerformanceCharacteristics2025, eisemannNationwideRealworldImplementation2025} \\
+New radiologist tasks (reinstatement) & up to 12\% of baseline work in each year (it grows with baseline demand) & \citeplain{acemogluAutomationNewTasks2019, autorNewFrontiersOrigins2024} \\
+AI utilization management (−) & up to 8\% & \citeplain{langlotzEffectAIRadiologist2025, boardsoftrusteesofthefederalhospitalinsuranceandfederalsupplementarymedicalinsurancetrustfunds2026AnnualReport2026} \\
+Scope shift to non-radiologists (−) & up to 10\% & subjective \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+Exam-generating channels pass through a smooth minimum with capacity: \(G=G_{\text{pot}}(1+(G_{\text{pot}}/K)^4)^{-1/4}\). FTE demand is
+
+\[D(t)=B(t)\,\frac{1+J(t)}{1+J(2026)}\,\frac{\tau(t)}{\tau(2026)}+B(t)\bigl[N(t)-N(2026)\bigr]\]
+
+Labor saved is \(L=B(1-\tau/\tau_0)\), induced demand is \(I=D-B\,\tau/\tau_0\), and the offset ratio is \(I/L\). A \emph{true Jevons paradox} is \(I>L\), equivalently \(D>B\). The identity \(D=B-L+I\) is unit-tested.
+
+\subsection{4.5 Radiologist supply}\label{sec:4.5}
+
+A cohort model tracks practicing radiologists by years in practice. The workforce is the one the supply projection, the Medicare counts and the job-market data describe: diagnostic, interventional and nuclear-medicine radiologists together. Exit hazard rises to retirement levels late in a career and is scaled by a multiplier, U(0.95, 1.25). With flat positions, multipliers of 1.0 and 1.2 reproduce the published supply projections under blended 2014--23 attrition (+25.7\% by 2055) and post-COVID attrition (+20.9\%); the range is centered between them, nearer the post-COVID case. Measured attrition rose from 1.1\% (2014) to 2.0\% (2019) and 2.5\% (2022) \citep{christensenProjectedUSRadiologist2025, rulaRadiologistShortageWorkforce2026}. Practice turnover has also roughly doubled \citep{parikhRadiologistTurnoverUnited2026}.
+
+\textbf{Age structure and exits (v2.0).} The 2023 age structure and the exit hazard are fitted jointly (\texttt{model/supply\_fit.py}) to measured headcount growth in 1995--2011 \citep{rosenkrantzUSRadiologistWorkforce2016} and 2010--2022 \citep{malhotraEvolvingUSRadiologist2026}, measured exit rates in 2014, 2019 and 2022 \citep{rulaRadiologistShortageWorkforce2026}, Christensen et al's career length (34.2--35.7 years) and their flat-positions projection (+25.7\% by 2055), which embeds their measured age distribution \citep{christensenProjectedUSRadiologist2025}. Entry before 1995 may ramp up, since radiology grew rapidly from the 1960s; through v1.9 it was flat, and the model's own machinery then implied no headcount growth in 1995--2011 against a measured +39\% (\secref{6.3}).
+
+\textbf{Entrants (v2.0).} New radiologists in year \(t\) are the filled DR positions of the year \(t-6\) Match, one for one, plus filled integrated-IR and nuclear-medicine positions (228 in 2024, held at that level; they do not respond to the DR market), so the two streams add up to Christensen et al's 1,378 filled positions in 2024. Integrated-IR positions continued growing after 2024 (reaching about 238 in the 2026 Match), so \secref{8.4} adds an \texttt{ir\_growth} sensitivity where IR and nuclear-medicine entrants step up and grow with the DR trend rather than staying flat. Through v1.9 DR positions were instead scaled by a fitted factor of 1.20. That factor was close to the pooled-to-DR ratio of filled positions (1,378 / 1,150 = 1.20), so v1.9 behaved like this pooled workforce, but it moved IR and NM positions in lockstep with DR and amplified every change in DR matches by 1.2. (The v1.9 sensitivity with one entrant per DR position kept IR and NM radiologists in the stock while removing their entrants, so it was not a consistent alternative.) Positions start at 1,241 \citep{MatchDay20262026}, follow a trend (1.5\%/yr, σ 0.8, capped at 1.8× by GME funding; positions grew about 1.9\%/yr in 2010--2025 \citep{malhotraEvolvingUSRadiologist2026}), and respond to a market signal \(x=\ln(D/S)\) averaged over three years and observed with a 1--3-year lag, clipped to {[}−0.7, 0.4{]}:
+
+\begin{gather*}\text{positions}^{*}=\text{trend}\cdot e^{\gamma' x},\quad \gamma'=\gamma \text{ if } x<0 \text{ (surplus) else } 0.3\gamma,\\ \tilde p=\text{positions}_t(1+g),\quad \text{positions}_{t+1}=\tilde p+0.35(\text{positions}^{*}-\tilde p)\end{gather*}
+
+\[\text{fill}=\text{clip}\bigl(0.98\,e^{\kappa_f\min(x,0)}-\text{fear}\cdot\text{visibility}_{AI},\ 0.40,\ 0.99\bigr)\]
+
+Programs cut positions faster in a surplus than they add them in a shortage (GME caps). The trend accrues only while the market is not in surplus, so programs stop expanding during a glut; each year positions grow with that trend and then close 35\% of the remaining gap to the market-adjusted target.
+
+\subsection{4.6 Uncertainty, correlation, regimes and the shortage feedback}\label{sec:4.6}
+
+Inputs are drawn through a structured Gaussian copula with three factors: AI progress, regulatory friction and appetite for imaging. This preserves every marginal while inducing the intended correlations, which are tested: faster AI means earlier capability \emph{and} higher task ceilings \emph{and} more new applications \emph{and} more throughput. The AI factor selects a regime:
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 6\tabcolsep) * \real{0.1450}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 6\tabcolsep) * \real{0.0650}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 6\tabcolsep) * \real{0.2750}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 6\tabcolsep) * \real{0.5150}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Regime
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Weight
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Timeline multiplier \(M\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interpretation
+\end{minipage} \\
+\midrule
+Stall & 26\% & 1.6--3.0 & radiology AI arrives 1.6--3× later than trend \\
+Trend & 40\% & lognormal, median 1 & current pace continues \\
+Fast & 13\% & 0.40--0.65 & roughly 2× faster \\
+Transformative & 21\% & 0.25--0.45 + lifted ceilings & AI eventually does nearly all radiologist cognitive work; institutional lags for tiers 2--4 shrink 40\%; robotics still lags \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+\textbf{Where the weights come from (since v1.8).} The Forecasting Research Institute's Longitudinal Expert AI Panel asks a standing panel of computer scientists, industry researchers, economists and policy experts, alongside superforecasters, how likely slow, moderate and rapid AI progress are by the end of 2030 \citep{forecastingresearchinstituteSlowModerateRapid2026}. ``Rapid'' means AI better than any human software engineer, compressing years of research into days and developing new cures: at least as capable as this model's transformative branch. In the February--March 2026 wave, experts and superforecasters gave slow, moderate and rapid progress 26\%, 53\% and 21\% on average (\texttt{data/ai\_forecasts.csv}). Slow maps to stall, rapid to transformative, and moderate is split 55:18 between trend and fast, the ratio v1.7 used (a judgment; the panel does not split it). The weights were 15/55/18/12 by judgment through v1.7, so both tails are now heavier. Two outside views bracket them in \secref{8.4}: the panel's superforecasters in mid-2025 (rapid 14\%) and the AI Futures Project, whose August 2026 model puts superhuman AI researchers at a median of late 2028 \citep{aifuturesprojectAIFuturesModel2026}, about 60\% by 2031.
+
+\textbf{Shortage feedback (new in v1.1).} Version 1.0 assumed adoption speed was independent of the shortage. Now the model solves in two passes. Pass 1 computes the shortage path \(\ln(D/S)\). Pass 2 runs the assistive and autonomous adoption clocks faster by \(1+\kappa_a\max(0,\ln(D/S))\) with \(\kappa_a\sim U(0,4)\) (subjective), so a 7\% shortage speeds adoption by up to 28\%. This is one fixed-point iteration of the coupled system.
+
+\subsection{4.7 Market adjustment (added in v1.6, fitted to measured data in v1.8)}\label{sec:4.7}
+
+Radiology's job market has repeatedly corrected shortages and surpluses within a few years, faster than the training pipeline allows (\secref{6.3}). The model represents this with a bounded adjustment of the work that flows to radiologists. Each year a share \(\lambda\) of the remaining imbalance closes, until the cumulative shift reaches a limit: \(b_{\text{down}}\) when work moves away from radiologists in a shortage, \(b_{\text{up}}\) when it moves to them in a surplus:
+
+\begin{gather*}A(t)=\operatorname{clip}\bigl(A(t-1)+\lambda\ln R(t-1),\,-b_{\text{down}},\,b_{\text{up}}\bigr),\\ D(t)=D^{*}(t)\,e^{A(t)-A(2026)}\end{gather*}
+
+where \(D^{*}\) is demand from \secref{4.1}--4.4. \(A\) counts from 1995, the start of the fitted history, and the forecast continues from its fitted 2026 value, so demand in 2026 is as observed and the limits bound the total shift since 1995 (median 2026 state +0.01: slightly more work with radiologists than in 1995, left over from the 2008--2015 surplus). Because the adjustment multiplies demand by \(e^{A}\), the limits are in log units: the median surplus-side limit of 0.22 lets radiologists' work rise by up to 24\%, and the median shortage-side limit of 0.25 lets it fall by up to 22\%.
+
+\textbf{What the adjustment is, and where it overlaps other channels (v2.0.1).} \(A(t)\) is fitted to 1995--2025, when gains in work per radiologist (PACS, voice recognition, teleradiology) enter the history as their own driver (\secref{6.3}), so \(A\) is the residual movement of work between radiologists and others, not faster adoption of labor-saving tools. AI enters the forecast through separate channels: assistive time savings (\secref{4.2}), AI-supported reads shifting to non-radiologists, and new radiologist tasks (\secref{4.4}). Arithmetically each enters demand once, \(D = (W\,\tau/\tau_0 + B\,\Delta NT)\,e^{A-A(2026)}\), but conceptually two can overlap with \(A\). On the shortage side, a shortage also speeds AI adoption (\secref{4.6}); switching that off moves the 2045 oversupply probability to 29\% (main model 28\%), which bounds the overlap. On the surplus side, the historical ways radiologists absorbed a surplus, taking on new services and taking back reads from other clinicians, are also what the forecast's new-task and new-use channels and the reverse of the scope shift represent, so a surplus may be absorbed partly twice. The limits cap the combined effect but do not remove that overlap; the two stricter surplus rules below bound it.
+
+\textbf{Why the fitted surplus side stays in the main model.} One external review argued that today's referrers, who control imaging, would rarely return work to radiologists in a surplus, so surplus absorption should be near zero by assumption. The surplus side is what the 1995--2025 measurements estimate (\secref{6.3}), so v2.0 keeps the fit as the main model and reports two stricter rules next to every headline: no work returns at all (46\% oversupplied in 2045) and work returns only up to 10\% above today's level (31\%).
+
+\textbf{Where the numbers come from.} Each future draws one row of the posterior sample from the history fit (\secref{6.3}): the speed, both limits, today's balance and today's adjustment state together, so their correlations are kept. History shows that the adjustment exists and how fast it works (λ ≈ 0.14 per year, 80\%: 0.04--0.29), but it bounds the limits only from below, at about 0.1, because past imbalances rarely reached them: the surplus-side limit binds at some point in only 8\% of fitted histories. As a result, the posterior intervals in \secref{6.3} for \(b_{\text{down}}\) (\texttt{0.05–0.45}) essentially reproduce its Uniform(0, 0.5) prior and those for \(b_{\text{up}}\) (\texttt{0.07–0.37}) sit near its Uniform(0, 0.41) prior midpoint: data identify \(\lambda\) and a \textasciitilde0.10 floor, not the upper ceiling. Their upper ends come from physical reasoning. In a surplus radiologists can take back at most the imaging that non-radiologists read. In Medicare, non-radiologists performed 27\% of noninvasive diagnostic imaging in 1993 and 33\% in 1999, about half as much as radiologists \citep{maitinoPracticePatternsRadiologists2003}, so radiologists' work could rise by at most about 50\% (\(\ln 1.5=0.41\)) even if every such study moved to them; that is the cap on \(b_{\text{up}}\). Notice, however, that non-radiologist Medicare imaging is heavily concentrated in specialty-owned modalities (echocardiography, OB/GYN ultrasound, bedside point-of-care ultrasound and office orthopedic radiography) that referrers are unlikely to surrender in a surplus; that is why \texttt{shortage\_only} and \texttt{surplus\_cap10} are reported alongside the main fit. The shortage-side cap of 0.5 is a judgment. In a shortage, other physicians take more of the work and radiologists work faster, as in 1998--2005 \citep{levinBendingCurveRecent2011, sunshineHowCouldRadiologist2006}; in a surplus the model assumes the reverse, and the evidence for that side rests mostly on the 2013--2018 recovery.
+
+\textbf{What the headline measures.} Beyond the limits, imbalances persist until residency positions and entry respond, so supply ÷ demand after adjustment measures imbalance the market could not absorb. The headline table therefore also reports the chance of a 10\%+ gap before the adjustment, which is the work that would have to shift to radiologists, or AI uptake that would have to slow, to avoid a surplus. The Jevons accounting (\secref{4.4}) refers to demand before adjustment (\(D^{*}=B-L+I\)). Structures in \secref{8.4} remove the adjustment, stop it absorbing surpluses, cap both limits at 0.15, set them at their caps, or restart it from zero in 2026 (v1.7's design).
+
+\section{5. Parameters and evidence}\label{sec:5}
+
+The model has 66 sampled parameters plus the task-share Dirichlet: 0 graded E, 34 graded A and 32 graded S. The empirical backbone sits mostly in \textbf{fixed calibration targets}: the 2023 workforce, career length, attrition, the flat-residency supply projection, 2026 positions and fill rate, and the demographic projection. The full table is in \hyperref[sec:A]{Appendix A}. What is \emph{not} well supported by data: the speed of general AI progress, the ceilings on AI time savings for non-interpretive tasks, the size of AI-enabled new applications, and regulatory and liability lags for autonomous reading. These are the parameters the sensitivity analysis flags.\textsuperscript{\secref{8}}
+
+\section{6. Calibration and validation}\label{sec:6}
+
+\subsection{6.1 Calibration checks}\label{sec:6.1}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 4\tabcolsep) * \real{0.3518}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 4\tabcolsep) * \real{0.3166}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 4\tabcolsep) * \real{0.3317}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Check
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reference
+\end{minipage} \\
+\midrule
+Supply growth 2023→2055, flat residency (calibration target, matched by construction) & +26.1\% & +25.7\% \citep{christensenProjectedUSRadiologist2025} \\
+Supply growth 2023→2055, flat residency, attrition multiplier 1.2 (calibration end-point, not independent) & +22.4\% & +20.9\% with post-COVID attrition \citep{rulaRadiologistShortageWorkforce2026} \\
+Matched to the Neiman update: demographics-only demand, post-COVID attrition, flat positions, no AI, no market adjustment: supply ÷ demand (consistency check) & median 0.96 (2035), 0.99 (2045), 0.99 (2055) & shortage ``fairly static'' if no action is taken \citep{rulaRadiologistShortageWorkforce2026} \\
+Same, but with this model's per-person and complexity growth and blended attrition (accounting only) & median 0.87 (2035), 0.84 (2045), 0.81 (2055) & shortage ``fairly static'' if no action is taken \citep{rulaRadiologistShortageWorkforce2026} \\
+Mean career length & 34.8 years & 34.2--35.7 years \\
+Aggregate attrition, 2023 & 2.4\%/yr at multiplier 1.0 (the hazard fitted in \secref{4.5}) & 1.1\% (2014) rising to 2.5\% (2022) \citep{rulaRadiologistShortageWorkforce2026} \\
+Demographic growth of imaging work, 2026→2055 & 15.7\% & +16.9\% to +26.9\% for 2023→2055 with higher Census population \citep{christensenProjectedUSImaging2025} \\
+Realized AI time savings by 2031 & median 7.8\% (P90 29\%) & Langlotz: 33\% (14\%--49\%), an ``upper end'' potential if all applications are adopted \citep{langlotzEffectAIRadiologist2025} \\
+Demographics × per-person imaging use, 2026→2055 & median 40\% (80\%: 6\% to 88\%) & 2023→2055 across modalities: +16.9\% to +26.9\% (demographics only), −5.6\% to +45.2\% (recent trends to 2030) \citep{christensenProjectedUSImaging2025}; +17\% to +25\% \citep{rulaRadiologistShortageWorkforce2026} \\
+Baseline radiologist work 2026→2055, no further AI & +43\% median & Exam projections above plus work per exam (complexity); no direct benchmark \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+Matched to the Neiman update's assumptions, the model gives a roughly static shortage, as they do. With this model's own per-person and complexity growth, the no-AI shortage instead deepens slowly; the gap is entirely those demand assumptions.
+
+The starting point is reconstructed from radiology's job-market history in \secref{6.3}, which replaces the rough back-cast of v1.5.
+
+The near-term AI effect is below Langlotz's potential because the model adds documented diffusion, validation and payment lags. It sits within the range of measured real-world effects in §3.1. Unit tests check the calibrations, the exact Jevons identity, copula marginals and correlation signs, regime weights, the shortage feedback, the alternative structures, and that every reference has a link (links were checked by hand, not by the tests).
+
+\subsection{6.2 Backtest on other occupations: forecasting 2025 from a 2016 base}\label{sec:6.2}
+
+Calibration checks show that the model reproduces published projections; they do not show that the \emph{method} forecasts well. To test that, we set the clock back and forecast employment in 2025 from 2016 base-year data. 2016 is a natural base: it is the year of Hinton's ``stop training radiologists'' remark and of large-scale neural machine translation. The 2016 employment counts and the BLS 2016--26 projections were both published in October 2017, so this is a forecast made with information available in late 2017, about eight years ahead; earlier versions wrongly described it as using only information available in 2016.
+
+\textbf{Protocol} (fixed before computing outcomes; code in \texttt{model/backtest.py}). The three occupations share one protocol, and the per-occupation capability dates were judged in 2026, so hindsight may enter. The backtest replays a simplified version of the method, with the same structure and AI-regime mixture but a generic task-exposure model, rather than the full radiology model. Radiology itself is tested from several start years in \secref{6.3}, which replaces the single 2016 radiology hindcast of earlier versions.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Baseline (non-AI) growth} is an equal-weight combination of the BLS 2016--26 projection and the prior decade's trend. Their disagreement sets the baseline uncertainty \citep{clemenCombiningForecastsReview1989}.
+\item
+  \emph{AI layer}, with the same structure as the main model: a share of work exposed to automation (mapped from Frey \& Osborne's 2013 automation probabilities \citep{freyFutureEmploymentHow2013}, the standard estimate in 2016), a capability S-curve timed by the \textbf{same AI-regime mixture} as the main model, an adoption lag, and a demand rebound set by the occupation's demand elasticity (high for software, middle for translation, low for transcription).
+\item
+  Employment data come from the BLS \emph{Occupational Outlook Handbook} (2008, 2018 and 2026 editions) \citep{usbureauoflaborstatisticsComputerSoftwareEngineers, usbureauoflaborstatisticsSoftwareDevelopers201626, usbureauoflaborstatisticsSoftwareDevelopersQuality, usbureauoflaborstatisticsInterpretersTranslators, usbureauoflaborstatisticsInterpretersTranslators201626, usbureauoflaborstatisticsInterpretersTranslatorsa, usbureauoflaborstatisticsMedicalTranscriptionists, usbureauoflaborstatisticsMedicalTranscriptionists201626, usbureauoflaborstatisticsMedicalTranscriptionistsa} (\figref{fig:13}).
+\end{itemize}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig13_backtest}
+\caption{Backtest: forecasts from 2016 base-year data (published in 2017) vs outcomes in 2025 for three automation-exposed occupations. \backlink{fig:13}}\label{fig:13}
+\end{figure}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.2200}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.1200}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.1200}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0550}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.1750}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.1100}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Occupation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Employment 2016 → 2025, actual
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+This method: median (80\% interval)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+BLS + trend combination, no AI layer
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+BLS projection (2016)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Prior trend
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Inside 80\% interval?
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Frey \& Osborne automation probability
+\end{minipage} \\
+\midrule
+Software developers & 1.37 & 1.32 (1.14--1.53) & 1.32 & 1.21 & 1.44 & yes & 0.09 \\
+Interpreters \& translators & 1.08 & 1.29 (1.00--1.65) & 1.36 & 1.16 & 1.58 & yes & 0.38 \\
+Medical transcriptionists & 0.73 & 0.59 (0.38--0.89) & 0.78 & 0.97 & 0.62 & yes & 0.89 \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+\textbf{Results.} All three occupations fell inside the method's 80\% intervals (coverage 100\%), which is weak evidence: three independent, perfectly calibrated 80\% intervals would all contain the outcome about half the time (0.8³ = 51\%). The mean absolute log error was 0.14 for the full method, 0.16 for BLS, 0.20 for trend extrapolation, and \textbf{0.11 for the BLS-plus-trend combination alone}. On average forecast combination did the work. Per occupation, the AI layer helped for translators (log error 0.18 vs 0.22), tied for software developers, and hurt badly for medical transcription, where it over-predicted the decline in medical transcription (median 0.59 vs 0.73; combination alone 0.78), plausibly because speech recognition moved much of the work to editing drafts rather than eliminating it \citep{usbureauoflaborstatisticsMedicalTranscriptionists201626}, a rebound the ``low elasticity'' class understated. Translation growth was over-predicted by every method that used the strong prior trend.
+
+\textbf{Limits.} Three cases cannot establish forecasting skill or calibration at a 40-year horizon. The 2016 inputs were selected in 2026, and the capability timing for each occupation (for example, neural translation reaching production quality around 2022) is a judgment that may carry hindsight even though it was fixed before scoring. Wide intervals make coverage easy. What the backtest does support is narrower: combining forecasts helps, and a generic AI-exposure layer can mislead. Forecasts recorded before outcomes are known would make a stronger test; \secref{10.1} begins that.
+
+\subsection{6.3 Radiology's own history, 1995--2026}\label{sec:6.3}
+
+The occupation backtest asks whether the \emph{method} forecasts employment; it cannot test this model's supply and demand machinery. Radiology's own record can. Its job market went from surplus in the mid-1990s to a deep shortage around 2000, back to balance by 2003--2005, to a surplus for new graduates in 2012--2013, and to today's shortage. Version 1.8 fits that history to the numbers measured at the time, rather than to bands coded by judgment as in v1.6--v1.7, and tests the fitted model by forecasting from four past start years. Code: \texttt{model/market\_fit.py}; data: \texttt{data/market\_indicators.csv}, where every row states its source and how it was read.
+
+\textbf{The measurements.} 33 numbers in five series, each linked to the unobserved imbalance \(x=\ln(\text{demand}\div\text{supply})\) by one equation with a stated error:
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.2513}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1106}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.0704}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.2312}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1608}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1759}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Measurement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Years
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Values
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Linked to the imbalance x by
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Error
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sources
+\end{minipage} \\
+\midrule
+Job listings per job seeker (ACR placement service) & 1995--2008 & 12 & ln(listings ÷ seekers) = 2 asinh(x ÷ 2f) & 0.25--0.30 in logs & \citeplain{licurseUpdateDiagnosticRadiology2006, saketUpdateDiagnosticRadiologist2005, saketkhooFindings2002Help2003, sunshineUpdateDiagnosticRadiologist2004, sunshineUpdateDiagnosticRadiology2007, sunshineUpdateDiagnosticRadiology2008} \\
+Desired workload change (ACR surveys) & 2003--2007 & 2 & net desired change = ln(supply ÷ demand) & 1.2 points & \citeplain{megheaWhosOverworkedWhos2005, soniWhosUnderworkedWhos2010} \\
+Job advertisements in AJR and Radiology & 1998--2002 & 5 & ln ads = a + ln V + ln workforce & 0.15 in logs & \citeplain{coveyJobMarketDiagnostic2000, saketkhooUpdatedFindingsHelp2002, saketkhooFindings2002Help2003} \\
+Hires per graduate (ACR workforce surveys) & 2011--2018 & 8 & ln(hires ÷ 1,200) = c + 0.5 ln(V ÷ U) & 0.12--0.20 in logs & \citeplain{bender2018ACRCommission2019, bluth2012ACRCommission2012, bluth2013ACRCommission2013, bluth2014ACRCommission2014, bluth2016ACRCommission2016, bluth2017ACRCommission2017} \\
+Pay growth relative to other physicians & 2006--2025 & 6 & pay growth gap = β × x(previous year) & 2 points & \citeplain{rsnanewsRadiologistsSeeIncreased2015, RadiologistsTop102023, DoximityRadiologyMakes2025, InterventionalRadiologyTops2026, InflationSwampsSpecialty2007, MGMARadiologistSalaries2011} \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Job listings per job seeker} at the ACR's placement service is a vacancy-to-seeker ratio. On a Beveridge curve, with vacancies \(V\) and seekers \(U\) as shares of the workforce, \(V-U=x\) and \(VU=f^2\) (constant matching efficiency), so \(\ln(V/U)=2\,\text{asinh}(x/2f)\), where \(f\) is the share of positions open (and of radiologists looking) when the market is balanced. The ratio tracked total jobs available (correlation 0.76) and radiologists' relative income in 1990--1998 \citep{sunshineDataProfessionalSociety2002}.
+\item
+  \emph{Desired workload}: ACR surveys asked how much more or less work radiologists wanted if their income moved in proportion. The answers, +0.1\% in 2003 and +3\% in 2007 \citep{megheaWhosOverworkedWhos2005, soniWhosUnderworkedWhos2010}, measure the imbalance directly in FTE units. They fix the scale of the other series, and with it \(f\).
+\item
+  \emph{Job advertisements} in AJR and Radiology are proportional to vacancies. Only 1998--2002 are used: afterwards print advertising moved online and the academic share of advertisements rose, so the index drifts for reasons unrelated to the market.
+\item
+  \emph{Hires per graduate} from the ACR workforce surveys: a graduate's chance of finding a job rises with tightness with an elasticity of about 0.5, the standard estimate for matching functions \citep{petrongoloLookingBlackBox2001}.
+\item
+  \emph{Relative pay growth} in single years with a stated comparison group. The same response β drives the pay readout (\secref{9.2}).
+\end{itemize}
+
+\emph{Drivers.} Supply ÷ demand follows the main model's accounting. It rises with growth in practicing radiologists and in the work each can do, and falls with demographics and with radiologist work per person. Each era's growth rate starts from a range set from published series and is estimated with everything else. Productivity is split at 2003/2004, where the sources measured it: work per hour rose about 15\% in 2000--2003 alone, which is how the 2000 shortage eased \citep{sunshineHowCouldRadiologist2006}, and about 2.4\%/yr afterwards \citep{bhargavanWorkloadRadiologistsUnited2009}.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 8\tabcolsep) * \real{0.2700}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 8\tabcolsep) * \real{0.1100}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 8\tabcolsep) * \real{0.1750}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 8\tabcolsep) * \real{0.2450}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Driver
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Years
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Range used (\%/yr)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fitted: median (80\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sources
+\end{minipage} \\
+\midrule
+Population and aging & 1995--1999 & 1.3 to 1.7 & 1.5 (1.4 to 1.7) & \citeplain{uscensusbureauHistoricalPopulationChange2021, christensenProjectedUSImaging2025} \\
+Population and aging & 2000--2010 & 1.1 to 1.5 & 1.3 (1.1 to 1.5) & \citeplain{uscensusbureauHistoricalPopulationChange2021, christensenProjectedUSImaging2025} \\
+Population and aging & 2011--2019 & 0.9 to 1.3 & 1.1 (1.0 to 1.3) & \citeplain{uscensusbureauHistoricalPopulationChange2021, christensenProjectedUSImaging2025} \\
+Population and aging & 2020--2026 & 0.7 to 1.1 & 0.9 (0.7 to 1.1) & \citeplain{uscensusbureauHistoricalPopulationChange2021, christensenProjectedUSImaging2025} \\
+Radiologist work per person & 1995--1999 & 2.5 to 6 & 5.7 (5.0 to 5.9) & \citeplain{levinBendingCurveRecent2011, bhargavanWorkloadRadiologistsUnited2009, levinNearlyDecadeRapid2017, hongTrendsDiagnosticImaging2020, christensenProjectedUSImaging2025, zamaniUSRadiologyImaging2026} \\
+Radiologist work per person & 2000--2005 & 2.5 to 6.5 & 4.2 (3.3 to 5.1) & \citeplain{levinBendingCurveRecent2011, bhargavanWorkloadRadiologistsUnited2009, levinNearlyDecadeRapid2017, hongTrendsDiagnosticImaging2020, christensenProjectedUSImaging2025, zamaniUSRadiologyImaging2026} \\
+Radiologist work per person & 2006--2008 & -0.5 to 2 & 1.1 (0.1 to 1.8) & \citeplain{levinBendingCurveRecent2011, bhargavanWorkloadRadiologistsUnited2009, levinNearlyDecadeRapid2017, hongTrendsDiagnosticImaging2020, christensenProjectedUSImaging2025, zamaniUSRadiologyImaging2026} \\
+Radiologist work per person & 2009--2014 & -3 to 0 & -0.4 (-1.3 to -0.1) & \citeplain{levinBendingCurveRecent2011, bhargavanWorkloadRadiologistsUnited2009, levinNearlyDecadeRapid2017, hongTrendsDiagnosticImaging2020, christensenProjectedUSImaging2025, zamaniUSRadiologyImaging2026} \\
+Radiologist work per person & 2015--2019 & 0 to 2.5 & 1.4 (0.6 to 2.2) & \citeplain{levinBendingCurveRecent2011, bhargavanWorkloadRadiologistsUnited2009, levinNearlyDecadeRapid2017, hongTrendsDiagnosticImaging2020, christensenProjectedUSImaging2025, zamaniUSRadiologyImaging2026} \\
+Radiologist work per person & 2020--2021 & -1 to 1 & 0.3 (-0.6 to 0.9) & \citeplain{levinBendingCurveRecent2011, bhargavanWorkloadRadiologistsUnited2009, levinNearlyDecadeRapid2017, hongTrendsDiagnosticImaging2020, christensenProjectedUSImaging2025, zamaniUSRadiologyImaging2026} \\
+Radiologist work per person & 2022--2026 & 0.5 to 3 & 1.6 (0.7 to 2.6) & \citeplain{levinBendingCurveRecent2011, bhargavanWorkloadRadiologistsUnited2009, levinNearlyDecadeRapid2017, hongTrendsDiagnosticImaging2020, christensenProjectedUSImaging2025, zamaniUSRadiologyImaging2026} \\
+Work capacity per radiologist & 1995--1999 & 1 to 3.5 & 1.4 (1.1 to 2.1) & \citeplain{bhargavanWorkloadRadiologistsUnited2009, sunshineHowCouldRadiologist2006, zamaniUSRadiologyImaging2026} \\
+Work capacity per radiologist & 2000--2003 & 3.5 to 6 & 4.2 (3.6 to 5.1) & \citeplain{bhargavanWorkloadRadiologistsUnited2009, sunshineHowCouldRadiologist2006, zamaniUSRadiologyImaging2026} \\
+Work capacity per radiologist & 2004--2008 & 1.5 to 3.5 & 2.8 (2.1 to 3.3) & \citeplain{bhargavanWorkloadRadiologistsUnited2009, sunshineHowCouldRadiologist2006, zamaniUSRadiologyImaging2026} \\
+Work capacity per radiologist & 2009--2017 & 0 to 2 & 0.4 (0.1 to 1.1) & \citeplain{bhargavanWorkloadRadiologistsUnited2009, sunshineHowCouldRadiologist2006, zamaniUSRadiologyImaging2026} \\
+Work capacity per radiologist & 2018--2026 & -0.5 to 1 & 0.0 (-0.4 to 0.7) & \citeplain{bhargavanWorkloadRadiologistsUnited2009, sunshineHowCouldRadiologist2006, zamaniUSRadiologyImaging2026} \\
+Practicing radiologists (FTE) & 1995--2010 & 1.5 to 2.4 & 1.8 (1.6 to 2.2) & \citeplain{rosenkrantzUSRadiologistWorkforce2016, malhotraEvolvingUSRadiologist2026, christensenProjectedUSRadiologist2025} \\
+Practicing radiologists (FTE) & 2011--2022 & 0.5 to 1.5 & 0.8 (0.5 to 1.2) & \citeplain{rosenkrantzUSRadiologistWorkforce2016, malhotraEvolvingUSRadiologist2026, christensenProjectedUSRadiologist2025} \\
+Practicing radiologists (FTE) & 2023--2026 & 0.6 to 1.5 & 1.1 (0.7 to 1.4) & \citeplain{rosenkrantzUSRadiologistWorkforce2016, malhotraEvolvingUSRadiologist2026, christensenProjectedUSRadiologist2025} \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+\textbf{Fit.} Ensemble Markov chain Monte Carlo \citep{goodmanEnsembleSamplersAffine2010} over 27 unknowns: the 1995 balance, the adjustment speed and both limits, \(f\), two measurement intercepts, β and 19 driver rates. The sampler mixes slowly (acceptance about 8\%), so 4 independently started ensembles of 120 walkers each run 50,000 steps and discard the first 20,000. Convergence is checked by rank-normalized split \(\hat R\) across the ensembles for every quantity the forecast draws, including the surplus-side limit and today's balance and adjustment state: at most 1.002 (1.01 is the usual threshold). The Monte Carlo error of each posterior median, from the spread of the ensembles' medians, is at most 0.005. (Releases before this one used a few thousand steps and a diagnostic that compared walkers within one ensemble; longer runs moved the posterior median speed from about 0.23 to 0.14.)
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 8\tabcolsep) * \real{0.3000}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 8\tabcolsep) * \real{0.2100}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 8\tabcolsep) * \real{0.1350}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 8\tabcolsep) * \real{0.2300}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 8\tabcolsep) * \real{0.1250}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Prior
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fitted: median (80\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+One limit for both sides
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+No adjustment
+\end{minipage} \\
+\midrule
+Adjustment speed λ (share of a gap closed per year) & 0--0.8 & 0.14 (0.04--0.29) & 0.14 (0.04--0.27) & 0 \\
+Shortage-side limit (log) & 0--0.5 & 0.25 (0.05--0.45) & 0.27 (0.08--0.45) & 0 \\
+Surplus-side limit (log) & 0--0.41 & 0.22 (0.07--0.37) & (same as above) & 0 \\
+Balanced vacancy rate f & lognormal, median 0.05 & 6.6\% (5.2\%--8.3\%) & 6.6\% (5.2\%--8.3\%) & 5.8\% (4.6\%--7.1\%) \\
+Pay response β & lognormal, median 1 & 0.92 (0.62--1.35) & 0.94 (0.62--1.37) & 0.85 (0.58--1.26) \\
+Supply ÷ demand, 2026 & (derived) & 0.94 (0.90--0.97) & 0.94 (0.90--0.97) & 0.92 (0.88--0.96) \\
+Cumulative adjustment since 1995, in 2026 (log) & (derived) & 0.01 (−0.02--0.06) & 0.01 (−0.01--0.07) & 0 \\
+Work per person, 2022--2026 (\%/yr) & 0.5--3.0 & 1.6 (0.7--2.6) & 1.6 (0.7--2.6) & 1.4 (0.7--2.5) \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig15_history}
+\caption{Supply ÷ demand, 1995--2026, fitted to measured indicators (median and 80\% range), with and without the market adjustment. Markers convert each measurement to supply ÷ demand with the fitted measurement equations. \backlink{fig:15}}\label{fig:15}
+\end{figure}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The fit reproduces most measurements within their stated errors.} Of 30 point measurements, 18 lie within one standard error of the fit and 27 within two; 3 of 3 bounds are respected to within one standard error. The misses are in the speed of the 1998--2000 swing: job advertisements (0 of 5 within one standard error) and listings per seeker in 2000, because growth rates held constant within eras cannot turn as sharply as the market did.
+\item
+  \textbf{The scale is pinned by the workload surveys.} At balance about 7\% of positions are open and as many radiologists are looking. On that scale the fitted shortage in 2000 was about 4\% and the 1995 surplus about 12\% (medians).
+\item
+  \textbf{The adjustment is not identified by the in-sample fit alone.} With no adjustment, the fitted history matches the data almost as well, because the driver rates absorb the difference, and above roughly 0.10 the posteriors of both \(b_{\text{down}}\) and \(b_{\text{up}}\) essentially reflect their uniform priors (\secref{4.7}). The case for the adjustment comes from forecasting (below).
+\item
+  \textbf{Today's balance:} 0.94 (80\%: 0.90--0.97), resting for the recent years mainly on measured pay and on work per person growing about 1.6\%/yr in 2022--2026 (\figref{fig:15}).
+\end{itemize}
+
+\textbf{Forecasting from past start years.} From 2002, 2007, 2012 and 2016 the whole model is refitted on the measurements that had been \emph{published} by then (each measurement is dated by the earliest source reporting it, so, for example, a 2005 paper's statement about the 1997 market is not used from 2002), and the method's rules forecast what came next: growth in work per person and in capacity per radiologist projected from the past, demographics and headcount from their fitted rates over the five years before the start year (what a forecaster could have projected), and the adjustment continued. The driver ranges themselves come from series published later, a remaining source of hindsight. The fits use 3, 18, 22 and 27 measurements from the four start years, and the scores cover 22 distinct later measurements. Three demand rules are tried, because v1.6 found that extrapolating recent trends was the main failure: the last five years' trend (v1.6's rule), the average since 1995, and halfway between. Each later measurement within 16 years is scored by its log predictive density (higher is better). Two naive forecasts use the same measurement equations: persistence (supply ÷ demand drifts from its last state at the historical rate) and always balanced (near 1, with the historical spread). Numbers of scored measurements are in parentheses.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.0650}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1350}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1350}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1350}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1300}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Forecasting rule
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+All
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+From 2002 (19)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+From 2007 (12)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+From 2012 (10)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+From 2016 (5)
+\end{minipage} \\
+\midrule
+Accounting + adjustment, recent trend in demand (v1.6 rule) & \textbf{−1.68} & −1.30 & −1.60 & −2.44 & −1.81 \\
+Accounting + adjustment, halfway between recent and long-run demand growth & \textbf{−1.57} & −1.32 & −1.50 & −2.04 & −1.79 \\
+Accounting + adjustment, long-run demand growth & \textbf{−1.59} & −1.67 & −1.50 & −1.52 & −1.67 \\
+Accounting only, recent trend & \textbf{−2.20} & −2.06 & −1.80 & −3.06 & −1.97 \\
+Accounting only, long-run & \textbf{−2.08} & −2.59 & −1.56 & −1.87 & −1.85 \\
+Persistence: no change from the last state, drifting at the historical rate & \textbf{−1.46} & −1.22 & −1.29 & −1.90 & −1.93 \\
+Always balanced: supply ÷ demand near 1 with the historical spread & \textbf{−1.39} & −1.22 & −1.23 & −1.68 & −1.84 \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig16_past_forecasts}
+\caption{Mean log score of later measurements for forecasts made from each start year (dots) and on average (bars). \backlink{fig:16}}\label{fig:16}
+\end{figure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{The market adjustment helps.} Under every demand rule it beats accounting alone: by 0.5 per measurement on average, in 85\% of paired comparisons, and from every start year.
+\item
+  \textbf{On average nothing structural beats the naive forecasts, but the average leans on 2002.} Averaged over start years, assuming a balanced market scores best and persistence second. The 2002 refit could use only 3 measurements published by then and is scored on 19 later ones, the most of any start year; from 2012 and 2016 the model with the adjustment beat both naive forecasts. Radiology's market has corrected itself more than accounting plus a fitted adjustment can explain, at least early in the record. The model's characteristic failure is a projected imbalance that persists: from 2012 the trend rule carried the post-2008 decline in imaging per person forward and forecast a growing surplus, when the market recovered.
+\item
+  \textbf{The demand rule matters as much as the adjustment, and none wins everywhere.} The long-run average did best from 2012 and 2016 and worst from 2002, just after the boom years. The three rules were compared after v1.6's failure was known, so this comparison is not blind (\figref{fig:16}).
+\end{enumerate}
+
+The naive forecasts can say nothing about AI, a shock larger than anything in this history, which is why the structural model is needed. But for imbalances of historical size the market has been more self-correcting than the model, so the oversupply probabilities outside the transformative branch may be too high rather than too low.
+
+\textbf{Supply check.} The cohort machinery against measured supply history: v1.9's (flat entry before 1995, fixed hazard) and v2.0's, fitted to these rows (\secref{4.5}):
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 6\tabcolsep) * \real{0.3750}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 6\tabcolsep) * \real{0.1400}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 6\tabcolsep) * \real{0.3550}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 6\tabcolsep) * \real{0.1300}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Check
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Measured
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+v1.9 machinery (flat entry before 1995)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+v2.0 (fitted; used by the forecast)
+\end{minipage} \\
+\midrule
+Practicing radiologists, 1995→2011 & +39\% \citep{rosenkrantzUSRadiologistWorkforce2016} & about unchanged (0\%) & +41\% \\
+Practicing radiologists, 2010→2022 & +12\% \citep{malhotraEvolvingUSRadiologist2026} & +8\% & +20\% \\
+Share of radiologists leaving practice, 2014 & 1.1\% \citep{rulaRadiologistShortageWorkforce2026} & 2.8\% & 2.0\% \\
+Share of radiologists leaving practice, 2019 & 2.0\% \citep{rulaRadiologistShortageWorkforce2026} & 2.8\% & 2.3\% \\
+Share of radiologists leaving practice, 2022 & 2.5\% \citep{rulaRadiologistShortageWorkforce2026} & 2.7\% & 2.4\% \\
+Mean career length (years) & 34.2--35.7 \citep{christensenProjectedUSRadiologist2025} & 34.1 & 34.8 \\
+Flat positions after 2024: radiologists in 2055 vs 2023 & +26\% \citep{christensenProjectedUSRadiologist2025} & +24\% (with 1.20 entrants per DR position) & +26\% \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+The fit cannot meet every row: the 1995--2011 count comes from the Area Health Resources Files and the later counts and exit rates from Medicare enrollment, and no single entry history and hazard reproduce both the +39\% of 1995--2011 and the +12\% of 2010--2022. It balances them, matches the flat-positions projection, and replaces a machinery that implied no growth at all before 2011.
+
+\textbf{What the history sets in the forecast:} the adjustment's speed and limits, today's balance and today's adjustment state (\secref{4.7}), drawn jointly; and the pay response (\secref{9.2}). Per-person imaging growth (\secref{4.1}) remains a judgment informed by it.
+
+\textbf{Limits.} 33 numbers from five instruments with different coverage, most of them from one professional society. The measurement equations are standard but simplified: the placement service at one annual meeting stands in for the national vacancy-to-seeker ratio, and the hires series has its own intercept. The driver ranges were set in 2026 with the outcomes known. The adjustment's limits were learned from imbalances of about ±15\%, so applying them to AI-driven shifts several times larger is an extrapolation, which is why the physical cap and the alternative structures in \secref{8.4} matter.
+
+\subsection{6.4 Check against Medicare claims, 2010--2025}\label{sec:6.4}
+
+The two inputs above that matter most outside AI, imaging growth and the market's ability to absorb a surplus, rested on judgment and on a 1990s study. Public claims now allow a direct check. We used Medicare's yearly procedure summaries, which total every Part B fee-for-service imaging claim from 2010 to 2025 \citep{pendingcmspsps} (about 231 million rows, read in full), valued each year's reads at 2025 work RVUs, and divided by enrollment \citep{pendingcmsenrollment}. The main model is unchanged by this section; the claims enter as alternatives in \secref{8.4}.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig18_claims}
+\caption{(A) Radiologist work per Medicare fee-for-service beneficiary at fixed 2025 work RVUs, by modality. *All imaging is also adjusted for the changing ages of beneficiaries. (B) Cumulative shift of imaging work toward radiologists: measured in claims with the mix of exams held fixed (bar: by exam code to by modality), and in the fitted market history before and after adding the claims (median, 80\% range). \backlink{fig:18}}\label{fig:18}
+\end{figure}
+
+\textbf{Imaging growth: the assumed rate holds up.} Radiologists' imaging work per beneficiary grew 2.5\%/yr from 2013 to 2025 after adjusting for age, at the same pace before 2019 (2.5\%) and after (2.5\%), led by CT (4.4\%), mammography (4.8\%, largely tomosynthesis) and MRI (3.5\%); radiography fell 2.1\% a year. Medicare Advantage enrollees' imaging grew at least as fast in 2019--2023 (CT 4.3\% against 3.3\%) \citep{pendingcmsmaphysician}, so healthier people leaving fee-for-service does not explain the rise. This does not support the view that imaging use is declining \citep{pendingcutler2026}, at least for work done by radiologists in Medicare.
+
+Medicare covers about 40\% of outpatient imaging work, and use grew more slowly under 65. The Medical Expenditure Panel Survey \citep{pendingmeps} covers all ages, but its 2018 redesign makes its trend ambiguous: imaging work per person grew 2.1\%/yr read as one series and not at all with a break in 2018. Claims settle which reading is closer. The mix of the two that reproduces the claims trend for people 65 and over (weight 0.68 on one series) gives 1.5\%/yr for all ages, and subtracting the survey's gap between older and younger people from the claims gives 1.6\%/yr (sampling error about 0.2 points; the redesign matters more). The model starts at 1.6\%/yr: 1.2 for use and 0.4 for work per exam. That center was a judgment; it now has independent support for the past decade. How long growth lasts remains a judgment, so the input stays graded subjective. The most recent years were faster (4.1\%/yr in Medicare in 2022--2025), partly a rebound.
+
+\textbf{The market adjustment: right direction, smaller size.} The model says work moves toward radiologists when they are plentiful and away when they are scarce. With the mix of exams held fixed, radiologists' share of Medicare imaging work rose 1.3--2.7\% in the soft market of 2010--2018 and fell 0.5--0.9\% in 2018--2025. The signs are as predicted. The fitted history implied larger moves: +4.0\% and −2.7\%. Claims see only one payer and one margin (which specialty reads, not hours, deferred exams or locum use), so we do not expect equality. Adding the measured shifts to the fit with a standard error of 2 points lowers the adjustment speed from 0.14 to 0.07 a year: about half as fast.
+
+\textbf{Room to absorb a surplus: a third, and half of it is cardiac.} The limit in \secref{4.7} used 1993 and 1999 study counts, about half of radiologists' volume. In 2025 other clinicians' reads were 33\% of radiologists' total work, and nearly half of that was echocardiography, which radiologists are not trained to take over. Without heart ultrasound and nuclear imaging the room is 15\%. The physical cap barely matters (28\% oversupplied in 2045, against 28\%), because most futures' fitted limits are already below it; the narrower one gives 30\%. Who reads depends on setting: ordering providers read 43.6\% of office imaging in 2022, but only 5--6\% of CT and MRI \citep{pendingchristensenself2025}.
+
+\textbf{What it does to the forecast.} Refitting speed alone raises 2045 oversupply to 33\% (17\% without transformative AI). Refitting speed and recent imaging growth together, with the measured cap, gives 32\% (16\%): faster past growth implies a deeper shortage today (supply ÷ demand 0.89 instead of 0.94), which offsets part of the slower adjustment. Both sit inside the range of \secref{8.4}, a few points above the main model.
+
+This pulls against \secref{6.3}, where the market corrected itself faster than the model predicted. Both can hold if much of the correction runs through margins that claims cannot see, such as hours, pace, hiring and deferred exams. We cannot tell which matters more for a large AI-driven surplus, so the main fit stays as it was and the claims version is reported beside it.
+
+\textbf{Two further checks.} \emph{Today's shortage:} mean time from Medicare exam to interpretation doubled from 2014 to 2023 (+113\%; CT +318\%), mostly in 2022--2023 \citep{pendingchristensentat2026}, and kept rising in 2024 \citep{pendingdraketat2026}. The model uses neither series, and both agree with the shortage it infers from pay. \emph{Adoption of paid AI:} the closest precedent for a paid autonomous read is retinal screening AI, with its own billing code since 2021. Medicare paid for only 7,495 such reads under fee-for-service in 2025. AI blood-flow estimates, which are paid on top of a physician's read, reached 18\% of coronary CT angiograms in 2025, the second year of its permanent code. Our four adoption precedents (\secref{4.3}) may therefore be fast for autonomous reading; halving the speed gives 27\% in 2045.
+
+\textbf{Limits of the check.} Medicare is one payer; the survey excludes hospital stays; the bridge between them is approximate; work RVUs measure standard effort, not images per study; and the size of the error allowed on the measured shift is a judgment.
+
+\section{7. Results}\label{sec:7}
+
+\subsection{7.1 Demand and supply}\label{sec:7.1}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig01_demand_supply}
+\caption{Radiologist FTE demand (after the market adjustment) and supply, both in units of 2026 demand, median with 50\% and 80\% intervals. Supply starts below 1 because 2026 is a shortage; where the lines cross, supply equals demand. \backlink{fig:1}}\label{fig:1}
+\end{figure}
+
+Against 2026, median FTE demand is about unchanged (0\%) in 2035, +11\% in 2045 and +23\% in 2066. This is demand after the market adjustment, which pulls it toward supply, so the two medians in \figref{fig:1} converge partly by construction; before the adjustment the median workload is +4\% in 2035 and +10\% in 2045 (80\%: −40\% to +46\%). Baseline workload rises +31\% by 2045 without further AI.\textsuperscript{\secref{7.7}} Supply is the most predictable part for about a decade, because those cohorts are already in training (completion, retirement and hours remain uncertain): relative to 2026 supply, the median index is 1.08 in 2035 (≈41,519 radiologists) and 1.20 in 2045.\textsuperscript{\secref{4.5}}
+
+\subsection{7.2 The supply/demand balance}\label{sec:7.2}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig02_ratio}
+\caption{Supply ÷ demand. Below 1 is a shortage; above 1.10 meaningful oversupply. \backlink{fig:2}}\label{fig:2}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig04_probabilities}
+\caption{Probability of adverse outcomes over time. \backlink{fig:4}}\label{fig:4}
+\end{figure}
+
+Year by year, the median ratio shows the shortage easing by 2030 and the market staying close to balance afterward (median ratio 1.02 in 2035 and 1.02 in 2045), because the market adjustment absorbs moderate imbalances. The tails remain: the probability of meaningful oversupply rises from 4\% (2030) to 23\% (2035), 28\% (2045) and 30\% (2055), and a shortage worse than 10\% has probability 10\% in 2045. The market adjustment uses most of its limit in those tails: its median is 0\% in 2045 (80\%: -14\% to 21\% of demand) (\figref{fig:2}; \figref{fig:4}).
+
+\subsection{7.3 AI productivity and autonomy}\label{sec:7.3}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig03_ai}
+\caption{AI productivity multiplier and AI-first/autonomous share. \backlink{fig:3}}\label{fig:3}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig10_pipeline}
+\caption{The regulatory pipeline by autonomy tier. Adoption dates are on the unaccelerated clock: a shortage speeds adoption in the simulation, so in shortage futures 50\% adoption comes somewhat earlier than shown. \backlink{fig:10}}\label{fig:10}
+\end{figure}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.2714}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1307}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1307}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1508}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1859}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1307}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Tier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Capable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Validated
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+FDA-authorized
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Paid \& liability-accepted
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+50\% of eventual adoption
+\end{minipage} \\
+\midrule
+Tier 1 --- normal radiographs \& negative screens & 2023 (2022--2023) & 2026 (2024--2029) & 2029 (2027--2033) & 2033 (2029--2044) & 2038 (2033--2049) \\
+Tier 2 --- other radiographs, screening mammography, standardized follow-up & 2030 (2027--2040) & 2035 (2030--2045) & 2038 (2032--2050) & 2044 (2035--2061) & 2049 (2038--2067) \\
+Tier 3 --- most CT, MRI, US \& NM & 2038 (2030--2062) & 2044 (2034--2068) & 2050 (2037--2075) & 2059 (2042--2090) & 2064 (2045--2096) \\
+Tier 4 --- hardest remaining work & 2049 (2034--2091) & 2057 (2038--2099) & 2064 (2043--2107) & 2077 (2049--2125) & 2081 (2052--2131) \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+Tier 1 is typically payable in the early 2030s, but tier 3 (complex cross-sectional work, where most radiologist time goes) only in the 2050s. The upper tail of productivity (P90 2.99× in 2045) comes from the transformative branch.\textsuperscript{\secref{7.5}} (\figref{fig:3}; \figref{fig:10})
+
+\subsection{7.4 Jevons accounting: does AI-induced demand offset AI productivity?}\label{sec:7.4}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig05_jevons}
+\caption{Labor saved versus AI-induced demand by channel (left) and the offset ratio (right). \backlink{fig:5}}\label{fig:5}
+\end{figure}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.3564}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1287}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1287}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1287}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1287}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1287}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2030
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2035
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2045
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2055
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2066
+\end{minipage} \\
+\midrule
+Labor saved by AI productivity (mean, share of 2026 FTE) & 0.090 & 0.260 & 0.438 & 0.555 & 0.668 \\
+↳ induced: Cheaper interpretation (price) & +0.004 & +0.008 & +0.011 & +0.013 & +0.014 \\
+↳ induced: Faster turnaround \& availability & +0.009 & +0.019 & +0.028 & +0.032 & +0.038 \\
+↳ induced: Scanner throughput / latent demand & +0.014 & +0.026 & +0.038 & +0.043 & +0.048 \\
+↳ induced: New applications \& screening & +0.024 & +0.044 & +0.072 & +0.090 & +0.107 \\
+↳ induced: Incidental findings \& follow-up & +0.005 & +0.013 & +0.021 & +0.025 & +0.027 \\
+↳ induced: New radiologist tasks & +0.004 & +0.017 & +0.056 & +0.074 & +0.083 \\
+↳ induced: Utilization management (AI) & −0.011 & −0.021 & −0.024 & −0.024 & −0.025 \\
+↳ induced: Scope shift to non-radiologists & −0.002 & −0.006 & −0.019 & −0.031 & −0.040 \\
+\textbf{Net AI-induced demand (mean)} & 0.046 & 0.100 & 0.184 & 0.223 & 0.253 \\
+Offset ratio, induced ÷ saved: median (P10--P90) & 0.47 (0.03--1.06) & 0.39 (0.15--0.74) & 0.49 (0.17--0.85) & 0.48 (0.15--0.83) & 0.44 (0.15--0.77) \\
+Ratio of means & 0.51 & 0.38 & 0.42 & 0.40 & 0.38 \\
+\textbf{P(true Jevons paradox: induced \textgreater{} saved)} & 11.7\% & 2.5\% & 4.4\% & 4.0\% & 2.8\% \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+\begin{itemize}
+\tightlist
+\item
+  Induced demand offsets a median 39\% (2035), 49\% (2045) and 44\% (2066) of the labor AI saves. A true Jevons paradox occurs in 2.5\% of worlds in 2035 and 4.0\% in 2055. Early on (2030) it is more common (12\%) because throughput gains can arrive before reading-time savings.
+\item
+  Cheaper interpretation is the weakest channel. The professional fee is about 10\%--30\% of an exam's all-in price \citep{RadiologyAlignmentCommon}, and demand is price-inelastic (≈−0.2) \citep{manningHealthInsuranceDemand1987, aron-dineRANDHealthInsurance2013}, so halving interpretation cost adds roughly 1\%--2\% more exams.
+\item
+  The large channels are new applications, new radiologist tasks, throughput/latent demand and faster turnaround: the ``reinstatement'' and ``new work'' mechanisms \citep{acemogluAutomationNewTasks2019, autorNewFrontiersOrigins2024}. Recent literature suggests AI tends to \emph{add} radiologist work \citep{kweeWorkloadDiagnosticRadiologists2025}. Capacity limits remove on average 12\% of potential induced exams in 2045.
+\item
+  In Bessen's terms \citep{bessenAutomationJobsWhen2019}, radiologist demand behaves like a mature, fairly inelastic market (\figref{fig:5}).
+\end{itemize}
+
+\subsection{7.5 AI-progress regimes}\label{sec:7.5}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig11_regimes}
+\caption{Median demand by AI-progress regime. \backlink{fig:11}}\label{fig:11}
+\end{figure}
+
+\figref{fig:11} compares median FTE demand across the four regimes against overall supply.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 12\tabcolsep) * \real{0.1500}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 12\tabcolsep) * \real{0.0700}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 12\tabcolsep) * \real{0.2900}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 12\tabcolsep) * \real{0.0900}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 12\tabcolsep) * \real{0.1400}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 12\tabcolsep) * \real{0.1050}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 12\tabcolsep) * \real{0.1550}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+AI regime
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Weight
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Timeline multiplier M
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Median demand 2035 / 2045 / 2055
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AI productivity 2045
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AI-first share 2045
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P(oversupply) 2035 / 2045 / 2055
+\end{minipage} \\
+\midrule
+Stall & 26\% & 1.6--3.0 & 1.04 / 1.14 / 1.24 & 1.22× & 5\% & 2\% / 12\% / 13\% \\
+Trend & 40\% & ≈0.65--1.6 (median 1) & 1.02 / 1.14 / 1.22 & 1.35× & 7\% & 6\% / 12\% / 14\% \\
+Fast & 13\% & 0.40--0.65 & 1.01 / 1.12 / 1.19 & 1.41× & 9\% & 9\% / 13\% / 19\% \\
+Transformative & 21\% & 0.25--0.45 + ceilings lifted & 0.80 / 0.72 / 0.65 & 2.96× & 40\% & 92\% / 90\% / 89\% \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+Excluding the transformative branch, the 2045 oversupply probability is 12\%, and the probability that 2045 demand is below 80\% of today's is \textless1\%. Inside the transformative branch, structural demand before the market adjustment falls below half of today's level in 24\% of futures in 2045 and 40\% in 2066, compared with 9\% and 23\% after the adjustment returns work to radiologists (median +19\% in 2055). Two residual terms also cushion the floor: AI oversight and new radiologist tasks together account for 35\% of remaining 2066 demand in transformative futures (\texttt{tai\_no\_surplus} in \secref{8.4} tests switching off surplus return inside this branch).
+
+\subsection{7.6 How the job changes}\label{sec:7.6}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig08_composition}
+\caption{Task composition of radiologist working time (mean across worlds). \backlink{fig:8}}\label{fig:8}
+\end{figure}
+
+\figref{fig:8} shows how mean radiologist working time shifts across tasks from 2026 to 2066. By 2045, interpretation and drafting fall from 60\% to 46\% of the workday, while consultation, procedures, AI oversight and new tasks expand to make up the rest---an implication of the task ceilings in \secref{4.2} rather than an independent finding.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Task & 2026 & 2035 & 2045 & 2055 & 2066 \\
+\midrule
+Interpretation / reporting & 42\% & 41\% & 36\% & 32\% & 29\% \\
+Measurement \& report drafting & 18\% & 12\% & 10\% & 9\% & 8\% \\
+Clinical synthesis \& consultation & 13\% & 13\% & 14\% & 14\% & 15\% \\
+Administrative (protocoling, QA) & 15\% & 13\% & 12\% & 13\% & 13\% \\
+Physical / procedural & 12\% & 16\% & 16\% & 17\% & 17\% \\
+AI oversight (new task) & \textless1\% & 4\% & 6\% & 8\% & 9\% \\
+Other new radiologist tasks & 0\% & 2\% & 6\% & 8\% & 8\% \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+\subsection{7.7 Baseline demand without further AI}\label{sec:7.7}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig09_baseline}
+\caption{Baseline radiologist workload with AI frozen at 2026 levels. \backlink{fig:9}}\label{fig:9}
+\end{figure}
+
+Without further AI, workload would grow a median +17\% by 2035 and +43\% by 2055 (P10--P90: +5\% to +97\%). That growth is one reason the median market stays near balance: AI in the median world mostly absorbs growth that would otherwise deepen the shortage. It is also the most consequential non-AI input (\secref{8.1}) (\figref{fig:9}).
+
+\section{8. Sensitivity analysis}\label{sec:8}
+
+\subsection{8.1 Which assumptions move the forecast?}\label{sec:8.1}
+
+Each assumption group is pinned at its 10th and then its 90th percentile while all other inputs keep their distributions (the main run's 40,000 draws, common random numbers, so the reference row is the headline). The percentile is that of the group as a whole among futures consistent with events: a group is placed at the setting its members typically take where a combined index of the group sits at that percentile (v2.0.1). Pinning each member at its own percentile instead can describe a combination events have already ruled out: with the three regulatory lags each at their 10th percentile, an autonomous read clears the FDA before late 2026 in almost every future, so in v2.0 only 26 of 16,000 survived and that row was noise. Every row now keeps at least 51\% of the draws. A group's tail is still a tail: for future imaging utilization, the 10th- and 90th-percentile settings move all three of its inputs together, so the milder prior sets in \secref{8.4} are a better guide to its plausible effect. Bold rows are six commonly debated assumptions (\figref{fig:6}; \figref{fig:6b}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig06_tornado}
+\caption{Tornado: median FTE demand in 2045. \backlink{fig:6}}\label{fig:6}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig06b_tornado_oversupply}
+\caption{Tornado: probability of meaningful oversupply in 2045. \backlink{fig:6b}}\label{fig:6b}
+\end{figure}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 12\tabcolsep) * \real{0.3636}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 12\tabcolsep) * \real{0.0707}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 12\tabcolsep) * \real{0.0707}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 12\tabcolsep) * \real{0.0707}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 12\tabcolsep) * \real{0.1414}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 12\tabcolsep) * \real{0.1414}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 12\tabcolsep) * \real{0.1414}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Assumption group (10th → 90th percentile)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Median demand 2035
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Median demand 2045
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Median demand 2055
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P(oversupply) 2035
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P(oversupply) 2045
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P(oversupply) 2055
+\end{minipage} \\
+\midrule
+AI capability speed & 1.04 → 0.78 & 1.14 → 0.68 & 1.23 → 0.61 & 2\% → 95\% & 11\% → 94\% & 14\% → 92\% \\
+\textbf{Future imaging utilization} & 0.95 → 1.07 & 1.01 → 1.22 & 1.02 → 1.36 & 30\% → 17\% & 51\% → 16\% & 57\% → 15\% \\
+Today's shortage (2026 S/\allowbreak{}D) & 0.97 → 1.03 & 1.07 → 1.13 & 1.14 → 1.20 & 22\% → 25\% & 26\% → 30\% & 29\% → 31\% \\
+Assistive-AI time savings & 1.02 → 0.99 & 1.12 → 1.09 & 1.19 → 1.14 & 21\% → 26\% & 26\% → 31\% & 29\% → 33\% \\
+\textbf{Regulatory delay} & 1.00 → 1.01 & 1.09 → 1.12 & 1.15 → 1.19 & 25\% → 22\% & 32\% → 24\% & 34\% → 27\% \\
+\textbf{New imaging applications} & 0.99 → 1.02 & 1.09 → 1.12 & 1.16 → 1.19 & 25\% → 21\% & 30\% → 25\% & 32\% → 28\% \\
+Residency slot growth & 1.00 → 1.00 & 1.10 → 1.12 & 1.15 → 1.21 & 23\% → 23\% & 26\% → 30\% & 27\% → 35\% \\
+Demographics & 1.00 → 1.01 & 1.10 → 1.11 & 1.16 → 1.19 & 24\% → 22\% & 30\% → 26\% & 32\% → 28\% \\
+\textbf{Scanner throughput \& capacity} & 1.00 → 1.01 & 1.10 → 1.11 & 1.17 → 1.18 & 25\% → 22\% & 30\% → 27\% & 31\% → 30\% \\
+Attrition & 1.01 → 1.00 & 1.11 → 1.10 & 1.18 → 1.17 & 24\% → 23\% & 29\% → 28\% & 31\% → 30\% \\
+\textbf{AI-first / autonomous adoption} & 1.01 → 1.00 & 1.11 → 1.10 & 1.18 → 1.16 & 23\% → 23\% & 27\% → 29\% & 29\% → 32\% \\
+Price elasticity \& pass-through & 1.00 → 1.01 & 1.10 → 1.11 & 1.17 → 1.18 & 24\% → 22\% & 29\% → 27\% & 31\% → 30\% \\
+Market adjustment & 1.00 → 1.00 & 1.10 → 1.11 & 1.16 → 1.18 & 24\% → 23\% & 34\% → 24\% & 38\% → 24\% \\
+Shortage-driven AI adoption & 1.01 → 1.00 & 1.10 → 1.11 & 1.17 → 1.17 & 23\% → 23\% & 29\% → 28\% & 30\% → 30\% \\
+\textbf{Residency adjustment} & 1.00 → 1.00 & 1.11 → 1.10 & 1.18 → 1.17 & 23\% → 23\% & 29\% → 27\% & 32\% → 28\% \\
+\emph{All assumptions at their sampled distributions (reference)} & 1.00 & 1.11 & 1.17 & 23\% & 28\% & 30\% \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Future imaging utilization} is the most important named assumption. It moves the 2045 oversupply probability from 51\% to 16\%.
+\item
+  \textbf{AI capability speed} is the largest single driver, mostly through whether a world falls in the transformative branch.
+\item
+  \textbf{AI-first adoption} and \textbf{regulatory delay} matter mainly after 2040.
+\item
+  \textbf{New applications} and \textbf{scanner throughput} shift median 2045 demand by about 3 and 1 points of the 2026 level between their low and high settings (the market adjustment absorbs most of what they add).
+\item
+  \textbf{Market adjustment} (fitted to data since v1.8; low and high settings draw posterior rows from the 5th--15th and 85th--95th percentiles of the surplus-side limit, so the other market quantities keep their distribution given that limit) moves the 2045 oversupply probability from 34\% (slow adjustment, low limit) to 24\% (fast, high limit) but barely changes median demand: it trims the tails.
+\item
+  \textbf{Residency adjustment} barely matters before 2045. New entrants are about 3.6\% of the workforce a year and training takes six years, so the pipeline corrects slowly.
+\end{itemize}
+
+\subsection{8.2 Variance-based sensitivity}\label{sec:8.2}
+
+The correlation ratio \(\eta^2=\operatorname{Var}(E[Y\mid X])/\operatorname{Var}(Y)\) estimates first-order variance shares. With correlated inputs it includes effects carried by correlated parameters (\figref{fig:7}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig07_eta2}
+\caption{η² for the top parameters. \backlink{fig:7}}\label{fig:7}
+\end{figure}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0398}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.3980}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0746}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0945}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0945}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0945}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0796}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.1244}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Rank
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Parameter
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+η² demand 2035
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+η² demand 2045
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+η² demand 2055
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+η² S/\allowbreak{}D 2045
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Spearman ρ (demand 2045)
+\end{minipage} \\
+\midrule
+1 & AI progress speed (timeline multiplier M, incl.~regime) (\texttt{ai\_u}) & S & 0.53 & 0.52 & 0.53 & 0.49 & +0.48 \\
+2 & Per-capita (age/sex-adjusted) utilization growth, 2026 (\texttt{util\_g0}) & S & 0.15 & 0.14 & 0.16 & 0.14 & +0.51 \\
+3 & Long-run per-capita utilization growth (asymptote) (\texttt{util\_ginf}) & S & 0.07 & 0.10 & 0.15 & 0.11 & +0.43 \\
+4 & Max time saved on interpretation by assistive AI (radiologist still reads) (\texttt{m\_interp}) & A & 0.09 & 0.07 & 0.07 & 0.06 & -0.26 \\
+5 & Max time saved on administrative work (protocoling, QA, scheduling) (\texttt{m\_admin}) & A & 0.07 & 0.06 & 0.06 & 0.05 & -0.22 \\
+6 & Max time saved on measurement \& report drafting (\texttt{m\_draft}) & A & 0.07 & 0.06 & 0.06 & 0.05 & -0.22 \\
+7 & Max time saved on clinical synthesis/consultation/communication (\texttt{m\_consult}) & A & 0.06 & 0.05 & 0.06 & 0.05 & -0.20 \\
+8 & AI-driven acquisition throughput gain at maturity (faster scans, auto-positioning) (\texttt{thru\_H}) & A & 0.05 & 0.05 & 0.06 & 0.05 & -0.19 \\
+9 & Eventual uptake of tier-2 autonomy (\texttt{amax2}) & S & 0.05 & 0.05 & 0.05 & 0.05 & -0.19 \\
+10 & Max time saved on physical/procedural work (\texttt{m\_proc}) & S & 0.05 & 0.05 & 0.05 & 0.04 & -0.18 \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+Excluding the transformative branch, per-capita utilization dominates:
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0398}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.3980}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0746}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0945}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0945}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0945}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0796}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.1244}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Rank
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Parameter
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+η² demand 2035
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+η² demand 2045
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+η² demand 2055
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+η² S/\allowbreak{}D 2045
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Spearman ρ (demand 2045)
+\end{minipage} \\
+\midrule
+1 & Per-capita (age/sex-adjusted) utilization growth, 2026 (\texttt{util\_g0}) & S & 0.52 & 0.50 & 0.50 & 0.46 & +0.72 \\
+2 & Long-run per-capita utilization growth (asymptote) (\texttt{util\_ginf}) & S & 0.26 & 0.37 & 0.46 & 0.36 & +0.62 \\
+3 & Growth in radiologist work per exam (complexity, images/study), 2026 (\texttt{cmplx\_g0}) & A & 0.11 & 0.12 & 0.12 & 0.11 & +0.34 \\
+4 & AI-enabled utilization management (order decision support, payer AI prior auth) (\texttt{um\_max}) & A & 0.10 & 0.09 & 0.09 & 0.08 & -0.29 \\
+5 & New AI-enabled imaging applications by 2066 (share of baseline work, before capacity limits) (\texttt{new\_max}) & S & 0.05 & 0.07 & 0.06 & 0.07 & +0.26 \\
+6 & Max time saved on interpretation by assistive AI (radiologist still reads) (\texttt{m\_interp}) & A & 0.04 & 0.02 & 0.02 & 0.01 & -0.13 \\
+7 & Supply ÷ demand for radiologist FTEs in 2026 (from the market fit) (\texttt{ratio0}) & A & 0.03 & 0.02 & 0.01 & 0.01 & +0.18 \\
+8 & Shortage-side adjustment limit (from the market fit) (\texttt{adj\_max}) & A & 0.01 & 0.02 & 0.01 & 0.02 & -0.07 \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+\subsection{8.3 How much of the uncertainty is subjective?}\label{sec:8.3}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig12_evidence}
+\caption{Reduction in the 80\% interval if each evidence class were known exactly. \backlink{fig:12}}\label{fig:12}
+\end{figure}
+
+Pinning all 32 subjective parameters at their medians narrows the 80\% interval for 2045 demand by 80\% and for the 2045 supply/demand ratio by 87\%. Pinning the anchored parameters widens it by 2\%. No sampled input is graded purely empirical (the empirical anchors enter as fixed calibration targets without propagated uncertainty), so most of the spread (pinning the subjective inputs narrows the demand interval by 69\%--80\%) comes from purely subjective inputs and nearly all of it involves judgment. The attribution is not additive. Pinning the anchored inputs changes the 2045 supply ÷ demand interval by 9\% (wider; widening is possible because the attribution is not additive), although two measurable quantities, today's per-person imaging growth and today's shortage, are large drivers of the oversupply probability and worth measuring better. Note that this attribution measures the width of the demand interval, not the oversupply probability. What would also sharpen it is information about AI, regulation and future imaging use, which is why \secref{9.3} is framed around signposts (\figref{fig:12}).
+
+\subsection{8.4 Beyond parameter uncertainty: alternative priors and model structures}\label{sec:8.4}
+
+A Monte Carlo simulation propagates uncertainty \emph{within} a model. More simulations reduce numerical noise, but they cannot correct errors shared by every simulated future, and possibilities the equations exclude contribute nothing. We therefore separate three kinds of uncertainty:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Numerical (Monte Carlo) error.} With 20,440 futures, the standard error of a probability near 30\% is about 0.3 percentage points, and re-running with other random seeds moves the headline probabilities by about half a point. Small next to the differences between assumptions below.
+\item
+  \textbf{Parameter uncertainty.} The distributions in Appendix A; everything in \secref{7} reflects it.
+\item
+  \textbf{Choice of priors and of model structure.} Tested here.
+\end{enumerate}
+
+\textbf{Alternative prior sets.} The same simulated futures are importance-reweighted so that the most consequential subjective inputs follow different, separately motivated priors (effective sample sizes stay above 5,942). \emph{Superforecasters, mid-2025:} the panel's superforecasters in its first wave, the most skeptical recent group forecast (slow 37\%, moderate 49\%, rapid 14\%), mapped to the regimes as in \secref{4.6} \citep{forecastingresearchinstituteIntroducingLEAPLongitudinal2025}. \emph{AI Futures Project:} transformative AI 60\% likely, from that group's August 2026 model, which puts superhuman AI researchers at a median of late 2028 and 90\% by 2037 \citep{aifuturesprojectAIFuturesModel2026, kokotajloAI20272025}; the split of the other 40\% (5/25/10) is a judgment. \emph{Imaging restraint:} per-capita imaging growth centered on 0.4\%/yr, close to claims-based trends, plus Medicare cost pressure and appropriateness rules \citep{boardsoftrusteesofthefederalhospitalinsuranceandfederalsupplementarymedicalinsurancetrustfunds2026AnnualReport2026} (v1.5 used 0.6\%/yr). \emph{Imaging growth:} centered on 1.8\%/yr, what the history reconstruction implies for 2022--2026 and near recent CT growth \citep{smith-bindmanProjectedLifetimeCancer2025, rosenkrantzUtilizationEmergencyDepartment2025}. \emph{Medicare's imaging trend continues:} centered on 2.1\%/yr, which with work per exam matches the 2.5\%/yr that claims show for Medicare beneficiaries (\secref{6.4}). \emph{Residency growth slows:} positions grow only about 0.5\%/yr as GME caps bind. \emph{Residency growth continues:} positions grow 1.9\%/yr, the 2010--2025 pace \citep{malhotraEvolvingUSRadiologist2026} (both exact reweights, since that input has no factor loadings). Two \emph{corner} sets change both AI and imaging priors at once (superforecasters with imaging growth; the AI Futures Project with imaging restraint), because single changes understate how far the answer can move when assumptions err in the same direction.
+
+\textbf{Alternative model structures.} The main model fixes several things by construction, so 25 alternatives are re-simulated from the same draws:
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{No radiologist on AI-first reads:} in every tier, AI-first reads need no radiologist time at all (no audit or sign-off), rather than about a fifth of the usual time (2\% in the transformative branch).
+\item
+  \emph{Tiers automated in any order:} capability dates are assigned to tiers at random in each future and regulatory lags are equal across tiers, so AI may master some complex CT tasks before simpler radiographs.
+\item
+  \emph{3× unforeseen new demand:} three times the new AI-enabled applications and twice the new radiologist tasks, standing in for channels such as image-derived biomarkers that are hard to forecast from current utilization.
+\item
+  \emph{Stronger payer pushback:} twice the AI-enabled utilization management and scope shift to other clinicians.
+\item
+  \emph{New uses not capped by scanners:} new AI-enabled uses (such as opportunistic screening of existing CTs) bypass the scanner and technologist capacity cap.
+\item
+  \emph{High-efficiency assistive AI without transformative AI:} in the fast regime and the upper half of trend, radiologist-in-the-loop drafting and triage cleared as assistive devices push the interpretation and drafting ceilings to 55\% and 80\%, with no autonomous label: 14\% / 18\% / 17\% oversupplied in 2035 / 2045 / 2055 without the transformative branch (main model 5\% / 12\% / 15\%), and 30\% / 33\% / 32\% across all futures.
+\item
+  \emph{High-efficiency assistive AI + surpluses not absorbed} (two-change combination, excluded from single-change bounds): combines \texttt{hi\_assist} with \texttt{shortage\_only}, testing corporate AI drafting deployments when clinical turf does not return to radiologists: 23\% / 42\% / 40\% outside the transformative branch and 38\% / 54\% / 52\% across all futures.
+\item
+  \emph{No surplus return in transformative AI:} inside the transformative branch, surpluses are not absorbed (work never returns to radiologists when AI automates cognitive work; other regimes unchanged): 2045 oversupply 30\% and P(demand \textless{} 50\%) 5\% in 2045 (9\% in 2055).
+\item
+  \emph{Scope shift with assistive AI (earlier):} reads shift to non-radiologists (point-of-care ultrasound, AI-assisted primary/emergency reads) on the assistive-adoption clock (\texttt{adopt\_mid\ +\ 4}) rather than waiting for tier-2 autonomous readiness: 29\% in 2045.
+\item
+  \emph{Integrated IR and NM positions keep growing:} steps IR and nuclear-medicine entrants to 248 in 2026 and grows them at the DR slot-growth rate rather than holding them flat at 228: 30\% in 2045.
+\item
+  \emph{Surplus absorption capped at 10\%:} in a surplus, work returns to radiologists only up to 10\% above today's level of their work, a bound one external review proposed for backfill without reclaiming work from other specialties: 31\% in 2045.
+\item
+  \emph{Checks from Medicare claims} (\secref{6.4}): surplus absorption capped at all the imaging other clinicians read in 2025 (28\% in 2045), or at the non-cardiac part of it (30\%); the market's speed refitted to the measured shift of work between specialties (33\%); speed and recent imaging growth both refitted, with the measured cap (32\%).
+\item
+  \emph{AI-first reading spreads half as fast} as the four technologies its timing comes from, once cleared and paid for: 27\% in 2045.
+\item
+  \emph{No shortage-driven AI speed-up:} a shortage no longer speeds AI adoption, so the market adjustment is the only response to one (the overlap check in \secref{4.7}): 29\% in 2045.
+\item
+  \emph{Market fitted without the hires series:} the market speed, limits and today's balance refitted without the hires-per-graduate series, the weakest proxy (\secref{10}): 30\% in 2045.
+\item
+  \emph{No shortage today:} supply ÷ demand in 2026 drawn from 0.95--1.03 instead of the fitted 0.90--0.97 (80\%), since the fit nearly rules out a balanced market today.
+\item
+  \emph{No market adjustment:} shortages and surpluses persist until residency positions and entry respond, as in version 1.5, with today's balance still from the fit with the adjustment on. The history test disfavors this structure (\secref{6.3}), but it shows how much the adjustment matters: the 2045 oversupply probability is 41\% instead of 28\%, and a meaningful shortage 27\% instead of 10\%.
+\item
+  \emph{Surpluses not absorbed:} the market closes shortages as fitted but work does not flow back to radiologists in a surplus. 2045 oversupply 46\%, 2055 49\%.
+\item
+  \emph{Adjustment limits at most 0.15,} about the largest imbalance measured since 1995: 31\% in 2045.
+\item
+  \emph{Adjustment limits at their caps:} every imaging study non-radiologists read could move to radiologists in a surplus (0.41), and 0.5 on the shortage side: 24\% in 2045.
+\item
+  \emph{Adjustment starts from zero in 2026,} as in v1.7, rather than its fitted 2026 state: 28\% in 2045.
+\item
+  \emph{Transformative boost waits for regulation:} in the main model, the transformative regime raises assistive time-saving ceilings (interpretation up to 70\%, drafting up to 90\%) without passing the validation, FDA and payment pipeline that gates AI-first reading. That boost drives much of the transformative branch's near-certain oversupply in 2035. In this variant the extra savings count as de facto autonomy and phase in only as the tier-3 pipeline clears and hospitals adopt; the 2035 headline falls from 23\% to 7\%.
+\end{itemize}
+
+\textbf{Counterfactuals: how much of the risk comes from AI?} Two further runs are not alternatives but decompositions: \emph{no further AI in radiology} (radiology AI frozen at its 2026 level; alternative diagnostics such as AI-ECG still displace some imaging, so this is not a world without AI anywhere) and \emph{assistive AI only} (no AI-first reading). Without further AI, meaningful oversupply has probability 0.2\% in 2035, 4\% in 2045 and 8\% in 2055. In this world today's shortage mostly deepens (a meaningful shortage in 21\% of futures in 2045, despite the market adjustment); oversupply arises only where per-person imaging grows slowly. With assistive AI only it is 22\%, 22\% and 18\%. So nearly all of the oversupply risk comes from AI: assistive AI drives it before 2045 (mostly in the transformative regime), and AI-first reading adds the rest after 2045; without further AI only 26\% of the 2055 risk would remain (\figref{fig:14}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig14_robustness}
+\caption{P(meaningful oversupply) in 2035, 2045 and 2055 under alternative prior sets and model structures. \backlink{fig:14}}\label{fig:14}
+\end{figure}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1400}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1400}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1400}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1050}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.0750}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Prior set or structure
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P(oversupply) 2035
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P(oversupply) 2045
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P(oversupply) 2055
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P(Jevons) 2045
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Median demand 2045
+\end{minipage} \\
+\midrule
+Prior: This site's assumptions & 23\% & 28\% & 30\% & 4\% & 1.11 \\
+Prior: Superforecasters, mid-2025 & 16\% & 23\% & 25\% & 5\% & 1.12 \\
+Prior: AI Futures Project & 57\% & 59\% & 60\% & 3\% & 0.92 \\
+Prior: Imaging restraint & 28\% & 38\% & 41\% & 4\% & 1.05 \\
+Prior: Imaging growth & 19\% & 21\% & 22\% & 5\% & 1.15 \\
+Prior: Medicare's imaging trend continues & 18\% & 18\% & 20\% & 6\% & 1.17 \\
+Prior: Residency growth slows & 23\% & 27\% & 28\% & 5\% & 1.09 \\
+Prior: Residency growth continues & 23\% & 28\% & 31\% & 4\% & 1.11 \\
+Prior: Lowest-risk combination: superforecasters + imaging growth & 13\% & 15\% & 17\% & 5\% & 1.16 \\
+Prior: Highest-risk combination: AI Futures Project + imaging restraint & 63\% & 67\% & 69\% & 2\% & 0.81 \\
+Structure: No radiologist on AI-first reads & 23\% & 30\% & 34\% & 4\% & 1.10 \\
+Structure: Tiers automated in any order & 18\% & 25\% & 28\% & 4\% & 1.11 \\
+Structure: Much more new imaging & 20\% & 21\% & 24\% & 29\% & 1.14 \\
+Structure: Stronger payer pushback & 26\% & 32\% & 34\% & 2\% & 1.09 \\
+Structure: New uses not capped by scanners & 20\% & 26\% & 29\% & 9\% & 1.11 \\
+Structure: Transformative boost waits for regulation & 7\% & 23\% & 30\% & 5\% & 1.12 \\
+Structure: No market adjustment & 25\% & 41\% & 47\% & 4\% & 1.10 \\
+Structure: Surpluses not absorbed & 29\% & 46\% & 49\% & 4\% & 1.05 \\
+Structure: Surplus absorption capped at 10\% & 23\% & 31\% & 36\% & 4\% & 1.10 \\
+Structure: No shortage-driven AI speed-up & 22\% & 29\% & 31\% & 5\% & 1.10 \\
+Structure: High-efficiency assistive AI, no transformative AI needed & 30\% & 33\% & 32\% & 2\% & 1.09 \\
+Structure: High-efficiency assistive AI + surpluses not absorbed & 38\% & 54\% & 52\% & 2\% & 1.00 \\
+Structure: No surplus return in transformative AI & 24\% & 30\% & 32\% & 4\% & 1.10 \\
+Structure: Scope shift with assistive AI (earlier) & 24\% & 29\% & 29\% & 3\% & 1.10 \\
+Structure: Integrated IR and NM positions keep growing & 23\% & 30\% & 34\% & 4\% & 1.11 \\
+Structure: Adjustment limits at most 0.15 & 23\% & 31\% & 34\% & 4\% & 1.10 \\
+Structure: Adjustment limits at their physical caps & 23\% & 24\% & 23\% & 4\% & 1.11 \\
+Structure: Adjustment starts from zero in 2026 & 23\% & 28\% & 29\% & 4\% & 1.11 \\
+Structure: Surplus absorption capped at imaging others read today & 23\% & 28\% & 30\% & 4\% & 1.11 \\
+Structure: Only non-cardiac imaging can return & 23\% & 30\% & 33\% & 4\% & 1.10 \\
+Structure: AI-first reading spreads half as fast & 22\% & 27\% & 29\% & 5\% & 1.11 \\
+Structure: Market fitted without the hires series & 24\% & 30\% & 31\% & 4\% & 1.10 \\
+Structure: Market speed refitted to Medicare claims & 25\% & 33\% & 34\% & 4\% & 1.10 \\
+Structure: Market speed and imaging growth refitted to Medicare claims & 22\% & 32\% & 35\% & 4\% & 1.06 \\
+Structure: Little or no shortage today & 26\% & 30\% & 31\% & 4\% & 1.14 \\
+\textbf{Range across rows} & \textbf{7\%--63\%} & \textbf{15\%--67\%} & \textbf{17\%--69\%} & \textbf{2\%--29\%} & \\
+Counterfactual: Assistive AI only & 22\% & 22\% & 18\% & 7\% & 1.12 \\
+Counterfactual: No further radiology AI & \textless1\% & 4\% & 8\% & 0\% & 1.18 \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+The qualitative conclusions survive: in all of the variants oversupply risk is lower in 2035 than in 2045--2055 (before rounding; the wide-cap variant rounds to 23\% in both 2035 and 2055), and regulation and adoption lags matter. The quantitative ones do not: the 2045 oversupply probability spans 18\%--59\% across single changes and 15\%--67\% including the corners. The largest single movers are the AI-progress priors and the market adjustment: removing it, or letting it absorb shortages but not surpluses, roughly doubles the 2045 figure, more than any other structural change. The Jevons result is also fragile: with three times the new demand, a true Jevons paradox occurs in 29\% of futures in 2045. These bands are sensitivity ranges, not confidence intervals. They cover a chosen set of alternatives, not the full space of plausible structures (for example, a transformative-AI future that also creates large imaging-derived services needing little scanner time). The market adjustment, today's balance and the pay response are fitted to the measured history (\secref{6.3}), hospital adoption timing to four precedents (\secref{4.3}) and the regime weights to an expert panel (\secref{4.6}); other structures, such as a full wage-and-hours labor market or regional markets, remain untested.
+
+\textbf{Method check on the reweighting.} Importance reweighting changes one input's marginal, but because inputs share latent factors it also shifts the correlated inputs. As a cross-check, the two imaging-growth sets were re-simulated with only that input's marginal changed and the copula unchanged: 2045 oversupply is 34\% (restraint) and 22\% (growth), against 38\% and 21\% reweighted. The reweighted values are somewhat more extreme, as expected, but tell the same story. One structural feature deserves note: in the transformative branch, extra exams are capped by scanner and technologist capacity while radiologist time per study falls by about 70\% by 2045, so oversupply there is near-certain and no Jevons outcome appears in the simulated sample (it is not strictly impossible: the new-use and throughput priors have no upper bound). The 2035 headline is therefore close to the transformative weight plus the non-transformative risk (5\%); the market adjustment absorbs only part of the transformative surplus. Similarly, the collapse tail (demand below half of today's) comes almost entirely from that branch: outside the transformative branch, task ceilings keep 2045 demand above 80\% of today's in nearly every future. Finally, the capacity cap also limits new uses that need no extra scanner time (such as opportunistic screening of existing CTs); exempting that channel raises P(Jevons, 2045) to 9\% and lowers P(oversupply, 2045) to 26\%.
+
+\subsection{8.5 What changed from v1.9 to v2.0}\label{sec:8.5}
+
+Each v2.0 change applied one at a time, in order, to the same simulated draws (\texttt{model/bridge.py}; consecutive rows differ by one change). The supply changes are structural repairs that barely move the forecast. Dating tier-1 capability to 2022 cuts the share of futures consistent with events by half; on its own it would also cut the transformative share, because the regulatory lags then loaded on AI progress, and the last step removes that link. Changes that only add reporting (the two result layers, the fee readout, new sensitivities) do not move these numbers.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 18\tabcolsep) * \real{0.3467}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 18\tabcolsep) * \real{0.0704}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 18\tabcolsep) * \real{0.1256}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 18\tabcolsep) * \real{0.1206}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 18\tabcolsep) * \real{0.0452}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 18\tabcolsep) * \real{0.0452}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 18\tabcolsep) * \real{0.0955}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 18\tabcolsep) * \real{0.0452}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 18\tabcolsep) * \real{0.0452}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 18\tabcolsep) * \real{0.0603}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Step
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Futures kept
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Transformative share
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P(oversupply) 2035
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2045
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2055
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Stall--fast only: 2035
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2045
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2055
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Median demand 2045
+\end{minipage} \\
+\midrule
+v1.9 & 93\% & 20\% & 23\% & 30\% & 32\% & 5\% & 14\% & 17\% & 1.10 \\
++ separate DR and IR/\allowbreak{}NM entrant streams (no 1.20 factor) & 93\% & 20\% & 23\% & 29\% & 31\% & 5\% & 13\% & 16\% & 1.09 \\
++ age structure and exit hazard fitted to supply history & 93\% & 20\% & 23\% & 30\% & 32\% & 5\% & 14\% & 17\% & 1.10 \\
++ tier-1 capability dated 2022-2023 (was 2025) & 46\% & 12\% & 16\% & 23\% & 25\% & 5\% & 13\% & 15\% & 1.12 \\
++ heavier-tailed validation, FDA and payment lags & 50\% & 12\% & 16\% & 22\% & 24\% & 5\% & 12\% & 15\% & 1.12 \\
++ regulatory lags not tied to AI progress (= v2.0) & 51\% & 21\% & 23\% & 28\% & 30\% & 5\% & 12\% & 15\% & 1.11 \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+\section{9. What this means at different career stages}\label{sec:9}
+
+\subsection{9.1 When you enter practice, and after}\label{sec:9.1}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.2239}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0796}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.2886}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0746}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0746}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0746}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.0746}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 14\tabcolsep) * \real{0.1095}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Where you are in fall 2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Typical first attending year*
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P(meaningful oversupply) when you start
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+10 years in
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+20 years in
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+30 years in (or 2066)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+In at least one year from your start to 2066
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P(meaningful shortage) when you start
+\end{minipage} \\
+\midrule
+Pre-med (college junior) & 2038 & 8\% / 26\% & 13\% / 29\% & 16\% / 31\% & 17\% / 30\% (2066) & 24\% / 39\% & 11\% / 9\% \\
+Medical student, year 1 & 2036 & 6\% / 24\% & 12\% / 28\% & 15\% / 30\% & 17\% / 30\% (2066) & 24\% / 39\% & 11\% / 8\% \\
+Medical student, year 2 & 2035 & 5\% / 23\% & 12\% / 28\% & 15\% / 30\% & 17\% / 30\% (2065) & 24\% / 39\% & 11\% / 8\% \\
+Medical student, year 3 & 2034 & 3\% / 21\% & 12\% / 28\% & 14\% / 30\% & 17\% / 30\% (2064) & 24\% / 39\% & 11\% / 9\% \\
+Medical student, year 4 & 2033 & 2\% / 19\% & 11\% / 28\% & 14\% / 30\% & 17\% / 31\% (2063) & 24\% / 39\% & 12\% / 9\% \\
+Intern (PGY-1) & 2032 & 1\% / 15\% & 11\% / 27\% & 14\% / 29\% & 17\% / 31\% (2062) & 24\% / 39\% & 12\% / 10\% \\
+Radiology resident, R1 & 2031 & \textless1\% / 9\% & 10\% / 27\% & 13\% / 29\% & 16\% / 31\% (2061) & 24\% / 39\% & 14\% / 11\% \\
+Radiology resident, R2 & 2030 & \textless1\% / 4\% & 10\% / 27\% & 13\% / 29\% & 16\% / 31\% (2060) & 24\% / 39\% & 15\% / 13\% \\
+Radiology resident, R3 & 2029 & 0\% / 1\% & 9\% / 26\% & 13\% / 29\% & 16\% / 31\% (2059) & 24\% / 39\% & 16\% / 15\% \\
+Radiology resident, R4 & 2028 & 0\% / \textless1\% & 8\% / 26\% & 13\% / 29\% & 16\% / 31\% (2058) & 24\% / 39\% & 15\% / 14\% \\
+Fellow & 2027 & 0\% / 0\% & 8\% / 25\% & 12\% / 28\% & 15\% / 31\% (2057) & 24\% / 39\% & 11\% / 11\% \\
+Practicing radiologist & 2026 & 0\% / 0\% & 6\% / 24\% & 12\% / 28\% & 15\% / 30\% (2056) & 24\% / 39\% & 8\% / 8\% \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+*Assumes a 1-year fellowship. Each cell is stall, trend and fast AI only / all futures. ``Oversupply'' means more than 10\% excess radiologist capacity nationally (a convention; \secref{1}).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Trainees finishing in the next five years} (current residents and fellows) enter a market that is most likely still slightly short. The probability of meaningful oversupply is \textless1\% / 4\% in 2030.\textsuperscript{\secref{7.2}}
+\item
+  \textbf{Medical students and pre-meds} enter in the mid-to-late 2030s, most likely into a roughly balanced market. Meaningful oversupply over a career comes mostly from very fast AI; the extreme outcomes (demand halving, demand falling faster than retirements, a severe surplus lasting years) are almost entirely transformative. The model does not allocate jobs among people, so it cannot say who would bear a surplus.\textsuperscript{\secref{7.5}}
+\item
+  \textbf{Over a whole career the chance of meeting a surplus is higher than at any one date.} The table's last column counts futures with at least one year of meaningful oversupply between starting practice and 2066: about 24\% / 39\% for today's first-year medical students, against 12\% / 28\% at the ten-year mark. Where it happens it is long (about 23 years on average), because most of these futures are transformative ones in which the surplus persists.
+\item
+  \textbf{Everyone} should expect the job to change more than headcounts do: drafting, measurement and protocoling shrink, while consultation, procedures and AI oversight grow.\textsuperscript{\secref{7.6}}
+\end{itemize}
+
+\subsection{9.2 How a shortage or surplus would be felt: pay and hiring}\label{sec:9.2}
+
+The model forecasts supply ÷ demand after the market adjustment. A separate readout (\texttt{model/labor.py}) translates it into two things radiologists would notice. It is calibrated on radiology's own history, but it is not a labor-market model: pay does not feed back into supply or demand.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Pay relative to other physicians.} Radiologists' pay rose faster than other physicians' while they were scarce (+4.7\% against +1.7\% for specialists in 2006, about 5\% a year over 2001--2006) and fell behind while they were plentiful (−1.6\% against +4\% to +6\% for other specialties in 2010; +1.6\% against +5.9\% for medical specialties in 2014) \citep{InflationSwampsSpecialty2007, MGMARadiologistSalaries2011, rsnanewsRadiologistsSeeIncreased2015}, and outgrew all physicians' by about 4 points a year in 2022, 2024 and 2025 \citep{RadiologistsTop102023, DoximityRadiologyMakes2025, InterventionalRadiologyTops2026}. In the 1990s, job ads had tracked radiologists' income relative to all physicians \citep{formanChangesMarketDiagnostic2000}. A rate model, \(d\ln(\text{relative pay})/dt=-\beta\ln R\), is estimated jointly with the market history (\secref{6.3}), where these six single-year differences are among the measurements, each with a 2-point error for sampling and the changing comparison group: β ≈ 0.92 (80\%: 0.62--1.35), drawn from a lognormal with those percentiles. Through v1.7 pay was grouped into eras coded by hand and fitted after the market; using the reported years directly removes the recoding the v1.6 check depended on, but pay now helps estimate the market it reads out, so there is no separate pay test. A pay index of 0.87 means pay relative to other physicians 13\% below its 2026 ratio, not a 13\% cut in salary. The years behind it had imbalances of only a few percent, so the yearly response is clipped: imbalances beyond ±5\% are treated as ±5\%, although the 40-year horizon and the AI setting remain extrapolations (with ±10\%, the 2045 80\% range would be 0.48--1.66 instead of 0.65--1.34). Each year relative pay also closes 5\%--20\% of its gap to a normal level, between today's and about 15\% below it (before the 2022--2025 premium); fees, hours and entry respond to pay, and without this drift a long surplus would cut pay without limit. Both are judgments.
+\item
+  \textbf{The job market for new graduates}, compared with 2012--13. That was the last surplus: hiring was flat at about the number of graduates, with deficits for new graduates \citep{bluth2014ACRCommission2014, pfeiferRadiologyResidentSupply2017}. The market history fit puts it at supply ÷ demand ≈1.05, so ``meaningful oversupply'' (1.10) is about twice that surplus.
+\end{itemize}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 8\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 8\tabcolsep) * \real{0.1500}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 8\tabcolsep) * \real{0.1500}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 8\tabcolsep) * \real{0.1500}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 8\tabcolsep) * \real{0.1500}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2030
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2035
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2045
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2055
+\end{minipage} \\
+\midrule
+Radiologist pay ÷ other physicians' pay, 2026 = 1: median (80\%) & 1.10 (1.01--1.20) & 1.04 (0.82--1.30) & 0.85 (0.65--1.34) & 0.81 (0.59--1.34) \\
+P(relative pay at least 10\% below 2026) & \textless1\% & 25\% & 56\% & 61\% \\
+P(relative pay at least 10\% above 2026) & 51\% & 40\% & 27\% & 23\% \\
+P(job market at least as weak as 2012--13, supply ÷ demand ≥ 1.05) & 9\% & 35\% & 39\% & 40\% \\
+P(meaningful oversupply, \textgreater{} 1.10) & 4\% & 23\% & 28\% & 30\% \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig17_pay_hiring}
+\caption{Radiologist pay relative to other physicians, 2026 = 1 (left; median, 50\% and 80\% ranges), and the chance of a job market at least as weak as 2012--13 or of meaningful oversupply (right). \backlink{fig:17}}\label{fig:17}
+\end{figure}
+
+Median relative pay rises while today's shortage lasts and then eases below its 2026 level as the shortage premium erodes, and the range widens: by 2045 the 80\% range runs from 0.65 to 1.34 times the 2026 level, with the deep falls in the transformative branch. In order of likelihood, AI risk would show up as (\figref{fig:17}):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Task composition} (near-certain). See \secref{7.6}.
+\item
+  \textbf{Workload intensity} while short. In shortage worlds, productivity gains become more studies per hour rather than shorter days, consistent with rising volumes for the busiest radiologists \citep{zamaniUSRadiologyImaging2026}.
+\item
+  \textbf{Slower pay growth relative to other physicians} once supply exceeds demand, as in 2007--2014.
+\item
+  \textbf{Fewer openings for new graduates}, as in the mid-1990s and 2012--2015 \citep{rosenkrantzUSRadiologistWorkforce2016, pfeiferRadiologyResidentSupply2017}. In other AI-exposed occupations, early-career employment fell first while experienced workers were unaffected \citep{brynjolfssonCanariesCoalMine2025}.
+\item
+  \textbf{Pressure on practicing radiologists.} Demand falls faster than attrition in some five-year window after 2035 in 13\% of worlds, nearly all of them transformative. Because new graduates keep entering, a severe surplus (\(R>1.25\)) lasts five or more years in 22\% of worlds (6\% outside the transformative branch). As illustrative arithmetic, a 15\% surplus could be absorbed entirely by about 13\% fewer hours each, or by halving new-graduate entry for about 7 years (entrants are about 3.6\% of the workforce a year), or by lower pay, most likely in some uneven mix.
+\end{enumerate}
+
+\textbf{Who keeps AI's time savings?} This is a question of fee policy, analyzed below as a static pass-through readout without feedback into supply or demand. If fees per exam stay fixed, a radiologist whose time per exam falls by 26\% (the 2045 median) can read 36\% more per hour, which raises earnings per hour by the same amount if the work is there. If fees fall in proportion, as when Medicare revalues codes whose work has shrunk, earnings per hour do not rise, and the gain goes to payers. Competition among radiologists in a surplus pushes the same way. If AI automates mostly the routine parts of the job, the remaining work becomes more expert, which tends to support pay but reduce headcount \citep{autorExpertise2025}.
+
+\textbf{Fee revaluation readout (v2.0.1).} Medicare already revalues work: its 2026 fee schedule cut work RVUs and the matching physician time by 2.5\% for services not billed by time, an ``efficiency adjustment'' that falls heavily on imaging \citep{centersformedicaremedicaidservicesMedicareMedicaidPrograms2025}, and the 2027 final rule (November 2026) kept that adjustment in force \citep{societyofinterventionalradiologyCMSReleasesCY2026} while the conversion factor for clinicians outside qualifying APMs fell 2.31\% as the temporary 2026 increase expired \citep{americanmedicalassociation2027MedicarePhysician2026}. The readout makes the arithmetic explicit for three shares of AI's time savings recaptured through fee cuts: no new uncertain inputs, no feedback into supply or demand, and no use of the relative-pay readout above, which already responds to supply ÷ demand. With \(P\) the work per radiologist-hour relative to 2026, the fee per unit of work is \(1-\pi(1-1/P)\) for a pass-through share \(\pi\); holding income constant takes 1 / fee times the 2026 daily volume and 1 / (fee × \(P\)) times the 2026 hours; and revenue per radiologist at 2026 hours is fee × \(P\) × min(1, \(R_{2026}/R\)) (corrected in v2.0.2): at 2026 hours a radiologist can complete \(P\) times the 2026 work, and a surplus caps that at the work available. In a market as tight as 2026's, fixed fees therefore earn \(P\) and full pass-through earns exactly the 2026 revenue. Medians, stall--fast futures / all futures:
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.3980}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.0547}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.0896}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1393}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1244}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1940}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Share of AI time savings recaptured by fee cuts
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Year
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fee per unit of work
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Studies per day for constant income
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hours per day for those studies
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Revenue per radiologist at 2026 hours (capped by available work)
+\end{minipage} \\
+\midrule
+0\% (fees fixed) & 2035 & 1.00 / 1.00 & 1.00 / 1.00 & 0.85 / 0.83 & 1.11 / 1.14 \\
+0\% (fees fixed) & 2045 & 1.00 / 1.00 & 1.00 / 1.00 & 0.76 / 0.74 & 1.23 / 1.27 \\
+50\% & 2035 & 0.93 / 0.91 & 1.08 / 1.10 & 0.92 / 0.90 & 1.03 / 1.04 \\
+50\% & 2045 & 0.88 / 0.87 & 1.14 / 1.15 & 0.86 / 0.85 & 1.08 / 1.10 \\
+100\% (fees fall with time saved) & 2035 & 0.85 / 0.83 & 1.17 / 1.21 & 1.00 / 1.00 & 0.95 / 0.93 \\
+100\% (fees fall with time saved) & 2045 & 0.76 / 0.74 & 1.32 / 1.36 & 1.00 / 1.00 & 0.94 / 0.92 \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+With fees fixed, AI lets radiologists read the same volume in 0.76 / 0.74 of their 2026 hours by 2045; with full pass-through, hours stay where they are and the same income needs 1.32 / 1.36 times the 2026 daily volume, the workload-intensity margin that fee policy, not headcount, would move first. Revenue per radiologist at 2026 hours in 2045 is 1.23 / 1.27 of its 2026 level with fixed fees and 0.94 / 0.92 with full pass-through: who captures AI's time savings matters more to earnings than the surplus cap, which binds only where supply outruns demand. The readout splits savings strictly between radiologists and payers; in practice, AI vendor software fees (per-study SaaS or separate Medicare SaaS payments) and corporate or private-equity consolidation represent a third claim that can compress radiologist net income before headcount or Medicare fees change.
+
+\subsection{9.3 What would make the forecast more optimistic or pessimistic}\label{sec:9.3}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1050}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1400}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1400}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1400}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.0750}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+If we observe\ldots{}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Share of simulated worlds
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P(oversupply) 2035
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P(oversupply) 2045
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P(oversupply) 2055
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Median demand 2045
+\end{minipage} \\
+\midrule
+All simulated futures & 100\% & 23\% & 28\% & 30\% & 1.11 \\
+AI saves \textgreater15\% of radiologist time by 2031 & 24\% & 80\% & 78\% & 78\% & 0.77 \\
+AI saves \textless5\% of radiologist time by 2031 & 30\% & 2\% & 12\% & 14\% & 1.14 \\
+AI-first reading exceeds 5\% of interpretive work by 2033 & 5\% & 56\% & 60\% & 60\% & 0.83 \\
+AI-first reads paid for through tier 2 (all radiographs \& screening) before 2035 & 10\% & 79\% & 83\% & 80\% & 0.69 \\
+AI-first reads not paid for through tier 2 until after 2045 & 48\% & 7\% & 13\% & 14\% & 1.14 \\
+Per-person imaging growth in the top third (≥1.7\%/yr in 2026) & 33\% & 18\% & 17\% & 17\% & 1.19 \\
+Per-person imaging growth in the bottom third (≤0.8\%/yr in 2026) & 33\% & 31\% & 44\% & 47\% & 1.03 \\
+Many new AI-enabled imaging uses (top third)† & 33\% & 35\% & 37\% & 38\% & 1.10 \\
+Few new AI-enabled imaging uses (bottom third)† & 33\% & 13\% & 23\% & 25\% & 1.10 \\
+Transformative-AI regime & 21\% & 92\% & 90\% & 89\% & 0.72 \\
+Any regime except transformative AI & 79\% & 5\% & 12\% & 15\% & 1.14 \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+†Futures with many new AI uses are mostly fast-AI futures, where AI also saves more time, so they show \emph{more} oversupply despite the extra imaging; these are signals, not levers.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Pessimistic signals:} prospective multi-site evidence of ≥15\% real-world time savings from generative reporting by about 2030; FDA authorization of autonomous reads for any U.S. exam class \citep{usfoodanddrugadministrationArtificialIntelligenceenabledMedical2026}; payment for AI-only reads or liability safe harbors \citep{melloUnderstandingLiabilityRisk2024}; per-capita imaging flattening under payer cost pressure (Medicare's Hospital Insurance trust fund, which pays hospitals under Part A, is projected to be depleted in 2033 \citep{boardsoftrusteesofthefederalhospitalinsuranceandfederalsupplementarymedicalinsurancetrustfunds2026AnnualReport2026}; physician and outpatient imaging is paid under Part B, which has no such date, so this is a sign of budget pressure, not a scheduled cut); DR positions passing about 1,400 a year; frontier AI reliably completing multi-day clinical reasoning tasks \citep{metrTimeHorizon112026}; further Medicare efficiency adjustments or RVU revaluations aimed at high-volume CT and MR codes, which recapture AI's time savings before headcount moves \citep{centersformedicaremedicaidservicesMedicareMedicaidPrograms2025}; multi-site real-world drafting time savings of 15\% or more for CT under assistive (radiologist-in-the-loop) clearance, which needs no autonomous FDA label.
+\item
+  \textbf{Optimistic signals:} real-world AI time savings staying in single digits \citep{wenderottEffectsArtificialIntelligence2024, liuMeasuringImpactAI2026}; autonomous products stalling at FDA, liability or payment; continued strong CT growth \citep{rosenkrantzUtilizationEmergencyDepartment2025}; screening and opportunistic imaging scaling with radiologists in the loop \citep{bandiLungCancerScreening2024, leeOpportunisticScreeningImaging2026}; AI creating paid radiologist-led services.
+\end{itemize}
+
+\section{10. Limitations}\label{sec:10}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{National aggregate.} The model has no geography, subspecialty mix, practice type or teleradiology. The shortage is local and uneven \citep{rulaRadiologistShortageWorkforce2026, zamaniUSRadiologyImaging2026}.
+\item
+  \textbf{Supply is a pooled workforce.} Stock, entrants and the supply projection describe diagnostic, interventional and nuclear-medicine radiologists together, while the pipeline response is modeled for DR positions only; IR and NM positions are held at their 2024 level (relaxed in the \texttt{ir\_growth} sensitivity, \secref{8.4}). The model also omits the ABR Alternate Pathway for international medical graduates, which can add experienced radiologists on a faster clock than domestic residencies. The fitted age structure balances supply-history sources that disagree (\secref{6.3}). A DR-only model would need DR-only counts of stock, exits and demand, which the sources do not publish.
+\item
+  \textbf{The hiring series is a weak proxy.} The ACR surveys' hires include radiologists moving between jobs as well as new graduates' first jobs, and some years' values are hiring plans rather than realized hires. Refitting the market without that series gives a 2045 oversupply probability of 30\% (\secref{8.4}); the shift in each fitted quantity when any one series is left out is in \texttt{outputs/market\_fit.json} (leave\_one\_out).
+\item
+  \textbf{The transformative branch is our mapping, not the panel's forecast.} The panel gave probabilities for general AI scenarios; turning its rapid-progress scenario into a radiology branch with lifted task ceilings, high eventual AI-first uptake and shorter institutional lags is our judgment, and that branch supplies 66\% of 2045 oversupply. Holding the within-branch risks fixed, the 2045 oversupply probability for a branch weight \(w\) is about 0.119 + 0.778\(\,w\).
+\item
+  \textbf{Pay is a readout, not an equilibrium.} \(R\) drives a pay index calibrated on history (\secref{9.2}), but pay does not feed back into supply or demand, and hours are not modeled separately. Fee policy (who keeps AI's time savings) is analyzed as a static pass-through readout (\secref{9.2}), without behavioral feedback into supply or demand.
+\item
+  \textbf{The headline depends on surpluses being absorbed.} The market adjustment's speed and limit are bounded by history only from below (\secref{4.7}, \secref{6.3}), so the posteriors of \(b_{\text{down}}\) and \(b_{\text{up}}\) largely reflect their uniform priors above roughly 0.1. The surplus-side limit's upper end comes from a physical cap, and that side rests mostly on one transition (2013--2018), even though modern non-radiologist Medicare imaging is concentrated in specialty-owned modalities (echocardiography, OB/GYN ultrasound, bedside POCUS, office MSK) unlikely to return to radiologists (in 2025 the non-cardiac part was 15\% of radiologists' work, and the measured shift between specialties since 2010 was about half the fitted one or less, \secref{6.4}). Moreover, assistive AI could accelerate scope shift to non-radiologists before autonomous readiness (\texttt{early\_scope\_shift} in \secref{8.4}). If surpluses are not absorbed, the 2045 oversupply probability is 46\% instead of 28\% (\secref{8.4}). Applying limits learned from imbalances of about ±15\% to AI-driven shifts several times larger is an extrapolation.
+\item
+  \textbf{Baseline capacity and software-vendor fee capture are unmodeled.} Scanner and technologist capacity caps AI-induced exam growth (\texttt{G\_pot} in \secref{4.4}) but does not cap baseline per-capita utilization growth (\texttt{B(t)}). And the fee readout (\secref{9.2}) splits time savings solely between radiologists and payers, omitting AI vendor SaaS fees and practice-level margin capture.
+\item
+  \textbf{Pay rests on few, mild imbalances.} The pay response is estimated from six single years with imbalances of a few percent, is capped beyond ±5\%, and depends on two judgments (the drift speed and the normal level).
+\item
+  \textbf{The starting point is inferred, not measured.} The 2026 ratio (median 0.94) comes from the market history fit (\secref{6.3}), which for recent years rests mainly on measured pay and on the growth drivers. A milder starting shortage (0.97) raises the 2045 oversupply probability from about 28\% to 30\%.
+\item
+  \textbf{Regulatory timing and conditioning.} Tier-1 capability is dated 2022--2023, matching the European evidence; for that to be consistent with no U.S. autonomous authorization by late 2026, the validation, FDA and payment lags need heavier tails than v1.9 assumed, and conditioning keeps 51\% of the simulated futures. The archived FDA and payment predictions (\secref{10.1}) test those tails. All results drop the futures already contradicted by events (an FDA-authorized autonomous radiology read before late October 2026, year 2026.8 in the model); the effective transformative-AI weight is 21\%.
+\item
+  \textbf{Partial equilibrium inside the transformative branch.} Residency pipelines, Medicare fees and pay relative to other physicians are the setting of this model; in a world of very rapid general AI progress they are unlikely to stay as they are, and other cognitive specialties would be disrupted at the same time. Results are therefore also reported without that branch.
+\item
+  \textbf{Structure is only partly tested.} \secref{8.4} tests 25 alternative structures; others are untested.
+\item
+  \textbf{The shortage feedback is a one-step approximation} of a coupled system, with a subjective strength.
+\item
+  \textbf{The regimes are coarse.} The transformative branch is a stylization of a world far stranger than any parameter change can capture.
+\item
+  \textbf{Subjective parameters dominate the spread} (\secref{8.3}).
+\item
+  \textbf{Data definitions differ} (Medicare-enrolled radiologists vs AAMC counts; exams vs RVUs).
+\item
+  \textbf{Limited validation.} The history test (\secref{6.3}) rests on 33 measurements and four start years; the occupation backtest (\secref{6.2}) on three cases over nine years, applying today's AI-regime weights to a 2016 information set. Averaged over start years the structural forecasts lost to assuming a balanced market, winning only from 2012 and 2016. The forecast runs 40 years; prospectively recorded forecasts (\secref{10.1}) would be stronger evidence.
+\item
+  \textbf{Sharp swings are underfitted.} Growth rates held constant within eras cannot turn as fast as the 1998--2000 market did, so the model may understate how quickly imbalances open; the main forecast puts a shortage worse than 10\% at 8\% in 2035.
+\item
+  \textbf{The AI-regime weights rest on one panel.} The panel's rapid-progress scenario is broader than radiology, and splitting its moderate scenario between trend and fast is a judgment.
+\item
+  \textbf{Recent sources.} Several key sources are preprints, conference results or trade-press summaries. Some JACR figures come from abstracts.
+\end{itemize}
+
+\textbf{Priorities for further work}, in order: (1) extend the measured job-market series (hours, vacancies and hiring by year, and the claims series of \secref{6.4} to other payers and to before 2010), which would sharpen the adjustment and today's balance; (2) elicit the AI and imaging-growth priors from outside forecasters with a prespecified procedure; (3) score the archived predictions below as they resolve; (4) model subspecialty and regional markets, where on-site work cannot move.
+
+\subsection{10.1 Prospective tracking}\label{sec:10.1}
+
+Each release archives near-term, checkable predictions in \texttt{outputs/predictions/} so the forecast can be scored later. The tables below are rendered from the archive file for release 2026-11-v2.0, and a unit test fails if the model changes without a new release. Earlier releases' files are kept unchanged for scoring; drafts labelled v1.4 were revised before publication and are kept for transparency. Like every result in this report, they are conditioned on what is already known (no FDA-authorized autonomous radiology read before October 2026), state how they will be resolved, and will be scored by Brier score for yes/no events; for positions, whether the outcome falls in the 80\% interval and its percentile rank. This release's are:
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 6\tabcolsep) * \real{0.0600}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 6\tabcolsep) * \real{0.3400}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 6\tabcolsep) * \real{0.3400}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 6\tabcolsep) * \real{0.2600}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Check
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Event
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resolution
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Model's forecast
+\end{minipage} \\
+\midrule
+By 31 Dec 2029 & FDA authorizes a device that finalizes some normal chest radiographs without radiologist review & FDA device database (510(k)/De Novo/\allowbreak{}PMA) decision summary states autonomous reporting without radiologist review & 69\% chance \\
+By 31 Dec 2032 & Medicare pays separately for such autonomous reads & A national Medicare payment rate (physician fee schedule or OPPS) for autonomous AI interpretation, not contractor pricing & 47\% chance \\
+2030 Match & Diagnostic-radiology residency positions offered in the Main Match (2026: 1,241) & NRMP Main Residency Match Results and Data, Table 2, positions offered: Radiology-Diagnostic PGY-1 plus PGY-2 plus Radiology-Nuclear Medicine (156 + 1,083 + 2 = 1,241 in 2026); reserved (R) positions and positions filled after the Match are not counted & 1,335 (80\% range 1,280--1,392) \\
+\bottomrule
+\end{tabular}\end{minipage}\par\medskip
+
+
+\section{11. Reproducibility}\label{sec:11}
+
+\begin{verbatim}
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python run_model.py          # 40,000 simulations + sensitivity; writes outputs/, figures/, docs/data/
+python -m pytest             # calibration, accounting, copula, feedback and reference tests
+python tools/build_docs.py   # regenerates REPORT.md and docs/report.html
+\end{verbatim}
+
+\textbf{Version history.} v1.0 (October 2026): initial model. v1.1 (October 2026): 2024--2026 evidence review (\secref{3}); tier-1/2 autonomy shares recalibrated to autonomous chest-radiograph and mammography evidence; per-capita utilization raised to 1.2\%/yr; shortage-driven adoption feedback; AMA-standardized references with links and back-links; neutral career-stage framing. v1.2 (October 2026): 2016→2025 backtest against BLS projections and trends for radiology, software developers, translators and medical transcriptionists (\secref{6.2}); comparison of forecasting approaches (\secref{2.1}); supply shown in units of 2026 demand; axis titles on all figures; citation pop-overs with source passages on the website. v1.3 (October 2026): per-person imaging growth recentered from 1.2\% to 0.6\%/yr after benchmarking against national claims-based projections (\secref{4.1}, \secref{6.1}); alternative prior sets, corner combinations and alternative model structures (\secref{8.4}); three kinds of uncertainty separated; backtest compared with forecast combination alone (\secref{6.2}); sustained-surplus metric; today's shortage regraded subjective; oversupply threshold described as a convention. v1.4 (October 2026): counterfactuals without further radiology AI and with assistive AI only; no-shortage-today and uncapped-new-uses structures; re-simulation check of the reweighting; attrition range centered nearer post-COVID levels; imaging-growth center 0.6\%/yr; tiers described as this report's construct; illustrative surplus arithmetic; archived checkable predictions (\secref{10.1}). Also in v1.4: residency growth recentered to 1.5\%/yr (2010--2025 pace ≈1.9\%/yr); a variant that gates the transformative assistive boost through the regulatory pipeline; predictions conditioned on known events with resolution criteria; like-for-like shortage and oversupply comparisons; rough back-cast of the starting point. v1.5 (October 2026): all results conditioned on events so far; residency trend paused during a surplus; predictions archived once per release. v1.6 (October 2026): radiology history test, 1995--2026, with a time split between fitting and held-out episodes (\secref{6.3}), replacing the single 2016 radiology hindcast; market adjustment fitted to that history (\secref{4.7}); per-person imaging growth recentered to 1.2\%/yr with 1.5-times wider spreads; today's balance reconstructed (0.88--0.99); pay and hiring readout (\secref{9.2}); corrected the source cited for the 6.6\% pay rise. v1.7 (November 2026): corrections after an audit of code and sources. \emph{Model:} AI-first reading can no longer begin before a tier is validated, FDA-authorized and paid for (\secref{4.3}); the 2026 fill rate is 98.0\% (1,216 of 1,241), not the 97.6\% that also counted interventional radiology; the pay response is drawn from a distribution that matches the history fit instead of a uniform between its 10th and 90th percentiles (\secref{9.2}). \emph{Reporting:} market adjustment given as ordinary percentages, with its log-unit limit explained (\secref{4.7}); workload before the adjustment reported beside demand after it; career-long chance of a surplus added (\secref{9.1}); the share of oversupply that comes from the transformative branch stated with the headline. \emph{Sources:} the occupation backtest uses data published in October 2017, not 2016 (\secref{6.2}); the Tanno, Huang, Li and Kwee findings restated as the papers report them (\secref{3}); the 2033 depletion date is Medicare Part A's (\secref{9.3}); the residency prediction's resolution rule names the NRMP table rows (\secref{10.1}). No headline probability moved by more than one percentage point; v1.6's archived predictions are kept unchanged. v1.8 (November 2026): inputs fitted to data (\texttt{data/}, \texttt{model/calibrate.py}). \emph{Market history:} the eight judgment-coded episodes replaced by 33 measurements linked to the imbalance by stated equations, fitted by MCMC; separate shortage- and surplus-side limits, the surplus side capped by the imaging non-radiologists read; productivity era split at 2003/2004 where measured; speed, limits, today's balance and adjustment state drawn jointly; pay response estimated in the same fit; rolling-origin backtest with refits (\secref{6.3}, \secref{4.7}, \secref{9.2}). \emph{Adoption:} half-time fitted to four precedents, 4.4 years instead of 5.5 (\secref{4.3}). \emph{AI regimes:} weights from the Longitudinal Expert AI Panel, 26/40/13/21 instead of 15/55/18/12 (\secref{4.6}); prior sets for mid-2025 superforecasters and the AI Futures Project. Together these raise the 2045 oversupply probability from 17\% to 27\%, mostly through the regime weights. v1.9 (November 2026): fixes from an external review (GPT 6.2 Astra; \texttt{audit/}). The market fit now runs 4 independently started ensembles with a 20,000-step burn-in and checks convergence across them (the earlier fit had not converged: the median adjustment speed fell from about 0.23 to 0.14); the rolling-origin backtest uses only measurements published by each start year and projects demographics and headcount from trailing rates; ``surpluses not absorbed'' now returns no work at all to radiologists; the market tornado averages over a band of posterior rows; new sensitivities for the entrants-per-position factor and for the hiring series; wording on new-task units, the capacity cap, pay and hiring, and the AI-regime mapping. Together these raise the 2045 oversupply probability from 27\% to 30\%, through the slower fitted adjustment. v2.0 (November 2026): structural fixes from a second review (Gemini Neon), each tested before adoption (\secref{8.5}): supply as two entrant streams with no scaling factor and an age structure fitted to supply history (\secref{4.5}, \secref{6.3}); tier-1 capability dated 2022--2023 with heavier-tailed regulatory lags that no longer load on AI progress (\secref{4.3}); results in two layers, without and with the transformative branch; a fee-revaluation readout (\secref{9.2}); stricter surplus rules and an overlap check as named sensitivities (\secref{4.7}, \secref{8.4}); sensitivity pins set among futures consistent with events; 40,000 futures drawn. The 2045 oversupply probability is 28\% (12\% without the transformative branch). v2.0.1 (November 2026): cleanup from a third review (Gemini Neon), with the main simulation and its archived predictions unchanged: the tornado pins each assumption group at a setting that occurs among futures consistent with events, on the main run's draws (\secref{8.1}; the regulatory-delay row had kept 26 of 16,000 futures in its fast tail); a high-efficiency assistive-AI structure without transformative AI (\secref{8.4}); the fee readout as a pure decomposition with revenue capped by available work, no longer multiplied by the relative-pay index (\secref{9.2}); career stages in both layers (\secref{9.1}); one version constant for every document; consistent rounding of regime weights; and wording fixes (population, the \secref{4.7} overlap discussion, fee policy, the AI-use disclosure). v2.0.2 (November 2026): the fee readout's revenue at 2026 hours is fee × \(P\) × min(1, \(R_{2026}/R\)); v2.0.1 had omitted \(P\) from the work cap, which understated revenue in every pass-through case (\secref{9.2}). Also: the 2027 fee schedule's continued efficiency adjustment, a \secref{8.1} wording fix and a wider margin on \figref{fig:11}. The main simulation and its archived predictions are unchanged. v2.0.3 (December 2026): four new sensitivity structures (\texttt{hi\_assist\_shortage\_only}, \texttt{tai\_no\_surplus}, \texttt{early\_scope\_shift}, \texttt{ir\_growth}); career-length midpoint alignment (\secref{6.1}); explicit disclosure of prior dominance above 0.1 on market-adjustment limits and specialty-owned non-radiologist imaging (\secref{4.7}, \secref{6.3}, \secref{10}), the transformative-AI demand floor (\secref{7.5}), ABR international-graduate pathways and AI vendor fee capture (\secref{9.2}, \secref{10}); LaTeX table-layout, figure-citation and bibliography punctuation fixes; and interactive-website synchronization to v2.0.3. The main simulation and its archived predictions (\texttt{2026-11-v2.0}) remain unchanged. v2.1.0 (December 2026): a check against Medicare claims for 2010--2025 and the MEPS household survey (\secref{6.4}, \figref{fig:18}; \texttt{model/claims.py}, \texttt{tools/build\_claims.py}, \texttt{data/claims/}); one new prior set and five new sensitivity structures (\texttt{return\_measured}, \texttt{return\_noncardiac}, \texttt{slow\_uptake}, \texttt{claims\_speed}, \texttt{claims\_market}); and a rebuilt website. The main simulation and its archived predictions remain unchanged.

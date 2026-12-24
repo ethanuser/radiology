@@ -12,7 +12,9 @@ from __future__ import annotations
 
 import numpy as np
 
-from .params import (TAI_ADOPT_MULT, TAI_AMAX, TAI_FSUB, TAI_LAG_MULT, TAI_NEW_MULT, TAI_SCOPE_MULT,
+HI_ASSIST = {"interp": 0.55, "draft": 0.80}  # "hi_assist" structure: assistive ceilings without transformative AI
+
+from .params import (REGIME_CUTS, TAI_ADOPT_MULT, TAI_AMAX, TAI_FSUB, TAI_LAG_MULT, TAI_NEW_MULT, TAI_SCOPE_MULT,
                      TAI_TASK_CEILINGS, TIER_FDA_MULT, TIER_PAY_MULT, TIER_VAL_MULT, ai_regime)
 
 YEARS = np.arange(2026, 2067)
@@ -20,15 +22,17 @@ T = len(YEARS)
 REPORT_YEARS = (2030, 2035, 2045, 2055, 2066)
 
 # ----------------------------------------------------------------------------------------------- supply constants
-SUPPLY_START = 2023
-STOCK_2023 = 37_482  # Medicare-enrolled radiologists, Christensen et al (supply)
-CAREER_MAX = 55  # years-of-practice bins
-H0, H_RET, Y50, H_S = 0.004, 0.30, 36.0, 3.0  # attrition hazard by years in practice (calibrated below)
-CHRISTENSEN_FLAT_2055 = 1.257  # +25.7% 2023->2055 if residency positions stop growing after 2024
-POSITIONS_2026 = 1_241  # DR positions offered, 2026 Match
-FILL_2026 = 0.976
+# Entrant streams, the 2023 age structure and the exit hazard are fitted in model/supply_fit.py (v2.0).
+from .supply_fit import (CAREER_MAX, CHRISTENSEN_FLAT_2055, H_RET, STOCK_2023, SUPPLY_START,  # noqa: E402,F401
+                         TRAINING_LAG, cohorts, hazard, irnm_filled, v19_supply)
+from .supply_fit import fit as _supply_fit  # noqa: E402
+
+# NRMP 2026 Main Match, Table 2: diagnostic radiology PGY-1 156 offered / 148 filled, PGY-2 1,083 / 1,066, plus
+# radiology-nuclear medicine 2 / 2 = 1,241 offered, 1,216 filled (98.0%). Reserved (R) positions are not counted. The 97.6%
+# quoted in the trade press, and used through v1.6, also counts integrated interventional radiology (1,479 positions).
+POSITIONS_2026 = 1_241
+FILL_2026 = 0.980
 GME_CAP = 1.8  # positions cannot exceed 1.8x 2026 level (GME funding constraint)
-TRAINING_LAG = 6  # match year -> independent practice (PGY1 + 4 DR + ~1 fellowship)
 
 # Approximate filled DR positions by match year (NRMP; 2022-2026 anchored on reported totals).
 FILLED_HIST = {
@@ -41,54 +45,43 @@ def logistic(t, mid, width):
     return 1.0 / (1.0 + np.exp(-(t - mid) / width))
 
 
-def base_hazard() -> np.ndarray:
-    y = np.arange(CAREER_MAX)
-    h = H0 + H_RET / (1 + np.exp(-(y - Y50) / H_S))
-    h[-1] = 1.0
-    return np.clip(h, 0, 1)
+def uptake(tau, half, width):
+    """Share of eventual uptake reached `tau` years after a use becomes permitted: exactly zero until then, one half at
+    `half`, and S-shaped in between (a logistic curve rescaled to start from zero). A plain logistic is already above zero
+    at tau = 0, which would let hospitals adopt autonomous reads before validation, FDA authorization and payment exist.
+
+    u(tau) = (1 - q) / (1 + a q),  q = exp(-tau / width),  a = exp(half / width) - 2,  so that u(half) = 1/2.
+    If `half` is shorter than width x ln 2 no curve of this family is that fast, so the width is shortened to fit."""
+    width = np.minimum(width, half / np.log(2.0))
+    a = np.maximum(np.exp(half / width) - 2.0, 0.0)
+    q = np.exp(-np.maximum(tau, 0.0) / width)
+    return (1.0 - q) / (1.0 + a * q)
 
 
-def _historical_entrants(year: int) -> float:
-    # Shape of historical entry into practice (1990s residency cuts, 2000s expansion), scaled to the 2023 stock.
-    if year <= 1995:
-        return 950.0
-    if year <= 2000:
-        return 950.0 + (year - 1995) * 10
-    if year <= 2003:
-        return 830.0
-    if year <= 2012:
-        return 830.0 + (year - 2003) * (1150 - 830) / 9
-    return 1150.0 + (year - 2012) * 5
+def _supply_mode(mode: str) -> dict:
+    """Supply machinery. "v2.0": fitted age structure and hazard, DR + IR/NM entrant streams (the model).
+    "v1.9": flat pre-1995 history, fixed hazard, kappa-scaled DR entrants. "streams": v1.9's age structure and hazard
+    with v2.0's entrant streams (the middle step of the v1.9 -> v2.0 bridge)."""
+    if mode == "v2.0":
+        p = _supply_fit()["params"]
+        h = hazard(p["y50"], p["h0"], p["hs"])
+        c = cohorts(SUPPLY_START, h, p["base"], p["mid"])
+        return dict(hazard=h, cohort=c * STOCK_2023 / c.sum(), kappa=1.0, irnm=True)
+    v = v19_supply()
+    return dict(hazard=v["hazard"], cohort=v["cohort"], kappa=v["kappa"] if mode == "v1.9" else 1.0,
+                irnm=mode == "streams")
 
 
-def initial_cohorts() -> np.ndarray:
-    h = base_hazard()
-    surv = np.cumprod(np.r_[1.0, 1 - h[:-1]])
-    coh = np.array([_historical_entrants(SUPPLY_START - k) * surv[k] for k in range(CAREER_MAX)])
-    return coh * STOCK_2023 / coh.sum()
+SUPPLY = _supply_mode("v2.0")
+HAZARD = SUPPLY["hazard"]
+COHORT_2023 = SUPPLY["cohort"]
 
 
-def _calibrate_kappa() -> float:
-    """Entrants per filled position so that flat positions reproduce Christensen's +25.7% by 2055."""
-    h = base_hazard()
-    coh0 = initial_cohorts()
-
-    def proj(e_flat):
-        c = coh0.copy()
-        for _ in range(SUPPLY_START + 1, 2056):
-            c = np.r_[e_flat, (c - c * h)[:-1]]
-        return c.sum() / STOCK_2023
-
-    lo, hi = 500.0, 3000.0
-    for _ in range(60):
-        mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if proj(mid) < CHRISTENSEN_FLAT_2055 else (lo, mid)
-    return lo / FILLED_HIST[2024]
-
-
-KAPPA = _calibrate_kappa()
-HAZARD = base_hazard()
-COHORT_2023 = initial_cohorts()
+def entrants_per_match(match_year: int, filled_dr, mode: dict | None = None):
+    """New radiologists entering practice from one match year: filled DR positions (one-for-one in v2.0) plus filled
+    integrated-IR and NM positions."""
+    mode = SUPPLY if mode is None else mode
+    return mode["kappa"] * filled_dr + (irnm_filled(match_year) if mode["irnm"] else 0.0)
 
 
 # ----------------------------------------------------------------------------------------------- main simulation
@@ -101,10 +94,20 @@ STRUCTURES = {
     "uncapped_new_uses": "New uses such as screening existing scans are not limited by scanner capacity",
     "tai_gated": "Transformative AI's extra time savings must also wait for regulation and adoption",
     "no_adjustment": "Market adjustment removed (v1.5's design) but v1.6's other inputs kept; those were calibrated with the adjustment on",
-    "shortage_only": "The market absorbs shortages as fitted but not surpluses: work does not flow back to radiologists",
-    "adj_cap15": "Adjustment limit capped at 15% of demand, the largest gap seen in 1995-2026",
-    "adj_wide": "Adjustment speed and limit as in the fit with wider priors (limit up to 50% of demand)",
-    "adj_start": "The adjustment starts from the reconstruction's 2026 state instead of zero (less room to absorb a surplus if work already moved to radiologists)",
+    "shortage_only": "The market absorbs shortages as fitted but not surpluses: work does not flow back to radiologists, including work that moved away earlier",
+    "surplus_cap10": "In a surplus, work returns to radiologists only up to 10% above today's level of their work (shortage side as fitted)",
+    "no_shortage_ai": "A shortage does not speed AI adoption: the market adjustment is the only response to a shortage",
+    "hi_assist": "High-efficiency assistive AI without transformative AI: in the fast regime and the upper half of trend, assistive interpretation savings reach up to 55% and drafting up to 80% with the radiologist still reading, no autonomous FDA label needed",
+    "hi_assist_shortage_only": "High-efficiency assistive AI without transformative AI (as in hi_assist) combined with surpluses not absorbed (work never returns to radiologists in a surplus)",
+    "tai_no_surplus": "In the transformative branch, surpluses are not absorbed (work does not return to radiologists when AI automates most cognitive work); other regimes unchanged",
+    "early_scope_shift": "Assistive-AI scope shift: reads shift to non-radiologists on the assistive-adoption clock (midpoint adopt_mid + 4) rather than waiting for tier-2 autonomous readiness",
+    "ir_growth": "Integrated IR and nuclear-medicine entrants step to 248 in 2026 (reflecting 2026 NRMP growth) and grow at the DR slot-growth trend (capped at 1.8×) rather than staying flat at 228",
+    "adj_cap15": "Both adjustment limits at most 0.15 (log), about the largest imbalance measured since 1995",
+    "adj_phys_max": "Both limits at their caps: every imaging study non-radiologists read could move to radiologists in a surplus",
+    "adj_zero_start": "The adjustment starts from zero in 2026 (v1.7) instead of its fitted 2026 state",
+    "return_measured": "In a surplus, work returns to radiologists only up to all the imaging other clinicians read in Medicare in 2025 (about a third of radiologists' work)",
+    "return_noncardiac": "As above, but heart ultrasound and nuclear imaging, which cardiologists mostly read, never return (about 15% of radiologists' work)",
+    "slow_uptake": "Once cleared and paid for, AI-first reading spreads half as fast as the technologies it is timed on",
     # counterfactuals (not alternatives): how much of the risk comes from AI at all
     "assistive_only": "AI helps radiologists read but never reads first",
     "no_ai": "Radiology AI frozen at its 2026 level (other diagnostics such as AI-ECG still displace some imaging)",
@@ -131,22 +134,22 @@ def subset(d: dict, mask: np.ndarray) -> dict:
     return out
 
 
-def simulate(s: dict, structure: str = "base") -> dict:
+def simulate(s: dict, structure: str = "base", supply: str = "v2.0") -> dict:
     """Two-pass solve. Pass 1 runs with AI adoption on calendar time and yields the shortage path ln(D/S).
     Pass 2 re-runs with adoption clocks that run faster while demand exceeds supply (practices adopt
     labour-saving AI faster when radiologists are scarce): one fixed-point iteration of the coupled system."""
     n = len(s["dem_rate"])
-    first = _simulate_once(s, np.zeros((n, T)), structure)
+    first = _simulate_once(s, np.zeros((n, T)), structure, supply)
     pressure = np.maximum(0.0, np.log(first["D_abs"] / first["S_fte"]))
     press_cum = np.zeros_like(pressure)
     press_cum[:, 1:] = np.cumsum(pressure[:, :-1], axis=1)  # lagged one year
-    out = _simulate_once(s, press_cum, structure)
+    out = _simulate_once(s, press_cum, structure, supply)
     out["pressure_pass1"] = pressure
     out["Sd"] = out["R"] * out["D"]  # supply in units of 2026 demand: lines cross where supply = demand
     return out
 
 
-def _simulate_once(s: dict, press_cum: np.ndarray, structure: str = "base") -> dict:
+def _simulate_once(s: dict, press_cum: np.ndarray, structure: str = "base", supply: str = "v2.0") -> dict:
     """`structure` switches between the main model and the alternative structures in STRUCTURES."""
     assert structure in STRUCTURES, structure
     n = len(s["dem_rate"])
@@ -196,13 +199,23 @@ def _simulate_once(s: dict, press_cum: np.ndarray, structure: str = "base") -> d
         # robotics lags software: procedural capability never compresses faster than M = 0.6
         "proc": logistic(t, 2026.0 + (col("cap_proc_T0") - 2026.0) * np.maximum(M, 0.6), cw),
     }
-    kappa_a = col("adopt_pressure")
+    kappa_a = col("adopt_pressure") * (0.0 if structure == "no_shortage_ai" else 1.0)
     t_adopt = t + kappa_a * press_cum  # adoption clock: calendar time plus shortage-driven acceleration
     adopt = col("adopt_max") * logistic(t_adopt, col("adopt_mid"), col("adopt_width"))
     no_ai = structure == "no_ai"
     if no_ai:
         cap = {k: np.zeros_like(v) for k, v in cap.items()}
     sig = {k: lift(col(f"m_{k}"), TAI_TASK_CEILINGS[k]) * cap[k] * adopt for k in cap}
+    if structure in ("hi_assist", "hi_assist_shortage_only"):
+        # high-efficiency assistive AI without transformative AI: radiologist-in-the-loop drafting and triage (cleared as
+        # assistive devices, no autonomous label) push the interpretation and drafting ceilings to HI_ASSIST in the fast
+        # regime and the upper half of the trend regime
+        u = np.asarray(s["ai_u_raw"], dtype=float)[:, None]
+        c1, c2, _ = REGIME_CUTS
+        hi = ((regime[:, None] == 2) | ((regime[:, None] == 1) & (u > (c1 + c2) / 2))).astype(float)
+        for k, ceiling in HI_ASSIST.items():
+            m = lift(col(f"m_{k}"), TAI_TASK_CEILINGS[k])
+            sig[k] = (m + hi * np.maximum(0.0, ceiling - m)) * cap[k] * adopt
 
     # ===================================================================== 3-4. autonomy through the regulatory pipeline
     w = [col("w1"), col("w2"), col("w3")]
@@ -220,7 +233,7 @@ def _simulate_once(s: dict, press_cum: np.ndarray, structure: str = "base") -> d
     auto_parts = []
     ready, stage = [], []
     lag_mult = 1 - (1 - TAI_LAG_MULT) * tai
-    ahalf = col("ahalf") * (1 - (1 - TAI_ADOPT_MULT) * tai)
+    ahalf = col("ahalf") * (1 - (1 - TAI_ADOPT_MULT) * tai) * (2.0 if structure == "slow_uptake" else 1.0)
     for j in range(4):
         lm = lag_mult if j > 0 else 1.0  # tier 1 is already technically capable; its regulatory clock is not compressed
         lv = col("lval") * mult_val[j] * lm
@@ -234,7 +247,7 @@ def _simulate_once(s: dict, press_cum: np.ndarray, structure: str = "base") -> d
         idx = np.clip(np.floor(rj[:, 0] - 2026).astype(int), 0, T - 1)
         pc_ready = np.where(rj[:, 0] < 2026, 0.0, press_cum[np.arange(n), idx])[:, None]
         tau_j = (t - rj) + kappa_a * np.maximum(0.0, press_cum - pc_ready) * (t >= rj)
-        part = w[j] * amax * logistic(tau_j, ahalf, col("awidth"))
+        part = w[j] * amax * uptake(tau_j, ahalf, col("awidth"))  # no AI-first reading before the tier is ready
         if structure in ("assistive_only", "no_ai"):
             part = np.zeros_like(part)
         auto_parts.append(part)
@@ -244,7 +257,7 @@ def _simulate_once(s: dict, press_cum: np.ndarray, structure: str = "base") -> d
     if structure == "tai_gated":
         # extra assistive savings in the transformative branch count as de facto autonomy: they phase in only as the
         # tier-3 (complex exams) validation, FDA and payment pipeline clears, not on capability alone
-        gate = logistic(t - ready[2], ahalf, col("awidth"))  # tier-3 regulatory clearance plus hospital adoption
+        gate = uptake(t - ready[2], ahalf, col("awidth"))  # tier-3 regulatory clearance plus hospital adoption
         sig = {k: (col(f"m_{k}") + tai * gate * np.maximum(0.0, TAI_TASK_CEILINGS[k] - col(f"m_{k}"))) * cap[k] * adopt
                for k in cap}  # (n, tier, [capability, validated, FDA, paid/liability, 50% adoption])
 
@@ -283,7 +296,8 @@ def _simulate_once(s: dict, press_cum: np.ndarray, structure: str = "base") -> d
         G = G_pot * (1 + (G_pot / capacity) ** 4) ** -0.25  # smooth min(G_pot, capacity)
     share = np.divide(G, G_pot, out=np.zeros_like(G), where=G_pot > 1e-12)
     J_um = k_um * col("um_max") * adopt
-    J_scope = k_um * col("scope_max") * (1 + (TAI_SCOPE_MULT - 1) * tai) * logistic(t, ready[1], 4.0)
+    scope_mid = col("adopt_mid") + 4.0 if structure == "early_scope_shift" else ready[1]
+    J_scope = k_um * col("scope_max") * (1 + (TAI_SCOPE_MULT - 1) * tai) * logistic(t, scope_mid, 4.0)
     J = G - J_um - J_scope
     NT = k_nt * col("nt_max") * logistic(t, col("adopt_mid") + 8.0, 4.0)
     out["thru"] = thru
@@ -321,7 +335,7 @@ def _simulate_once(s: dict, press_cum: np.ndarray, structure: str = "base") -> d
     out["composition"]["newtasks"] = 1 - read_share
 
     # ===================================================================== 6. supply with endogenous residency response
-    sup = simulate_supply(s, D, out["P"], structure)
+    sup = simulate_supply(s, D, out["P"], structure, supply)
     out.update(sup)
     out["D_struct"] = D  # before the market adjustment; the Jevons accounting D_struct = B - L + I refers to this
     out["D"] = D * np.exp(sup["adj"])  # demand for radiologists after work shifts to or from them with the market
@@ -331,7 +345,8 @@ def _simulate_once(s: dict, press_cum: np.ndarray, structure: str = "base") -> d
     return out
 
 
-def simulate_supply(s: dict, D: np.ndarray, P: np.ndarray, structure: str = "base") -> dict:
+def simulate_supply(s: dict, D: np.ndarray, P: np.ndarray, structure: str = "base", supply: str = "v2.0") -> dict:
+    mode = SUPPLY if supply == "v2.0" else _supply_mode(supply)
     n = D.shape[0]
     ratio0 = np.asarray(s["ratio0"])
     gamma = np.asarray(s["resid_gamma"])
@@ -340,10 +355,10 @@ def simulate_supply(s: dict, D: np.ndarray, P: np.ndarray, structure: str = "bas
     fear = np.asarray(s["fear"])
     slot_g = np.asarray(s["slot_g"]) / 100
     drift = np.asarray(s["fte_drift"]) / 100
-    hz = np.clip(HAZARD[None, :] * np.asarray(s["attr_mult"])[:, None], 0, 1)
+    hz = np.clip(mode["hazard"][None, :] * np.asarray(s["attr_mult"])[:, None], 0, 1)
     hz[:, -1] = 1.0
 
-    coh = np.tile(COHORT_2023, (n, 1))
+    coh = np.tile(mode["cohort"], (n, 1))
     filled = {y: np.full(n, float(v)) for y, v in FILLED_HIST.items()}
     positions = np.full(n, float(POSITIONS_2026))
     trend_level = np.full(n, float(POSITIONS_2026))  # the trend only accrues growth while the market is not in surplus
@@ -359,26 +374,37 @@ def simulate_supply(s: dict, D: np.ndarray, P: np.ndarray, structure: str = "bas
     rows = np.arange(n)
     adjusting = "adj_speed" in s and structure != "no_adjustment"
     adj_speed = np.asarray(s["adj_speed"]) if adjusting else None
-    adj_max = np.asarray(s["adj_max"]) if adjusting else None
-    adj_up = adj_max  # how far work can flow to radiologists in a surplus
-    if adjusting and structure == "shortage_only":
-        adj_up = np.zeros(n)
-    elif adjusting and structure == "adj_cap15":
-        adj_max = adj_up = np.minimum(adj_max, 0.15)
-    elif adjusting and structure == "adj_wide":  # ratio of medians, wide-prior fit vs main fit: limit 0.29/0.19, speed 0.47/0.39
-        adj_max = adj_up = np.minimum(adj_max * 1.55, 0.5)
-        adj_speed = np.minimum(adj_speed * 1.18, 0.8)
+    adj_max = np.asarray(s["adj_max"]) if adjusting else None  # how far work can flow away from radiologists in a shortage
+    adj_up = np.asarray(s.get("adj_max_up", s.get("adj_max"))) if adjusting else None  # ... and to them in a surplus
+    one_way = adjusting and structure in ("shortage_only", "hi_assist_shortage_only")  # work leaves in a shortage, never returns
+    tai_one_way = adjusting and structure == "tai_no_surplus"
+    tai_mask = (ai_regime(np.asarray(s["ai_u_raw"])) == 3) if tai_one_way else None
+    if adjusting and structure == "adj_cap15":
+        adj_max, adj_up = np.minimum(adj_max, 0.15), np.minimum(adj_up, 0.15)
+    elif adjusting and structure == "adj_phys_max":  # limits at their caps: all non-radiologist imaging could move back
+        adj_max, adj_up = np.full(n, 0.5), np.full(n, float(np.log(1.5)))
     adj = np.zeros(n)
-    if adjusting and structure == "adj_start":  # reconstruction's 2026 state: median +0.02, 80% -0.08 to +0.12
-        adj = np.clip(np.random.default_rng(29).normal(0.02, 0.078, n), -adj_max, adj_up)
+    if adjusting and structure not in ("adj_zero_start",) and "adj0" in s:
+        # start from the fitted 2026 state: the limits bound the cumulative shift since 1995, as in the history fit
+        adj = np.clip(np.asarray(s["adj0"], dtype=float), -adj_max, adj_up)
     adj0 = adj.copy()  # demand and the balance in 2026 are as observed; only the room left to adjust changes
+    if adjusting and structure == "surplus_cap10":
+        # in a surplus, work can return to radiologists only up to 10% above today's level of their work
+        adj_up = np.minimum(adj_up, adj0 + np.log(1.10))
+    elif adjusting and structure in ("return_measured", "return_noncardiac"):
+        from .claims import return_room
+        adj_up = np.minimum(adj_up, adj0 + np.log1p(return_room()["all" if structure == "return_measured" else "noncardiac"]))
     adj_t = np.zeros((n, T))
 
     for year in range(SUPPLY_START + 1, 2067):
         exits = coh * hz
         surv = coh - exits
         match_year = year - TRAINING_LAG
-        ent = KAPPA * filled[match_year]
+        if structure == "ir_growth" and mode["irnm"] and match_year >= 2025:
+            irnm_m = 238.0 if match_year == 2025 else np.minimum(248.0 * (1 + slot_g) ** (match_year - 2026), GME_CAP * 248.0)
+            ent = mode["kappa"] * filled[match_year] + irnm_m
+        else:
+            ent = entrants_per_match(match_year, filled[match_year], mode)
         coh = np.concatenate([ent[:, None], surv[:, :-1]], axis=1)
         if year < 2026:
             continue
@@ -392,8 +418,14 @@ def simulate_supply(s: dict, D: np.ndarray, P: np.ndarray, structure: str = "bas
             D_struct_abs = D_abs.copy()
         elif adj_speed is not None:
             # market adjustment: each year a share of the remaining imbalance is closed by work moving between radiologists
-            # and others and by the pace of labour-saving change, up to a cumulative limit (history test, model/history.py)
-            adj = np.clip(adj - adj_speed * lnratio[:, i - 1], -adj_max, adj_up)
+            # and other clinicians, up to a cumulative limit (history test, model/history.py)
+            if one_way:
+                step = np.maximum(lnratio[:, i - 1], 0.0)
+            elif tai_one_way:
+                step = np.where(tai_mask, np.maximum(lnratio[:, i - 1], 0.0), lnratio[:, i - 1])
+            else:
+                step = lnratio[:, i - 1]
+            adj = np.clip(adj - adj_speed * step, -adj_max, adj_up)
             D_abs[:, i] = D_struct_abs[:, i] * np.exp(adj - adj0)
         lnratio[:, i] = np.log(D_abs[:, i] / S_fte[:, i])
         adj_t[:, i] = adj - adj0

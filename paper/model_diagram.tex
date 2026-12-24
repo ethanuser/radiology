@@ -1,0 +1,38 @@
+% Model structure (TikZ version of the mermaid flowchart in report/REPORT.src.md, section 4).
+% Grey arrows: how demand and supply are computed. Red dashed arrows: the three feedback loops.
+\begin{tikzpicture}[
+    font=\footnotesize, >={Stealth[length=2mm]},
+    comp/.style={draw, rounded corners=2pt, fill=#1, align=left, text width=5.6cm, inner sep=4pt, minimum height=1.55cm},
+    state/.style={draw, rounded corners=8pt, fill=white, align=center, inner sep=4pt, font=\footnotesize\bfseries},
+    lab/.style={font=\scriptsize, align=center, inner sep=1.5pt, fill=white},
+    flow/.style={->, thick, black!70}, fb/.style={->, thick, red!65!black, densely dashed}]
+  % left column: demand side; right column: adoption and supply
+  \node[comp=blue!6]                         (base) at (0, 0)     {\textbf{1\enspace Baseline demand}\\population and aging,
+    per-capita utilization, work per exam $\rightarrow$ baseline work $B$};
+  \node[comp=green!7]                        (ai)   at (0, -2.2)  {\textbf{2\enspace AI productivity}\\interpretation, drafting,
+    consultation, administration, procedures; new oversight work $\rightarrow$ time per unit of work $\tau$};
+  \node[comp=violet!7]                       (jev)  at (0, -4.4)  {\textbf{3\enspace Jevons and rebound}\\cheaper, faster reads,
+    throughput, new uses, follow-up, new tasks, minus utilization management $\rightarrow$ induced work $J$};
+  \node[comp=orange!8]                       (reg)  at (7.6, -2.2) {\textbf{4\enspace Regulation and adoption}\\capability
+    $\rightarrow$ validation $\rightarrow$ FDA $\rightarrow$ liability and payment $\rightarrow$ hospital adoption};
+  \node[comp=teal!7]                         (sup)  at (7.6, -6.6) {\textbf{5\enspace Supply}\\residency positions
+    $\rightarrow$ entrants six years later, attrition by career year $\rightarrow$ FTE supply $S$};
+  \node[state]                               (D)    at (0, -6.6)  {FTE demand $D$};
+  \node[state, diamond, aspect=2, inner sep=1.5pt] (R) at (3.8, -8.4) {$S \div D$};
+
+  % how demand is built
+  \draw[flow] (reg.west) -- node[lab, above] {adoption} (ai.east);
+  \draw[flow] (ai.south) -- node[lab, right] {AI use} (jev.north);
+  \draw[flow] (base.west) -- ++(-0.55,0) |- node[lab, pos=0.25, left] {$B$} ([yshift=1.8mm]D.west);
+  \draw[flow] (ai.west) -- ++(-0.25,0) |- node[lab, pos=0.25, right] {$\tau$} ([yshift=-1.8mm]D.west);
+  \draw[flow] (jev.south) -- node[lab, right] {$J$} (D.north);
+  \draw[flow] (D.south) |- (R.west);
+  \draw[flow] (sup.south) |- (R.east);
+
+  % feedback loops
+  \draw[fb] (R.north) -- (3.8,-3.7) -| node[lab, pos=0.25, above, align=center] {shortage speeds\\adoption}
+    ([xshift=-1.4cm]reg.south);
+  \draw[fb] ([yshift=-1.5mm]R.east) -- (6.4,-8.55) -- node[lab, pos=0.5, right] {lagged\\signal} (6.4,-7.38);
+  \draw[fb] (R.south) -- ++(0,-0.6) -| node[lab, pos=0.25, below]
+    {6\enspace market adjustment: work shifts to or from radiologists} ([xshift=-0.6cm]D.south);
+\end{tikzpicture}

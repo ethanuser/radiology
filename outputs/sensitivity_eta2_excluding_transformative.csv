@@ -1,74 +1,77 @@
 param,Demand 2035,rho::Demand 2035,Demand 2045,rho::Demand 2045,Demand 2055,rho::Demand 2055,Supply/demand 2035,rho::Supply/demand 2035,Supply/demand 2045,rho::Supply/demand 2045,Supply/demand 2055,rho::Supply/demand 2055,label,evidence,short
-util_g0,0.3986,0.6180,0.4747,0.6587,0.5228,0.7065,0.4480,-0.7143,0.4379,-0.6546,0.4213,-0.5879,"Per-capita (age/sex-adjusted) utilization growth, 2026",S,Per-capita imaging growth (now)
-util_ginf,0.2095,0.4515,0.3394,0.5739,0.4538,0.6566,0.2400,-0.5306,0.3329,-0.6608,0.4232,-0.7111,Long-run per-capita utilization growth (asymptote),S,Per-capita imaging growth (long run)
-cmplx_g0,0.0944,0.2952,0.1178,0.3281,0.1314,0.3473,0.1074,-0.3416,0.1115,-0.3401,0.1086,-0.3059,"Growth in radiologist work per exam (complexity, images/study), 2026",A,Work-per-exam growth
-um_max,0.0724,-0.2614,0.0797,-0.2681,0.0922,-0.2924,0.0820,0.2989,0.0709,0.2565,0.0726,0.2560,"AI-enabled utilization management (order decision support, payer AI prior auth)",A,AI utilization management
-new_max,0.0385,0.1801,0.0492,0.2085,0.0483,0.2087,0.0458,-0.2126,0.0522,-0.2455,0.0413,-0.1809,"New AI-enabled imaging applications by 2066 (share of baseline work, before capacity limits)",S,New AI-enabled applications
-m_interp,0.0381,-0.1907,0.0251,-0.1441,0.0241,-0.1511,0.0439,0.2274,0.0187,0.0986,0.0130,0.0729,Max time saved on interpretation by assistive AI (radiologist still reads),A,Ceiling: interpretation savings
-ratio0,0.1119,0.4138,0.0211,0.2402,0.0049,0.1115,0.0071,0.0531,0.0057,0.0424,0.0038,0.0451,Supply ÷ demand for radiologist FTEs in 2026 (current shortage),S,Today's shortage (2026 S/D)
-fte_drift,0.0154,0.1520,0.0182,0.2339,0.0098,0.1667,0.0135,0.1257,0.0175,0.1445,0.0219,0.1514,"Drift in FTE per radiologist (part-time, generational preferences)",S,FTE-per-radiologist drift
-ai_u,0.0190,0.1355,0.0147,0.1186,0.0251,0.1596,0.0232,-0.1655,0.0082,-0.0727,0.0165,-0.1431,"AI progress speed (timeline multiplier M, incl. regime)",S,AI progress speed / regime
-lpay,0.0058,0.0789,0.0111,0.1047,0.0133,0.1113,0.0076,-0.0970,0.0091,-0.1037,0.0096,-0.0900,Liability + reimbursement + scope-of-practice acceptance lag; tier-2 median,A,Liability & payment lag
-m_admin,0.0134,-0.1219,0.0090,-0.0995,0.0121,-0.1154,0.0149,0.1380,0.0057,0.0646,0.0070,0.0792,"Max time saved on administrative work (protocoling, QA, scheduling)",A,Ceiling: admin savings
-dem_rate,0.0050,0.0659,0.0077,0.0843,0.0096,0.0956,0.0059,-0.0797,0.0077,-0.0973,0.0086,-0.0947,"Demographic (population + aging) growth of radiologist work, 2026-2045",A,Demographic growth
-slot_g,0.0000,0.0127,0.0074,0.1435,0.0122,0.1781,0.0002,0.0350,0.0126,0.1628,0.0319,0.2181,Trend growth in DR residency positions (before market response),A,Residency slot growth
-m_draft,0.0165,-0.1328,0.0073,-0.0872,0.0077,-0.0931,0.0164,0.1430,0.0030,0.0334,0.0020,0.0320,Max time saved on measurement & report drafting,A,Ceiling: drafting savings
-adopt_max,0.0123,-0.1034,0.0073,-0.0671,0.0055,-0.0636,0.0129,0.1160,0.0049,0.0317,0.0021,0.0079,Saturation share of work done with assistive AI,S,Assistive adoption ceiling
-lfda,0.0030,0.0582,0.0064,0.0847,0.0084,0.0924,0.0040,-0.0715,0.0048,-0.0771,0.0059,-0.0677,FDA authorization lag for autonomous claims; tier-2 median,A,FDA authorization lag
-util_half,0.0030,0.0496,0.0063,0.0753,0.0081,0.0846,0.0038,-0.0637,0.0073,-0.1111,0.0092,-0.1055,Half-life of convergence from current to long-run utilization growth,S,Utilization convergence speed
-m_consult,0.0071,-0.0845,0.0059,-0.0770,0.0078,-0.0913,0.0087,0.1050,0.0040,0.0586,0.0044,0.0659,Max time saved on clinical synthesis/consultation/communication,A,Ceiling: consultation savings
-ahalf,0.0029,0.0560,0.0057,0.0732,0.0066,0.0769,0.0036,-0.0673,0.0043,-0.0666,0.0044,-0.0530,Hospital adoption: years from 'ready' to half of eventual uptake,A,Hospital adoption half-time
-amax3,0.0036,-0.0564,0.0054,-0.0692,0.0094,-0.0883,0.0043,0.0666,0.0038,0.0644,0.0074,0.0932,Eventual uptake of tier-3 autonomy,S,Tier-3 eventual uptake
-f_sub,0.0020,-0.0459,0.0053,-0.0756,0.0102,-0.0994,0.0022,0.0555,0.0044,0.0777,0.0097,0.1213,Share of interpretation+drafting time actually removed per AI-first/autonomous study,S,Labor removed per AI-first read
-amax4,0.0032,-0.0583,0.0050,-0.0740,0.0061,-0.0805,0.0033,0.0598,0.0033,0.0581,0.0041,0.0693,Eventual uptake of tier-4 autonomy,S,Tier-4 eventual uptake
-alt_max,0.0003,-0.0263,0.0047,-0.0747,0.0077,-0.0829,0.0010,0.0384,0.0056,0.1024,0.0084,0.0980,"Imaging displaced by alternative diagnostics by 2066 (blood tests, AI-ECG, genomics)",S,Alternative diagnostics
-amax2,0.0018,-0.0491,0.0045,-0.0758,0.0067,-0.0841,0.0021,0.0569,0.0026,0.0655,0.0043,0.0734,Eventual uptake of tier-2 autonomy,S,Tier-2 eventual uptake
-amax1,0.0032,-0.0587,0.0043,-0.0676,0.0053,-0.0746,0.0042,0.0688,0.0031,0.0644,0.0036,0.0708,Eventual uptake of tier-1 autonomy (share of eligible work),S,Tier-1 eventual uptake
-s_draft,0.0079,-0.0827,0.0040,-0.0568,0.0037,-0.0587,0.0082,0.0923,0.0018,0.0209,0.0007,0.0140,Task share: draft,A,Task share: drafting
-nt_max,0.0006,0.0289,0.0039,0.0573,0.0018,0.0350,0.0007,-0.0367,0.0053,-0.0913,0.0014,-0.0116,"New radiologist tasks created alongside AI (reinstatement), share of 2026 FTE",S,New radiologist tasks
-alt_mid,0.0029,0.0546,0.0038,0.0546,0.0000,0.0055,0.0035,-0.0690,0.0048,-0.0607,0.0004,0.0870,Midpoint year of alternative-diagnostic substitution,S,Alt. diagnostics timing
-ovh_max,0.0053,0.0700,0.0035,0.0567,0.0037,0.0616,0.0054,-0.0841,0.0023,-0.0431,0.0019,-0.0311,"New oversight work created by AI (governance, auditing, validation), share of time",S,AI oversight burden
-lval,0.0024,0.0506,0.0032,0.0590,0.0046,0.0685,0.0029,-0.0642,0.0020,-0.0542,0.0027,-0.0449,"Clinical-validation lag (prospective, multi-site) after capability; tier-1 median",A,Clinical-validation lag
-scope_max,0.0008,-0.0288,0.0025,-0.0459,0.0022,-0.0426,0.0017,0.0410,0.0031,0.0652,0.0021,0.0433,Reads shifting to non-radiologists with AI support by 2066,S,Scope shift to non-radiologists
-s_proc,0.0029,0.0498,0.0025,0.0436,0.0027,0.0475,0.0033,-0.0595,0.0020,-0.0334,0.0018,-0.0307,Task share: proc,A,Task share: procedures
-adj_max,0.0393,-0.1266,0.0021,-0.0462,0.0000,-0.0157,0.0429,0.1029,0.0013,0.0267,0.0001,-0.0163,Largest cumulative market adjustment (share of radiologist work that can shift),S,Market adjustment limit
-access,0.0028,0.0501,0.0021,0.0362,0.0019,0.0357,0.0027,-0.0490,0.0013,-0.0171,0.0011,-0.0177,Turnaround/availability rebound: extra work per unit of radiologist time freed,A,Turnaround/availability rebound
-adopt_mid,0.0013,-0.0402,0.0019,0.0495,0.0029,0.0537,0.0016,0.0504,0.0009,-0.0285,0.0025,-0.0645,Midpoint year of effective clinical adoption of assistive AI,A,Assistive-AI adoption timing
-m_proc,0.0019,-0.0460,0.0015,-0.0466,0.0031,-0.0643,0.0018,0.0558,0.0003,0.0316,0.0017,0.0593,Max time saved on physical/procedural work,S,Ceiling: procedural savings
-thru_T0,0.0010,0.0081,0.0013,0.0231,0.0012,0.0136,0.0011,-0.0128,0.0018,-0.0596,0.0013,-0.0212,Midpoint year of throughput gains (M=1),A,Throughput timing
-tcap2_T0,0.0001,0.0310,0.0010,0.0332,0.0001,0.0165,0.0002,-0.0363,0.0011,-0.0272,0.0003,0.0295,Tier 2 technical capability year (M=1),S,Tier-2 capability year
-s_consult,0.0012,0.0411,0.0008,0.0350,0.0009,0.0400,0.0009,-0.0404,0.0003,-0.0208,0.0003,-0.0257,Task share: consult,A,Task share: consultation
-cap_admin_T0,0.0007,0.0076,0.0008,-0.0026,0.0009,0.0003,0.0007,-0.0115,0.0007,0.0172,0.0008,0.0010,"Midpoint year: protocoling, scheduling, QA and admin automation (M=1)",A,Admin-AI arrival
-w3,0.0004,-0.0293,0.0008,-0.0348,0.0016,-0.0427,0.0001,0.0310,0.0000,0.0154,0.0008,0.0400,Tier 3 share: complex diagnostic CT/MR/US/NM,S,Tier-3 work share
-lambda_new,0.0011,0.0354,0.0007,0.0344,0.0009,0.0345,0.0014,-0.0409,0.0006,-0.0330,0.0005,-0.0203,Radiologist labour intensity of new-application work vs a typical exam,S,Radiologist intensity of new work
-cap_draft_T0,0.0002,-0.0018,0.0007,-0.0086,0.0006,-0.0067,0.0000,0.0082,0.0004,0.0251,0.0003,0.0110,Midpoint year: reliable draft reports & automated measurements (M=1),A,Drafting-AI arrival
-cap_consult_T0,0.0013,0.0248,0.0006,0.0129,0.0007,0.0146,0.0012,-0.0236,0.0008,0.0133,0.0010,0.0071,Midpoint year: AI support for clinical synthesis/communication (M=1),S,Consultation-AI arrival
-resid_lag,0.0000,-0.0033,0.0006,0.0136,0.0006,0.0141,0.0004,0.0098,0.0011,0.0252,0.0011,0.0146,Information/perception lag before the pipeline reacts,A,Pipeline reaction lag
-attr_mult,0.0027,-0.0734,0.0006,-0.0619,0.0000,-0.0298,0.0020,-0.0436,0.0016,-0.0238,0.0016,-0.0251,Attrition hazard multiplier (post-COVID ≈ high end),A,Attrition rate
-adopt_width,0.0046,0.0563,0.0006,0.0015,0.0004,0.0139,0.0049,-0.0643,0.0009,0.0527,0.0006,0.0044,Assistive adoption S-curve width,S,Adoption S-curve width
-adj_speed,0.0074,-0.0079,0.0006,0.0265,0.0000,0.0012,0.0084,0.0193,0.0014,-0.0878,0.0000,-0.0557,Market adjustment speed: share of the remaining shortage or surplus closed each year,S,Market adjustment speed
-w1,0.0003,-0.0074,0.0004,-0.0188,0.0002,-0.0143,0.0005,0.0075,0.0006,0.0187,0.0001,0.0130,Tier 1 share of interpretive work: normal/negative radiographs & screening exams,A,Tier-1 work share
-elasticity,0.0003,-0.0233,0.0004,-0.0162,0.0002,-0.0153,0.0007,0.0300,0.0002,0.0141,0.0000,0.0037,Price elasticity of imaging demand,A,Price elasticity of imaging
-new_T0,0.0022,-0.0376,0.0003,-0.0025,0.0000,-0.0046,0.0022,0.0403,0.0003,-0.0186,0.0000,-0.0105,Midpoint year of new-application uptake (M=1),S,New-application timing
-tcap3_T0,0.0002,-0.0115,0.0003,0.0185,0.0007,0.0260,0.0000,0.0080,0.0002,-0.0413,0.0008,-0.0431,Tier 3 technical capability year (M=1),S,Tier-3 capability year
-latent,0.0009,0.0407,0.0003,0.0330,0.0004,0.0320,0.0012,-0.0491,0.0000,-0.0157,0.0000,-0.0052,Latent demand currently rationed by scanner/technologist capacity,A,Latent (rationed) demand
-s_interp,0.0000,0.0120,0.0002,-0.0037,0.0005,-0.0093,0.0000,-0.0145,0.0002,0.0256,0.0007,0.0335,Task share: interp,A,Task share: interpretation
-cap_invest,0.0000,0.0209,0.0002,0.0315,0.0008,0.0408,0.0002,-0.0384,0.0005,-0.0406,0.0011,-0.0369,Long-run extra scanner/technologist capacity built in response to demand (by 2066),S,Capacity investment
-tcap4_T0,0.0002,0.0025,0.0001,-0.0006,0.0003,0.0053,0.0000,-0.0001,0.0000,0.0111,0.0000,0.0004,Tier 4 (residual hardest work) capability year (M=1),S,Tier-4 capability year
-new_width,0.0002,-0.0105,0.0000,-0.0034,0.0001,-0.0024,0.0006,0.0268,0.0002,0.0128,0.0000,0.0012,New-application S-curve width,S,New-application ramp
-cap_interp_T0,0.0038,0.0452,0.0000,-0.0020,0.0000,0.0009,0.0042,-0.0501,0.0004,0.0511,0.0006,0.0215,Midpoint year: AI assistance that materially speeds interpretation (M=1),A,Interpretation-assist arrival
-adopt_pressure,0.0000,0.0045,0.0000,0.0119,0.0000,0.0113,0.0000,-0.0128,0.0000,-0.0250,0.0000,-0.0129,Shortage acceleration of AI adoption (extra adoption-clock speed per unit ln(D/S)),S,Shortage-driven AI adoption
-s_admin,0.0000,-0.0113,0.0000,-0.0097,0.0000,-0.0063,0.0000,0.0139,0.0000,-0.0012,0.0000,-0.0101,Task share: admin,A,Task share: administration
-fill_kappa,0.0000,0.0029,0.0000,0.0019,0.0000,0.0004,0.0000,-0.0062,0.0000,-0.0266,0.0004,-0.0269,Fill-rate response to oversupply (applicant flight),A,Applicant flight if oversupplied
-fear,0.0000,0.0002,0.0000,-0.0279,0.0004,-0.0451,0.0000,0.0008,0.0000,-0.0326,0.0001,-0.0415,Applicant deterrence from visible AI progress (max fill-rate loss),A,AI deterrence of applicants
-thru_H,0.0004,0.0052,0.0000,-0.0027,0.0005,-0.0258,0.0006,0.0053,0.0000,-0.0020,0.0008,0.0548,"AI-driven acquisition throughput gain at maturity (faster scans, auto-positioning)",A,Scanner throughput gain
-resid_gamma,0.0000,0.0056,0.0000,0.0139,0.0000,0.0033,0.0001,0.0037,0.0000,-0.0084,0.0000,-0.0120,Residency-position response to market signal (elasticity to ln D/S),A,Residency responsiveness
-cap_proc_T0,0.0001,0.0127,0.0000,0.0135,0.0000,0.0115,0.0004,-0.0140,0.0001,-0.0121,0.0000,-0.0018,Midpoint year: meaningful automation of procedural/physical work (M=1),S,Procedural automation arrival
-w2,0.0000,0.0051,0.0000,-0.0116,0.0000,-0.0123,0.0000,0.0050,0.0000,0.0269,0.0000,0.0253,"Tier 2 share: all radiographs, screening mammography, standardized follow-ups",A,Tier-2 work share
-iota,0.0000,0.0156,0.0000,0.0091,0.0000,0.0051,0.0002,-0.0267,0.0000,-0.0105,0.0000,-0.0019,Extra follow-up work from AI-detected (incidental) findings at full deployment,A,Incidental-finding follow-up
-pass_through,0.0000,0.0142,0.0000,0.0142,0.0000,0.0131,0.0000,-0.0168,0.0000,-0.0111,0.0000,-0.0037,Share of cost savings passed through to prices paid,S,Cost pass-through
-pc_share,0.0005,0.0010,0.0000,-0.0027,0.0002,-0.0022,0.0008,-0.0029,0.0001,0.0018,0.0001,0.0045,Professional (interpretation) share of the all-in price of an imaging exam,A,Professional share of price
-tcap1_T0,0.0001,0.0134,0.0000,0.0003,0.0000,-0.0013,0.0000,-0.0014,0.0000,0.0113,0.0000,0.0107,Tier 1 technical capability year (not AI-speed scaled),A,Tier-1 capability year
-awidth,0.0000,-0.0060,0.0000,0.0063,0.0000,0.0065,0.0002,-0.0016,0.0000,-0.0121,0.0000,-0.0042,Autonomy adoption S-curve width,S,Autonomy adoption width
-dem_late,0.0002,-0.0049,0.0000,-0.0028,0.0000,0.0039,0.0002,-0.0018,0.0000,-0.0013,0.0000,-0.0159,Demographic growth in 2066 relative to 2026-2045 rate,A,Late demographic slowdown
-cap_width,0.0015,0.0350,0.0000,-0.0059,0.0000,0.0055,0.0023,-0.0508,0.0000,0.0237,0.0000,0.0074,Capability S-curve width (logistic scale; 10→90% ≈ 4.4×),S,Capability S-curve width
+util_g0,0.5154,0.7263,0.4991,0.7191,0.4972,0.7086,0.4851,-0.7160,0.4587,-0.7091,0.3806,-0.5983,"Per-capita (age/sex-adjusted) utilization growth, 2026",S,Per-capita imaging growth (now)
+util_ginf,0.2582,0.5043,0.3690,0.6194,0.4630,0.6861,0.2448,-0.5003,0.3556,-0.6414,0.4178,-0.7022,Long-run per-capita utilization growth (asymptote),S,Per-capita imaging growth (long run)
+cmplx_g0,0.1097,0.3265,0.1162,0.3388,0.1189,0.3383,0.1039,-0.3227,0.1079,-0.3358,0.0931,-0.2964,"Growth in radiologist work per exam (complexity, images/study), 2026",A,Work-per-exam growth
+um_max,0.0981,-0.3085,0.0852,-0.2873,0.0893,-0.2930,0.0927,0.3045,0.0777,0.2825,0.0684,0.2605,"AI-enabled utilization management (order decision support, payer AI prior auth)",A,AI utilization management
+new_max,0.0498,0.2085,0.0688,0.2593,0.0620,0.2415,0.0495,-0.2107,0.0723,-0.2792,0.0559,-0.2274,"New AI-enabled imaging applications by 2066 (share of baseline work, before capacity limits)",S,New AI-enabled applications
+m_interp,0.0363,-0.1897,0.0178,-0.1314,0.0153,-0.1254,0.0354,0.1937,0.0127,0.1085,0.0052,0.0499,Max time saved on interpretation by assistive AI (radiologist still reads),A,Ceiling: interpretation savings
+ratio0,0.0266,0.1748,0.0165,0.1773,0.0060,0.1142,0.0683,0.2086,0.0139,0.0656,0.0045,0.0199,Supply ÷ demand for radiologist FTEs in 2026 (from the market fit),A,Today's shortage (2026 S/D)
+adj_max,0.0117,-0.0610,0.0153,-0.0684,0.0131,-0.0731,0.0134,0.0695,0.0196,0.0703,0.0199,0.0722,Shortage-side adjustment limit (from the market fit),A,Shortage-side adjustment limit
+fte_drift,0.0047,0.0787,0.0123,0.1559,0.0116,0.1576,0.0131,0.1166,0.0184,0.1427,0.0208,0.1496,"Drift in FTE per radiologist (part-time, generational preferences)",S,FTE-per-radiologist drift
+nt_max,0.0033,0.0487,0.0114,0.1063,0.0050,0.0630,0.0027,-0.0431,0.0125,-0.1215,0.0039,-0.0463,"New radiologist tasks created alongside AI (reinstatement), share of baseline work",S,New radiologist tasks
+alt_max,0.0015,-0.0338,0.0074,-0.0889,0.0102,-0.0999,0.0020,0.0401,0.0089,0.1060,0.0123,0.1184,"Imaging displaced by alternative diagnostics by 2066 (blood tests, AI-ECG, genomics)",S,Alternative diagnostics
+dem_rate,0.0042,0.0716,0.0065,0.0891,0.0071,0.0909,0.0047,-0.0765,0.0068,-0.0936,0.0061,-0.0884,"Demographic (population + aging) growth of radiologist work, 2026-2045",A,Demographic growth
+lpay,0.0037,0.0606,0.0064,0.0805,0.0096,0.0935,0.0034,-0.0596,0.0051,-0.0759,0.0082,-0.0859,Liability + reimbursement + scope-of-practice acceptance lag; tier-2 median,A,Liability & payment lag
+adj_speed,0.0236,-0.0940,0.0063,0.0369,0.0026,0.0317,0.0779,0.2361,0.0115,0.0226,0.0021,-0.0353,Market adjustment speed (from the market fit),A,Market adjustment speed
+alt_mid,0.0047,0.0707,0.0062,0.0783,0.0004,0.0029,0.0045,-0.0751,0.0064,-0.0825,0.0014,0.0662,Midpoint year of alternative-diagnostic substitution,S,Alt. diagnostics timing
+util_half,0.0021,0.0456,0.0058,0.0790,0.0073,0.0848,0.0018,-0.0461,0.0068,-0.0932,0.0095,-0.1056,Half-life of convergence from current to long-run utilization growth,S,Utilization convergence speed
+ovh_max,0.0070,0.0812,0.0054,0.0687,0.0046,0.0643,0.0062,-0.0773,0.0045,-0.0650,0.0027,-0.0455,"New oversight work created by AI (governance, auditing, validation), share of time",S,AI oversight burden
+adopt_max,0.0117,-0.0937,0.0050,-0.0603,0.0030,-0.0428,0.0119,0.1017,0.0043,0.0573,0.0009,0.0050,Saturation share of work done with assistive AI,S,Assistive adoption ceiling
+m_draft,0.0181,-0.1302,0.0049,-0.0621,0.0048,-0.0656,0.0169,0.1315,0.0028,0.0430,0.0014,0.0243,Max time saved on measurement & report drafting,A,Ceiling: drafting savings
+m_admin,0.0129,-0.1161,0.0046,-0.0665,0.0056,-0.0786,0.0122,0.1190,0.0028,0.0498,0.0022,0.0428,"Max time saved on administrative work (protocoling, QA, scheduling)",A,Ceiling: admin savings
+slot_g,0.0000,0.0100,0.0044,0.0866,0.0125,0.1549,0.0003,0.0141,0.0101,0.1194,0.0291,0.2118,Trend growth in DR residency positions (before market response),A,Residency slot growth
+adj0,0.0121,-0.0726,0.0039,-0.0443,0.0024,-0.0380,0.0349,0.1071,0.0080,0.0559,0.0031,0.0285,Market adjustment state in 2026 (from the market fit),A,Adjustment state in 2026
+ai_u,0.0200,0.1460,0.0031,0.0451,0.0104,0.1050,0.0186,-0.1456,0.0013,-0.0016,0.0054,-0.0726,"AI progress speed (timeline multiplier M, incl. regime)",S,AI progress speed / regime
+amax2,0.0028,-0.0565,0.0027,-0.0479,0.0060,-0.0746,0.0018,0.0504,0.0012,0.0368,0.0042,0.0759,Eventual uptake of tier-2 autonomy,S,Tier-2 eventual uptake
+s_proc,0.0045,0.0679,0.0025,0.0492,0.0015,0.0453,0.0039,-0.0643,0.0022,-0.0442,0.0009,-0.0320,Task share: proc,A,Task share: procedures
+s_draft,0.0082,-0.0876,0.0022,-0.0453,0.0009,-0.0386,0.0074,0.0815,0.0017,0.0300,0.0000,0.0106,Task share: draft,A,Task share: drafting
+f_sub,0.0019,-0.0500,0.0020,-0.0515,0.0052,-0.0788,0.0012,0.0394,0.0013,0.0375,0.0043,0.0771,Share of interpretation+drafting time actually removed per AI-first/autonomous study,S,Labor removed per AI-first read
+tcap2_T0,0.0000,0.0160,0.0020,0.0443,0.0005,0.0179,0.0005,-0.0229,0.0027,-0.0516,0.0013,0.0016,Tier 2 technical capability year (M=1),S,Tier-2 capability year
+amax1,0.0029,-0.0528,0.0017,-0.0399,0.0030,-0.0557,0.0019,0.0475,0.0006,0.0281,0.0018,0.0438,Eventual uptake of tier-1 autonomy (share of eligible work),S,Tier-1 eventual uptake
+m_consult,0.0046,-0.0656,0.0017,-0.0363,0.0027,-0.0482,0.0053,0.0739,0.0013,0.0313,0.0013,0.0313,Max time saved on clinical synthesis/consultation/communication,A,Ceiling: consultation savings
+amax4,0.0030,-0.0577,0.0017,-0.0436,0.0042,-0.0669,0.0025,0.0565,0.0008,0.0298,0.0028,0.0561,Eventual uptake of tier-4 autonomy,S,Tier-4 eventual uptake
+iota,0.0020,0.0424,0.0015,0.0341,0.0011,0.0280,0.0016,-0.0403,0.0011,-0.0248,0.0002,-0.0030,Extra follow-up work from AI-detected (incidental) findings at full deployment,A,Incidental-finding follow-up
+amax3,0.0025,-0.0520,0.0012,-0.0381,0.0047,-0.0690,0.0019,0.0515,0.0003,0.0268,0.0035,0.0637,Eventual uptake of tier-3 autonomy,S,Tier-3 eventual uptake
+lval,0.0006,0.0286,0.0012,0.0349,0.0011,0.0326,0.0009,-0.0293,0.0014,-0.0359,0.0008,-0.0207,"Clinical-validation lag (prospective, multi-site) after capability; tier-1 median",A,Clinical-validation lag
+thru_H,0.0003,0.0084,0.0012,0.0332,0.0000,-0.0026,0.0006,-0.0065,0.0022,-0.0484,0.0000,0.0111,"AI-driven acquisition throughput gain at maturity (faster scans, auto-positioning)",A,Scanner throughput gain
+access,0.0024,0.0454,0.0012,0.0236,0.0011,0.0227,0.0019,-0.0411,0.0008,-0.0179,0.0006,-0.0104,Turnaround/availability rebound: extra work per unit of radiologist time freed,A,Turnaround/availability rebound
+new_width,0.0006,-0.0241,0.0010,-0.0241,0.0002,-0.0178,0.0005,0.0248,0.0012,0.0337,0.0003,0.0261,New-application S-curve width,S,New-application ramp
+lfda,0.0001,0.0247,0.0009,0.0374,0.0021,0.0492,0.0002,-0.0212,0.0007,-0.0330,0.0019,-0.0516,FDA authorization lag for autonomous claims; tier-2 median,A,FDA authorization lag
+adj_max_up,0.0025,-0.0346,0.0009,0.0091,0.0028,0.0284,0.0021,0.0269,0.0019,-0.0154,0.0054,-0.0539,"Surplus-side adjustment limit (from the market fit, capped at ln 1.5)",A,Surplus-side adjustment limit
+market_u,0.0025,-0.0346,0.0009,0.0091,0.0028,0.0284,0.0022,0.0269,0.0019,-0.0154,0.0054,-0.0539,"Market history: speed, shortage- and surplus-side limits, today's balance and adjustment state",A,Market history draw
+awidth,0.0009,0.0046,0.0009,0.0118,0.0006,0.0100,0.0004,-0.0083,0.0006,-0.0131,0.0001,-0.0132,Autonomy adoption S-curve width,A,Autonomy adoption width
+lambda_new,0.0012,0.0373,0.0008,0.0330,0.0003,0.0252,0.0015,-0.0372,0.0011,-0.0380,0.0003,-0.0248,Radiologist labour intensity of new-application work vs a typical exam,S,Radiologist intensity of new work
+s_consult,0.0010,0.0215,0.0007,0.0107,0.0007,0.0099,0.0008,-0.0168,0.0007,-0.0038,0.0006,0.0014,Task share: consult,A,Task share: consultation
+scope_max,0.0000,-0.0130,0.0007,-0.0354,0.0013,-0.0403,0.0000,0.0148,0.0008,0.0413,0.0015,0.0507,Reads shifting to non-radiologists with AI support by 2066,S,Scope shift to non-radiologists
+w2,0.0004,-0.0200,0.0006,-0.0211,0.0010,-0.0239,0.0006,0.0189,0.0008,0.0207,0.0013,0.0215,"Tier 2 share: all radiographs, screening mammography, standardized follow-ups",A,Tier-2 work share
+ahalf,0.0014,0.0428,0.0006,0.0327,0.0018,0.0477,0.0006,-0.0352,0.0000,-0.0206,0.0005,-0.0376,Hospital adoption: years from 'ready' to half of eventual uptake,A,Hospital adoption half-time
+cap_width,0.0016,0.0388,0.0006,-0.0013,0.0008,-0.0030,0.0014,-0.0378,0.0004,0.0120,0.0006,0.0196,Capability S-curve width (logistic scale; 10→90% ≈ 4.4×),S,Capability S-curve width
+adopt_width,0.0052,0.0739,0.0005,-0.0177,0.0003,0.0005,0.0048,-0.0792,0.0007,0.0389,0.0001,0.0191,Assistive adoption S-curve width,S,Adoption S-curve width
+attr_mult,0.0004,-0.0341,0.0005,-0.0418,0.0000,-0.0283,0.0005,-0.0326,0.0000,-0.0157,0.0000,-0.0121,Attrition hazard multiplier (post-COVID ≈ high end),A,Attrition rate
+cap_invest,0.0005,0.0199,0.0005,0.0250,0.0004,0.0203,0.0005,-0.0161,0.0007,-0.0251,0.0005,-0.0162,Long-run extra scanner/technologist capacity built in response to demand (by 2066),S,Capacity investment
+m_proc,0.0016,-0.0380,0.0005,-0.0119,0.0010,-0.0288,0.0009,0.0386,0.0003,0.0044,0.0006,0.0223,Max time saved on physical/procedural work,S,Ceiling: procedural savings
+elasticity,0.0009,-0.0350,0.0004,-0.0237,0.0001,-0.0151,0.0008,0.0269,0.0008,0.0152,0.0007,-0.0015,Price elasticity of imaging demand,A,Price elasticity of imaging
+dem_late,0.0004,0.0067,0.0004,0.0055,0.0005,0.0176,0.0001,-0.0104,0.0000,-0.0040,0.0000,-0.0199,Demographic growth in 2066 relative to 2026-2045 rate,A,Late demographic slowdown
+resid_gamma,0.0000,0.0083,0.0003,0.0187,0.0003,0.0106,0.0000,0.0021,0.0000,-0.0029,0.0001,-0.0144,Residency-position response to market signal (elasticity to ln D/S),A,Residency responsiveness
+w1,0.0000,-0.0177,0.0003,-0.0225,0.0001,-0.0213,0.0000,0.0157,0.0004,0.0173,0.0000,0.0137,Tier 1 share of interpretive work: normal/negative radiographs & screening exams,A,Tier-1 work share
+cap_draft_T0,0.0003,0.0132,0.0003,-0.0153,0.0002,-0.0068,0.0000,-0.0175,0.0000,0.0218,0.0002,0.0135,Midpoint year: reliable draft reports & automated measurements (M=1),A,Drafting-AI arrival
+pass_through,0.0006,0.0192,0.0002,0.0130,0.0003,0.0183,0.0007,-0.0230,0.0002,-0.0116,0.0002,-0.0157,Share of cost savings passed through to prices paid,S,Cost pass-through
+fear,0.0003,-0.0011,0.0002,-0.0131,0.0010,-0.0305,0.0005,0.0007,0.0005,-0.0250,0.0011,-0.0474,Applicant deterrence from visible AI progress (max fill-rate loss),A,AI deterrence of applicants
+cap_interp_T0,0.0056,0.0665,0.0002,-0.0109,0.0000,-0.0119,0.0052,-0.0684,0.0003,0.0353,0.0009,0.0539,Midpoint year: AI assistance that materially speeds interpretation (M=1),A,Interpretation-assist arrival
+thru_T0,0.0034,-0.0440,0.0002,0.0099,0.0000,0.0045,0.0035,0.0448,0.0002,-0.0236,0.0000,-0.0277,Midpoint year of throughput gains (M=1),A,Throughput timing
+cap_proc_T0,0.0002,0.0111,0.0002,0.0174,0.0000,0.0083,0.0006,-0.0091,0.0005,-0.0209,0.0000,-0.0094,Midpoint year: meaningful automation of procedural/physical work (M=1),S,Procedural automation arrival
+s_admin,0.0006,-0.0212,0.0001,-0.0041,0.0004,0.0010,0.0003,0.0260,0.0000,0.0062,0.0000,-0.0018,Task share: admin,A,Task share: administration
+adopt_pressure,0.0012,-0.0294,0.0001,0.0008,0.0001,-0.0086,0.0013,0.0277,0.0002,-0.0098,0.0000,0.0039,Shortage acceleration of AI adoption (extra adoption-clock speed per unit ln(D/S)),S,Shortage-driven AI adoption
+cap_admin_T0,0.0006,0.0261,0.0001,-0.0087,0.0002,-0.0076,0.0006,-0.0216,0.0005,0.0219,0.0006,0.0284,"Midpoint year: protocoling, scheduling, QA and admin automation (M=1)",A,Admin-AI arrival
+w3,0.0006,-0.0275,0.0001,-0.0115,0.0003,-0.0228,0.0005,0.0264,0.0000,0.0066,0.0001,0.0162,Tier 3 share: complex diagnostic CT/MR/US/NM,S,Tier-3 work share
+cap_consult_T0,0.0013,0.0286,0.0000,0.0001,0.0002,-0.0025,0.0016,-0.0302,0.0000,0.0025,0.0000,0.0079,Midpoint year: AI support for clinical synthesis/communication (M=1),S,Consultation-AI arrival
+resid_lag,0.0001,0.0020,0.0000,0.0052,0.0001,0.0102,0.0000,-0.0032,0.0001,0.0068,0.0004,0.0103,Information/perception lag before the pipeline reacts,A,Pipeline reaction lag
+tcap3_T0,0.0000,-0.0096,0.0000,0.0030,0.0005,0.0249,0.0000,0.0122,0.0000,-0.0004,0.0010,-0.0411,Tier 3 technical capability year (M=1),S,Tier-3 capability year
+adopt_mid,0.0019,0.0167,0.0000,0.0125,0.0021,0.0541,0.0018,-0.0130,0.0000,0.0132,0.0015,-0.0636,Midpoint year of effective clinical adoption of assistive AI,A,Assistive-AI adoption timing
+fill_kappa,0.0000,-0.0029,0.0000,-0.0112,0.0000,-0.0161,0.0000,-0.0033,0.0000,-0.0028,0.0001,-0.0115,Fill-rate response to oversupply (applicant flight),A,Applicant flight if oversupplied
+tcap1_T0,0.0000,0.0040,0.0000,-0.0006,0.0000,-0.0029,0.0001,0.0048,0.0001,0.0109,0.0001,0.0141,Tier 1 technical capability year (not AI-speed scaled),A,Tier-1 capability year
+s_interp,0.0008,0.0227,0.0000,-0.0034,0.0000,-0.0083,0.0007,-0.0283,0.0000,0.0038,0.0000,0.0101,Task share: interp,A,Task share: interpretation
+tcap4_T0,0.0000,-0.0069,0.0000,-0.0024,0.0000,-0.0040,0.0000,0.0044,0.0000,-0.0074,0.0000,-0.0105,Tier 4 (residual hardest work) capability year (M=1),S,Tier-4 capability year
+pc_share,0.0000,-0.0021,0.0000,-0.0028,0.0000,-0.0018,0.0000,-0.0038,0.0000,-0.0032,0.0000,-0.0035,Professional (interpretation) share of the all-in price of an imaging exam,A,Professional share of price
+latent,0.0009,0.0346,0.0000,0.0145,0.0000,0.0080,0.0016,-0.0379,0.0001,-0.0168,0.0000,0.0006,Latent demand currently rationed by scanner/technologist capacity,A,Latent (rationed) demand
+new_T0,0.0014,-0.0363,0.0000,0.0020,0.0000,0.0040,0.0017,0.0402,0.0000,-0.0133,0.0000,-0.0276,Midpoint year of new-application uptake (M=1),S,New-application timing

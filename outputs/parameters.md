@@ -8,8 +8,7 @@
 | `cmplx_g0`: Growth in radiologist work per exam (complexity, images/study), 2026 | Normal(μ=0.4, σ=0.3), truncated [-0.2, 1.2] | 0.0476 / 0.407 / 0.782 | %/yr | A | mcdonald_2015 |
 | `alt_max`: Imaging displaced by alternative diagnostics by 2066 (blood tests, AI-ECG, genomics) | Triangular(0, mode 0.04, 0.15) | 0.0245 / 0.0592 / 0.109 | share | S |  |
 | `alt_mid`: Midpoint year of alternative-diagnostic substitution | Uniform(2035, 2055) | 2037 / 2045 / 2053 | year | S |  |
-| `ratio0`: Supply ÷ demand for radiologist FTEs in 2026 (current shortage) | Triangular(0.88, mode 0.945, 0.99) | 0.907 / 0.94 / 0.968 | ratio | S | rula_2026, zamani_2026, parikh_2026, doximity_2026, nrmp_2026, dibble_2025 |
-| `ai_u`: AI progress speed (quantile → timeline multiplier M) | Regime mixture: 15% stall (M 1.6-3.0), 55% trend (lognormal, median 1, σ_log 0.25), 18% fast (M 0.40-0.65), 12% transformative (M 0.25-0.45, task ceilings lifted) | 0.417 / 0.917 / 2.07 | multiplier | S | metr_2025, metr_2026, ai2027, grace_2025, leap_2025, karger_2023 |
+| `ai_u`: AI progress speed (quantile → timeline multiplier M) | Regime mixture: 26% stall (M 1.6-3.0), 40% trend (lognormal, median 1, σ_log 0.25), 13% fast (M 0.40-0.65), 21% transformative (M 0.25-0.45, task ceilings lifted) | 0.346 / 0.939 / 2.46 | multiplier | S | metr_2025, metr_2026, ai2027, grace_2025, leap_2025, karger_2023 |
 | `cap_draft_T0`: Midpoint year: reliable draft reports & automated measurements (M=1) | Normal(μ=2028, σ=1.5) | 2026 / 2028 / 2030 | year | A | huang_2025, hong_2025, tanno_2025, aidoc_2026, langlotz_2025 |
 | `cap_admin_T0`: Midpoint year: protocoling, scheduling, QA and admin automation (M=1) | Normal(μ=2030.5, σ=2) | 2028 / 2030 / 2033 | year | A | langlotz_2025 |
 | `cap_interp_T0`: Midpoint year: AI assistance that materially speeds interpretation (M=1) | Normal(μ=2033, σ=3) | 2029 / 2033 / 2037 | year | A | wenderott_2024, yu_2024, agarwal_2023, rajpurkar_2023 |
@@ -29,15 +28,15 @@
 | `w1`: Tier 1 share of interpretive work: normal/negative radiographs & screening exams | Triangular(0.04, mode 0.07, 0.12) | 0.0555 / 0.0753 / 0.1 | share | A | plesner_2023, plesner_2024, lauritzen_2024, gommers_2026, oxipit_2022 |
 | `w2`: Tier 2 share: all radiographs, screening mammography, standardized follow-ups | Triangular(0.1, mode 0.17, 0.25) | 0.132 / 0.173 / 0.215 | share | A | langlotz_2025 |
 | `w3`: Tier 3 share: complex diagnostic CT/MR/US/NM | Triangular(0.35, mode 0.47, 0.57) | 0.401 / 0.465 / 0.523 | share | S |  |
-| `tcap1_T0`: Tier 1 technical capability year (not AI-speed scaled) | Normal(μ=2025, σ=1) | 2024 / 2025 / 2026 | year | A | oxipit_2022 |
+| `tcap1_T0`: Tier 1 technical capability year (not AI-speed scaled) | Normal(μ=2022.5, σ=0.5) | 2022 / 2022 / 2023 | year | A | oxipit_2022 |
 | `tcap2_T0`: Tier 2 technical capability year (M=1) | Normal(μ=2031, σ=3) | 2027 / 2031 / 2035 | year | S |  |
 | `tcap3_T0`: Tier 3 technical capability year (M=1) | Normal(μ=2040, σ=5) | 2034 / 2040 / 2046 | year | S |  |
 | `tcap4_T0`: Tier 4 (residual hardest work) capability year (M=1) | Normal(μ=2052, σ=8) | 2042 / 2052 / 2062 | year | S |  |
-| `lval`: Clinical-validation lag (prospective, multi-site) after capability; tier-1 median | Lognormal(median=2.5, σ_log=0.4) | 1.5 / 2.5 / 4.17 | years | A | gommers_2026, lang_2023, chouffani_2024 |
-| `lfda`: FDA authorization lag for autonomous claims; tier-2 median | Lognormal(median=2, σ_log=0.5) | 1.05 / 2 / 3.8 | years | A | fda_ai_2026, fda_draft_2025, aidoc_2026, deephealth_2026, abramoff_2018 |
-| `lpay`: Liability + reimbursement + scope-of-practice acceptance lag; tier-2 median | Lognormal(median=4, σ_log=0.6) | 1.85 / 4 / 8.63 | years | A | abramoff_2018, bernstein_2025, mello_2024, cms_pfs_2026 |
-| `ahalf`: Hospital adoption: years from 'ready' to half of eventual uptake | Lognormal(median=5.5, σ_log=0.35) | 3.51 / 5.5 / 8.61 | years | A | adler_milstein_2017, lehman_2015, wu_2024 |
-| `awidth`: Autonomy adoption S-curve width | Uniform(1.5, 3.5) | 1.7 / 2.5 / 3.3 | years | S |  |
+| `lval`: Clinical-validation lag (prospective, multi-site) after capability; tier-1 median | Lognormal(median=2.5, σ_log=0.6) | 1.16 / 2.5 / 5.39 | years | A | gommers_2026, lang_2023, chouffani_2024 |
+| `lfda`: FDA authorization lag for autonomous claims; tier-2 median | Lognormal(median=2, σ_log=0.8) | 0.717 / 2 / 5.58 | years | A | fda_ai_2026, fda_draft_2025, aidoc_2026, deephealth_2026, abramoff_2018 |
+| `lpay`: Liability + reimbursement + scope-of-practice acceptance lag; tier-2 median | Lognormal(median=4, σ_log=0.9) | 1.26 / 4 / 12.7 | years | A | abramoff_2018, bernstein_2025, mello_2024, cms_pfs_2026 |
+| `ahalf`: Hospital adoption: years from 'ready' to half of eventual uptake | Lognormal(median=4.39, σ_log=0.365) | 2.75 / 4.39 / 7.01 | years | A | onc_2016, fenton_2013, rao_2010, itn_dbt_2018, nasem_2005, lehman_2015 |
+| `awidth`: Autonomy adoption S-curve width | Uniform(1.22, 3.38) | 1.44 / 2.3 / 3.16 | years | A | onc_2016, fenton_2013, itn_dbt_2018, nasem_2005 |
 | `amax1`: Eventual uptake of tier-1 autonomy (share of eligible work) | Beta(17, 3) [mean 0.85] | 0.743 / 0.862 / 0.941 | share | S |  |
 | `amax2`: Eventual uptake of tier-2 autonomy | Beta(14, 6) [mean 0.70] | 0.566 / 0.707 / 0.825 | share | S |  |
 | `amax3`: Eventual uptake of tier-3 autonomy | Beta(11, 9) [mean 0.55] | 0.408 / 0.552 / 0.69 | share | S |  |
@@ -58,7 +57,7 @@
 | `cap_invest`: Long-run extra scanner/technologist capacity built in response to demand (by 2066) | Uniform(0, 0.25) | 0.025 / 0.125 / 0.225 | share | S | baker_2010 |
 | `um_max`: AI-enabled utilization management (order decision support, payer AI prior auth) | Triangular(0, mode 0.03, 0.08) | 0.0155 / 0.0353 / 0.06 | share | A | langlotz_2025, trustees_2026 |
 | `scope_max`: Reads shifting to non-radiologists with AI support by 2066 | Triangular(0, mode 0.03, 0.1) | 0.0173 / 0.0408 / 0.0735 | share | S |  |
-| `nt_max`: New radiologist tasks created alongside AI (reinstatement), share of 2026 FTE | Triangular(0, mode 0.04, 0.12) | 0.0219 / 0.0507 / 0.089 | share | S | acemoglu_restrepo_2019, autor_2024, kwee_2025 |
+| `nt_max`: New radiologist tasks created alongside AI (reinstatement), share of baseline work | Triangular(0, mode 0.04, 0.12) | 0.0219 / 0.0507 / 0.089 | share | S | acemoglu_restrepo_2019, autor_2024, kwee_2025 |
 | `attr_mult`: Attrition hazard multiplier (post-COVID ≈ high end) | Uniform(0.95, 1.25) | 0.98 / 1.1 / 1.22 | multiplier | A | christensen_supply, rula_2026, parikh_2026 |
 | `slot_g`: Trend growth in DR residency positions (before market response) | Normal(μ=1.5, σ=0.8), truncated [-1.0, 3.5] | 0.476 / 1.49 / 2.5 | %/yr | A | malhotra_2026, nrmp_2026, christensen_supply |
 | `resid_gamma`: Residency-position response to market signal (elasticity to ln D/S) | Uniform(0.3, 1.5) | 0.42 / 0.9 / 1.38 | elasticity | A | sharafinski_2016, rosenkrantz_2016, nicholson_2002 |
@@ -66,5 +65,4 @@
 | `resid_lag`: Information/perception lag before the pipeline reacts | Uniform(1, 3) | 1.2 / 2 / 2.8 | years | A | sharafinski_2016 |
 | `fear`: Applicant deterrence from visible AI progress (max fill-rate loss) | Uniform(0, 0.08) | 0.008 / 0.04 / 0.072 | share | A | nrmp_2026, reeder_2022 |
 | `fte_drift`: Drift in FTE per radiologist (part-time, generational preferences) | Normal(μ=-0.1, σ=0.15) | -0.292 / -0.1 / 0.0922 | %/yr | S |  |
-| `adj_speed`: Market adjustment speed: share of the remaining shortage or surplus closed each year | Normal(μ=0.44, σ=0.18), truncated [0.0, 0.6] | 0.196 / 0.399 / 0.552 | per year | S | sunshine_2007, levin_2011, bhargavan_2009 |
-| `adj_max`: Largest cumulative market adjustment (share of radiologist work that can shift) | Normal(μ=0.215, σ=0.105), truncated [0.0, 0.3] | 0.0788 / 0.19 / 0.274 | share | S | levin_2011 |
+| `market_u`: Market history: speed, shortage- and surplus-side limits, today's balance and adjustment state | Joint draw from the fitted market history (2000 posterior rows): speed 0.04/0.15/0.28, shortage-side limit 0.05/0.25/0.45, surplus-side limit 0.06/0.22/0.37, 2026 supply ÷ demand 0.90/0.94/0.97, 2026 adjustment state -0.02/0.01/0.06 (P10/P50/P90) | 0.0608 / 0.218 / 0.366 | surplus-side limit, log | A | meghea_2005, soni_2010, sunshine_2007, sunshine_2008, bluth_2012, bender_2019, doximity_2026, maitino_2003 |

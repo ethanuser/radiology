@@ -1,0 +1,256 @@
+{
+  "seed": 20261007,
+  "draws": 20000,
+  "retained": 18697,
+  "base": {
+    "2026": {
+      "demand_median": 1.0,
+      "oversupply_probability": 0.0,
+      "auto_median": 0.0005113217433643763
+    },
+    "2030": {
+      "demand_median": 0.9809964911138338,
+      "oversupply_probability": 0.02759801037599615,
+      "auto_median": 0.0026133809383070755
+    },
+    "2035": {
+      "demand_median": 0.998343135897408,
+      "oversupply_probability": 0.11643579183826282,
+      "auto_median": 0.01719385407559677
+    },
+    "2045": {
+      "demand_median": 1.1154158861361954,
+      "oversupply_probability": 0.16820880355137188,
+      "auto_median": 0.1150523729723
+    },
+    "2055": {
+      "demand_median": 1.1867615362263666,
+      "oversupply_probability": 0.2174145584853185,
+      "auto_median": 0.24247049580188085
+    },
+    "2066": {
+      "demand_median": 1.2471740505336657,
+      "oversupply_probability": 0.21035460234262182,
+      "auto_median": 0.43735181256627326
+    }
+  },
+  "headline_csv_max_absolute_difference": 4.980694510003936e-05,
+  "premature_adoption": {
+    "2026": {
+      "median_total_share": 0.0005113217433643763,
+      "median_share_before_own_fda": 0.0005113217433643763,
+      "median_share_before_own_readiness": 0.0005113217433643763,
+      "fraction_of_all_ai_first_work_before_own_fda": 1.0,
+      "fraction_of_all_ai_first_work_before_own_readiness": 1.0,
+      "p_total_share_above_one_percent": 0.05262876397282987,
+      "p90_total_share": 0.005765968984148124
+    },
+    "2030": {
+      "median_total_share": 0.0026133809383070755,
+      "median_share_before_own_fda": 0.0004783782472774097,
+      "median_share_before_own_readiness": 0.0019700427326657913,
+      "fraction_of_all_ai_first_work_before_own_fda": 0.3915512911489953,
+      "fraction_of_all_ai_first_work_before_own_readiness": 0.7391418780998299,
+      "p_total_share_above_one_percent": 0.226399957212387,
+      "p90_total_share": 0.022344905989921025
+    },
+    "2035": {
+      "median_total_share": 0.01719385407559677,
+      "median_share_before_own_fda": 0.00023177378667677836,
+      "median_share_before_own_readiness": 0.0018855551535978262,
+      "fraction_of_all_ai_first_work_before_own_fda": 0.07192243625345515,
+      "fraction_of_all_ai_first_work_before_own_readiness": 0.20486918352093578,
+      "p_total_share_above_one_percent": 0.6179601005508906,
+      "p90_total_share": 0.09343358253924439
+    },
+    "2045": {
+      "median_total_share": 0.1150523729723,
+      "median_share_before_own_fda": 1.1305379722314201e-05,
+      "median_share_before_own_readiness": 0.0007173506754684576,
+      "fraction_of_all_ai_first_work_before_own_fda": 0.004693420486033622,
+      "fraction_of_all_ai_first_work_before_own_readiness": 0.027873191815484543,
+      "p_total_share_above_one_percent": 0.9644327967053538,
+      "p90_total_share": 0.4645616238262598
+    }
+  },
+  "hard_readiness_gate_diagnostic": {
+    "2026": {
+      "demand_median": 1.0,
+      "oversupply_probability": 0.0,
+      "auto_median": 0.0
+    },
+    "2030": {
+      "demand_median": 0.9815151973824823,
+      "oversupply_probability": 0.02454939295074076,
+      "auto_median": 0.0
+    },
+    "2035": {
+      "demand_median": 0.9983610609233813,
+      "oversupply_probability": 0.11456383377012355,
+      "auto_median": 0.014183152611846148
+    },
+    "2045": {
+      "demand_median": 1.115557699327919,
+      "oversupply_probability": 0.16810183451890678,
+      "auto_median": 0.11063400509078605
+    },
+    "2055": {
+      "demand_median": 1.1867791711908384,
+      "oversupply_probability": 0.2182703107450393,
+      "auto_median": 0.23711747477971812
+    },
+    "2066": {
+      "demand_median": 1.2476636837240724,
+      "oversupply_probability": 0.21211959137829597,
+      "auto_median": 0.43582411695687406
+    }
+  },
+  "hard_readiness_gate_delta_pp": {
+    "2030": -0.304861742525539,
+    "2035": -0.1871958068139265,
+    "2045": -0.010696903246509848,
+    "2055": 0.08557522597208156,
+    "2066": 0.17649890356741527
+  },
+  "tier1_half_adoption_date": {
+    "fraction_reached_by_2066": 0.9994651548376745,
+    "reported_minus_actual_years_median_among_reached": -0.3624842999336124,
+    "reported_minus_actual_years_p90_among_reached": 0.26381000969181523
+  },
+  "tier2_half_adoption_date": {
+    "fraction_reached_by_2066": 0.965716425094935,
+    "reported_minus_actual_years_median_among_reached": -0.38563928851817764,
+    "reported_minus_actual_years_p90_among_reached": 0.33973622156213423
+  },
+  "tier3_half_adoption_date": {
+    "fraction_reached_by_2066": 0.7130555704123657,
+    "reported_minus_actual_years_median_among_reached": -0.38569481246258874,
+    "reported_minus_actual_years_p90_among_reached": 0.3897710766282216
+  },
+  "feedback_iteration": {
+    "convergence": [
+      {
+        "pass": 3,
+        "max_change_log_demand": 0.1135376544132426
+      },
+      {
+        "pass": 4,
+        "max_change_log_demand": 0.025642083647134106
+      },
+      {
+        "pass": 5,
+        "max_change_log_demand": 0.00613271673759932
+      },
+      {
+        "pass": 6,
+        "max_change_log_demand": 0.0005816523871936902
+      },
+      {
+        "pass": 7,
+        "max_change_log_demand": 3.1958742130143174e-05
+      },
+      {
+        "pass": 8,
+        "max_change_log_demand": 1.4936935434159978e-06
+      },
+      {
+        "pass": 9,
+        "max_change_log_demand": 8.88603400238503e-08
+      },
+      {
+        "pass": 10,
+        "max_change_log_demand": 7.880824024442879e-09
+      }
+    ],
+    "pass10": {
+      "2026": {
+        "demand_median": 1.0,
+        "oversupply_probability": 0.0,
+        "auto_median": 0.0005113217433643763
+      },
+      "2030": {
+        "demand_median": 0.9812078886387591,
+        "oversupply_probability": 0.02700968069743809,
+        "auto_median": 0.0026133809383070755
+      },
+      "2035": {
+        "demand_median": 0.9984694894381332,
+        "oversupply_probability": 0.11643579183826282,
+        "auto_median": 0.01710680658238743
+      },
+      "2045": {
+        "demand_median": 1.115415850090235,
+        "oversupply_probability": 0.16831577258383698,
+        "auto_median": 0.11501901194198119
+      },
+      "2055": {
+        "demand_median": 1.1868158074934796,
+        "oversupply_probability": 0.2177354655827138,
+        "auto_median": 0.24246271398515892
+      },
+      "2066": {
+        "demand_median": 1.2473624388573297,
+        "oversupply_probability": 0.21078247847248222,
+        "auto_median": 0.4371208855312404
+      }
+    }
+  },
+  "career_risk": {
+    "2026": {
+      "p_any_oversupply_through_2066": 0.2750708669840081,
+      "expected_oversupply_years_through_2066": 6.359790340696368
+    },
+    "2031": {
+      "p_any_oversupply_through_2066": 0.2750708669840081,
+      "expected_oversupply_years_through_2066": 6.325827672888699
+    },
+    "2036": {
+      "p_any_oversupply_through_2066": 0.2739476921431246,
+      "expected_oversupply_years_through_2066": 5.860084505535648
+    },
+    "2038": {
+      "p_any_oversupply_through_2066": 0.27341284698079904,
+      "expected_oversupply_years_through_2066": 5.611595443119217
+    }
+  },
+  "entry_multiplier": 1.2026596928200877,
+  "market_bound_conversion": {
+    "0.15": {
+      "up": 0.16183424272828312,
+      "down": -0.1392920235749422
+    },
+    "0.19": {
+      "up": 0.20924959765725146,
+      "down": -0.17304086605663768
+    },
+    "0.3": {
+      "up": 0.3498588075760031,
+      "down": -0.2591817793182821
+    }
+  },
+  "beta_uniform_quantiles": {
+    "0.1": 0.885,
+    "0.5": 1.2650000000000001,
+    "0.9": 1.645
+  },
+  "transformative_jevons_observed": {
+    "2035": 0,
+    "2045": 0,
+    "2055": 0,
+    "2066": 0
+  },
+  "rare_transformative_jevons_counterexample": {
+    "thru_H": 10,
+    "new_max": 10,
+    "passes_2026_condition": true,
+    "2045_demand_structural": 1.336763930291384,
+    "2045_baseline": 1.3210424486013324,
+    "2045_jevons": true
+  },
+  "environment": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6",
+    "pytest": "9.1.1"
+  }
+}

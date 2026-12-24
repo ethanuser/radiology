@@ -1,0 +1,321 @@
+year,modality,reader,work_rvu,services
+2010,Angio/IR guidance,other,2709448,3298628
+2010,Angio/IR guidance,radiologist,1457243,1521966
+2010,Bone density,other,272689,1381956
+2010,Bone density,radiologist,264292,1322890
+2010,CT,other,1095370,890796
+2010,CT,radiologist,24062140,21292900
+2010,Echocardiography,other,12052098,9031955
+2010,Echocardiography,radiologist,87702,64193
+2010,MRI,other,1377648,864994
+2010,MRI,radiologist,9523607,5678081
+2010,Mammography,other,327009,696975
+2010,Mammography,radiologist,5679912,12389341
+2010,Nuclear/PET,other,3919645,2440694
+2010,Nuclear/PET,radiologist,3240269,2399095
+2010,Radiography/fluoro,other,3795838,18330465
+2010,Radiography/fluoro,radiologist,11269714,50129325
+2010,Ultrasound,other,2489919,4458375
+2010,Ultrasound,radiologist,3815049,6073144
+2010,Vascular ultrasound,other,3917881,6038422
+2010,Vascular ultrasound,radiologist,2223057,3410799
+2011,Angio/IR guidance,other,2195034,2552219
+2011,Angio/IR guidance,radiologist,1385550,1446606
+2011,Bone density,other,262867,1332792
+2011,Bone density,radiologist,280222,1403991
+2011,CT,other,925634,677646
+2011,CT,radiologist,22403926,17569150
+2011,Echocardiography,other,12152645,9106315
+2011,Echocardiography,radiologist,88223,64872
+2011,MRI,other,1317003,829526
+2011,MRI,radiologist,9909171,5916777
+2011,Mammography,other,313611,688006
+2011,Mammography,radiologist,5923702,13051809
+2011,Nuclear/PET,other,3766405,2337743
+2011,Nuclear/PET,radiologist,3270901,2387393
+2011,Radiography/fluoro,other,3789568,18332102
+2011,Radiography/fluoro,radiologist,11267788,50737004
+2011,Ultrasound,other,2785886,4696055
+2011,Ultrasound,radiologist,4040675,6310288
+2011,Vascular ultrasound,other,3889994,6001420
+2011,Vascular ultrasound,radiologist,2251456,3461008
+2012,Angio/IR guidance,other,1948502,2222779
+2012,Angio/IR guidance,radiologist,1316527,1382074
+2012,Bone density,other,231696,1175289
+2012,Bone density,radiologist,267018,1338629
+2012,CT,other,811992,591746
+2012,CT,radiologist,22912026,17914464
+2012,Echocardiography,other,12021720,9024179
+2012,Echocardiography,radiologist,81287,59252
+2012,MRI,other,1237282,778588
+2012,MRI,radiologist,10061813,6004899
+2012,Mammography,other,303488,672746
+2012,Mammography,radiologist,5916030,13142496
+2012,Nuclear/PET,other,3493172,2162988
+2012,Nuclear/PET,radiologist,3233880,2309457
+2012,Radiography/fluoro,other,3635607,18011226
+2012,Radiography/fluoro,radiologist,11006261,50003232
+2012,Ultrasound,other,2971447,4983392
+2012,Ultrasound,radiologist,4015965,6276202
+2012,Vascular ultrasound,other,3842061,5939591
+2012,Vascular ultrasound,radiologist,2241493,3455680
+2013,Angio/IR guidance,other,1768275,2115842
+2013,Angio/IR guidance,radiologist,1137670,1260678
+2013,Bone density,other,220226,1116702
+2013,Bone density,radiologist,279574,1401670
+2013,CT,other,780838,568572
+2013,CT,radiologist,23312748,18178673
+2013,Echocardiography,other,11901813,8960247
+2013,Echocardiography,radiologist,73543,53531
+2013,MRI,other,1205912,758576
+2013,MRI,radiologist,10193373,6074696
+2013,Mammography,other,295090,656282
+2013,Mammography,radiologist,5955827,13350979
+2013,Nuclear/PET,other,3324644,2050334
+2013,Nuclear/PET,radiologist,3088793,2174134
+2013,Radiography/fluoro,other,3643862,18075411
+2013,Radiography/fluoro,radiologist,10695533,48872410
+2013,Ultrasound,other,3232382,5392870
+2013,Ultrasound,radiologist,3978038,6232339
+2013,Vascular ultrasound,other,3793757,5884679
+2013,Vascular ultrasound,radiologist,2205444,3409662
+2014,Angio/IR guidance,other,1671569,1989643
+2014,Angio/IR guidance,radiologist,996535,1139201
+2014,Bone density,other,203585,1033298
+2014,Bone density,radiologist,280395,1405736
+2014,CT,other,786182,571589
+2014,CT,radiologist,24197684,18828142
+2014,Echocardiography,other,11854458,8934862
+2014,Echocardiography,radiologist,65753,48749
+2014,MRI,other,1163007,731164
+2014,MRI,radiologist,10401239,6199819
+2014,Mammography,other,279171,623981
+2014,Mammography,radiologist,5856556,13124280
+2014,Nuclear/PET,other,3177533,1957166
+2014,Nuclear/PET,radiologist,2927844,2051039
+2014,Radiography/fluoro,other,3568808,17729538
+2014,Radiography/fluoro,radiologist,10277432,47774295
+2014,Ultrasound,other,3287220,5470051
+2014,Ultrasound,radiologist,3915132,6146940
+2014,Vascular ultrasound,other,3758075,5849509
+2014,Vascular ultrasound,radiologist,2204169,3409556
+2015,Angio/IR guidance,other,1357601,1469440
+2015,Angio/IR guidance,radiologist,990385,1127660
+2015,Bone density,other,184846,884657
+2015,Bone density,radiologist,294663,1447013
+2015,CT,other,777190,569778
+2015,CT,radiologist,25393808,19698723
+2015,Echocardiography,other,11965715,9016086
+2015,Echocardiography,radiologist,68096,51007
+2015,MRI,other,1151283,725050
+2015,MRI,radiologist,10775222,6423093
+2015,Mammography,other,279786,614140
+2015,Mammography,radiologist,6651807,14441790
+2015,Nuclear/PET,other,3096231,1907148
+2015,Nuclear/PET,radiologist,2900681,2011189
+2015,Radiography/fluoro,other,3552727,17820904
+2015,Radiography/fluoro,radiologist,10074983,47405355
+2015,Ultrasound,other,2742384,4650649
+2015,Ultrasound,radiologist,4239266,6442107
+2015,Vascular ultrasound,other,3700610,5764057
+2015,Vascular ultrasound,radiologist,2187991,3383259
+2016,Angio/IR guidance,other,1297908,1378721
+2016,Angio/IR guidance,radiologist,941322,1069003
+2016,Bone density,other,179316,859723
+2016,Bone density,radiologist,319786,1577743
+2016,CT,other,777511,569184
+2016,CT,radiologist,26847757,20761254
+2016,Echocardiography,other,12311786,9323461
+2016,Echocardiography,radiologist,67330,50809
+2016,MRI,other,1126853,709684
+2016,MRI,radiologist,11242934,6707045
+2016,Mammography,other,289218,622857
+2016,Mammography,radiologist,7265648,15574878
+2016,Nuclear/PET,other,3124176,1921291
+2016,Nuclear/PET,radiologist,2971019,2022028
+2016,Radiography/fluoro,other,3499845,17379575
+2016,Radiography/fluoro,radiologist,9930071,46816433
+2016,Ultrasound,other,2765230,4708600
+2016,Ultrasound,radiologist,4385747,6673661
+2016,Vascular ultrasound,other,3652829,5703700
+2016,Vascular ultrasound,radiologist,2220554,3427989
+2017,Angio/IR guidance,other,1044508,965360
+2017,Angio/IR guidance,radiologist,858752,915563
+2017,Bone density,other,176811,847526
+2017,Bone density,radiologist,352142,1739536
+2017,CT,other,783862,573119
+2017,CT,radiologist,28215723,21734555
+2017,Echocardiography,other,12456829,9485707
+2017,Echocardiography,radiologist,58148,44002
+2017,MRI,other,1119158,703059
+2017,MRI,radiologist,11578779,6888799
+2017,Mammography,other,294924,403070
+2017,Mammography,radiologist,7426551,10197739
+2017,Nuclear/PET,other,3073703,1886736
+2017,Nuclear/PET,radiologist,2961979,1980962
+2017,Radiography/fluoro,other,3447598,17053888
+2017,Radiography/fluoro,radiologist,9798970,46440429
+2017,Ultrasound,other,2720700,4652558
+2017,Ultrasound,radiologist,4393200,6689874
+2017,Vascular ultrasound,other,3575492,5559620
+2017,Vascular ultrasound,radiologist,2217812,3420407
+2018,Angio/IR guidance,other,974855,951127
+2018,Angio/IR guidance,radiologist,861388,913013
+2018,Bone density,other,169757,812934
+2018,Bone density,radiologist,374432,1851978
+2018,CT,other,798866,584382
+2018,CT,radiologist,29265388,22406847
+2018,Echocardiography,other,12543617,9608116
+2018,Echocardiography,radiologist,58944,44904
+2018,MRI,other,1107197,696525
+2018,MRI,radiologist,11757299,6986629
+2018,Mammography,other,317974,442574
+2018,Mammography,radiologist,8017831,11183017
+2018,Nuclear/PET,other,2970498,1821770
+2018,Nuclear/PET,radiologist,2951544,1933177
+2018,Radiography/fluoro,other,3428182,16915111
+2018,Radiography/fluoro,radiologist,9474302,45167009
+2018,Ultrasound,other,2726654,4675238
+2018,Ultrasound,radiologist,4404486,6715185
+2018,Vascular ultrasound,other,3572907,5553582
+2018,Vascular ultrasound,radiologist,2209148,3410104
+2019,Angio/IR guidance,other,979923,974278
+2019,Angio/IR guidance,radiologist,845492,853337
+2019,Bone density,other,163848,783981
+2019,Bone density,radiologist,407037,2013552
+2019,CT,other,823029,596362
+2019,CT,radiologist,30638336,23333225
+2019,Echocardiography,other,12764378,9856439
+2019,Echocardiography,radiologist,59001,45394
+2019,MRI,other,1087807,680526
+2019,MRI,radiologist,12171939,7182294
+2019,Mammography,other,342586,483274
+2019,Mammography,radiologist,8643235,12188892
+2019,Nuclear/PET,other,2946487,1802813
+2019,Nuclear/PET,radiologist,2966422,1913065
+2019,Radiography/fluoro,other,3433087,16941187
+2019,Radiography/fluoro,radiologist,9293631,44379060
+2019,Ultrasound,other,2714521,4663151
+2019,Ultrasound,radiologist,4421533,6712612
+2019,Vascular ultrasound,other,3603805,5595414
+2019,Vascular ultrasound,radiologist,2228897,3437545
+2020,Angio/IR guidance,other,869056,876364
+2020,Angio/IR guidance,radiologist,726872,712032
+2020,Bone density,other,123146,588485
+2020,Bone density,radiologist,331115,1638192
+2020,CT,other,758848,545206
+2020,CT,radiologist,27263522,20598238
+2020,Echocardiography,other,10802414,8505697
+2020,Echocardiography,radiologist,44966,34565
+2020,MRI,other,940133,585230
+2020,MRI,radiologist,10352916,6057674
+2020,Mammography,other,315474,449617
+2020,Mammography,radiologist,7625674,10822011
+2020,Nuclear/PET,other,2416312,1487193
+2020,Nuclear/PET,radiologist,2559419,1595195
+2020,Radiography/fluoro,other,2834414,13996448
+2020,Radiography/fluoro,radiologist,7545318,36457104
+2020,Ultrasound,other,2322989,3969575
+2020,Ultrasound,radiologist,3707175,5651592
+2020,Vascular ultrasound,other,3019786,4672608
+2020,Vascular ultrasound,radiologist,1825124,2808530
+2021,Angio/IR guidance,other,879022,925618
+2021,Angio/IR guidance,radiologist,642718,653107
+2021,Bone density,other,139724,669374
+2021,Bone density,radiologist,428856,2120439
+2021,CT,other,841367,598228
+2021,CT,radiologist,29468650,22089754
+2021,Echocardiography,other,11618307,9271113
+2021,Echocardiography,radiologist,51018,38515
+2021,MRI,other,1043861,648858
+2021,MRI,radiologist,11425777,6675563
+2021,Mammography,other,354605,508107
+2021,Mammography,radiologist,8640280,12337538
+2021,Nuclear/PET,other,2574572,1592283
+2021,Nuclear/PET,radiologist,2657321,1649161
+2021,Radiography/fluoro,other,2996330,14749561
+2021,Radiography/fluoro,radiologist,7650234,36942999
+2021,Ultrasound,other,2490887,4285706
+2021,Ultrasound,radiologist,3987414,6069843
+2021,Vascular ultrasound,other,3155535,4878553
+2021,Vascular ultrasound,radiologist,1936401,2997038
+2022,Angio/IR guidance,other,832207,901030
+2022,Angio/IR guidance,radiologist,614761,624887
+2022,Bone density,other,132649,636980
+2022,Bone density,radiologist,433658,2144415
+2022,CT,other,882398,628235
+2022,CT,radiologist,29705071,22379087
+2022,Echocardiography,other,11446546,9253986
+2022,Echocardiography,radiologist,50833,37809
+2022,MRI,other,1067019,662350
+2022,MRI,radiologist,11528498,6709357
+2022,Mammography,other,359548,516419
+2022,Mammography,radiologist,8754983,12544095
+2022,Nuclear/PET,other,2460605,1525960
+2022,Nuclear/PET,radiologist,2661359,1600296
+2022,Radiography/fluoro,other,2926366,14539693
+2022,Radiography/fluoro,radiologist,7424005,35857208
+2022,Ultrasound,other,2477848,4254943
+2022,Ultrasound,radiologist,3860572,5887096
+2022,Vascular ultrasound,other,3053808,4708879
+2022,Vascular ultrasound,radiologist,1832450,2847159
+2023,Angio/IR guidance,other,815831,882991
+2023,Angio/IR guidance,radiologist,609348,612277
+2023,Bone density,other,139719,674442
+2023,Bone density,radiologist,469671,2320889
+2023,CT,other,943603,664521
+2023,CT,radiologist,30679116,22974918
+2023,Echocardiography,other,11623872,9487336
+2023,Echocardiography,radiologist,47192,35426
+2023,MRI,other,1087850,674961
+2023,MRI,radiologist,11862995,6871734
+2023,Mammography,other,368295,530213
+2023,Mammography,radiologist,8830465,12679585
+2023,Nuclear/PET,other,2498110,1564110
+2023,Nuclear/PET,radiologist,2774688,1597791
+2023,Radiography/fluoro,other,2970913,14713660
+2023,Radiography/fluoro,radiologist,7207034,34716316
+2023,Ultrasound,other,2153907,3782485
+2023,Ultrasound,radiologist,3783479,5781804
+2023,Vascular ultrasound,other,3060303,4726458
+2023,Vascular ultrasound,radiologist,1759861,2745235
+2024,Angio/IR guidance,other,792535,860149
+2024,Angio/IR guidance,radiologist,612376,608223
+2024,Bone density,other,141094,682906
+2024,Bone density,radiologist,486193,2405048
+2024,CT,other,1031218,715832
+2024,CT,radiologist,31666430,23633905
+2024,Echocardiography,other,11766460,9723468
+2024,Echocardiography,radiologist,47259,35810
+2024,MRI,other,1118038,694412
+2024,MRI,radiologist,12278226,7073518
+2024,Mammography,other,362314,522923
+2024,Mammography,radiologist,8809280,12670470
+2024,Nuclear/PET,other,2490017,1573762
+2024,Nuclear/PET,radiologist,2934615,1628138
+2024,Radiography/fluoro,other,2994091,14728807
+2024,Radiography/fluoro,radiologist,7058409,34021986
+2024,Ultrasound,other,2157489,3785961
+2024,Ultrasound,radiologist,3754097,5740293
+2024,Vascular ultrasound,other,3031135,4678389
+2024,Vascular ultrasound,radiologist,1667875,2598174
+2025,Angio/IR guidance,other,794171,866599
+2025,Angio/IR guidance,radiologist,646800,637577
+2025,Bone density,other,148429,719291
+2025,Bone density,radiologist,529126,2618711
+2025,CT,other,1126958,766578
+2025,CT,radiologist,33441806,24848679
+2025,Echocardiography,other,12272892,10302941
+2025,Echocardiography,radiologist,47460,36103
+2025,MRI,other,1201221,747553
+2025,MRI,radiologist,13104538,7520487
+2025,Mammography,other,356861,516510
+2025,Mammography,radiologist,9015113,12980399
+2025,Nuclear/PET,other,2572255,1654371
+2025,Nuclear/PET,radiologist,3103138,1678741
+2025,Radiography/fluoro,other,3061825,14986950
+2025,Radiography/fluoro,radiologist,7087520,34223327
+2025,Ultrasound,other,2166684,3819927
+2025,Ultrasound,radiologist,3889684,5963369
+2025,Vascular ultrasound,other,3144582,4857100
+2025,Vascular ultrasound,radiologist,1672440,2621691

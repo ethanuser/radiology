@@ -1,0 +1,96 @@
+service,hcpcs,year,services
+AI blood-flow estimate from coronary CT (FFR-CT),0501T,2018,36
+AI blood-flow estimate from coronary CT (FFR-CT),0501T,2019,290
+AI blood-flow estimate from coronary CT (FFR-CT),0501T,2020,274
+AI blood-flow estimate from coronary CT (FFR-CT),0501T,2021,764
+AI blood-flow estimate from coronary CT (FFR-CT),0501T,2022,1800
+AI blood-flow estimate from coronary CT (FFR-CT),0501T,2023,3828
+AI blood-flow estimate from coronary CT (FFR-CT),0503T,2018,0
+AI blood-flow estimate from coronary CT (FFR-CT),0503T,2019,36
+AI blood-flow estimate from coronary CT (FFR-CT),0503T,2020,230
+AI blood-flow estimate from coronary CT (FFR-CT),0503T,2021,277
+AI blood-flow estimate from coronary CT (FFR-CT),0503T,2022,177
+AI blood-flow estimate from coronary CT (FFR-CT),0503T,2023,324
+AI coronary plaque analysis,0623T,2021,0
+AI coronary plaque analysis,0623T,2022,0
+AI coronary plaque analysis,0623T,2023,105
+AI coronary plaque analysis,0623T,2024,2130
+AI coronary plaque analysis,0623T,2025,6503
+AI coronary plaque analysis,0625T,2021,0
+AI coronary plaque analysis,0625T,2022,0
+AI coronary plaque analysis,0625T,2023,0
+AI coronary plaque analysis,0625T,2024,51
+AI coronary plaque analysis,0625T,2025,90
+Coronary CT angiography,75574,2010,46328
+Coronary CT angiography,75574,2011,42556
+Coronary CT angiography,75574,2012,40821
+Coronary CT angiography,75574,2013,41032
+Coronary CT angiography,75574,2014,42544
+Coronary CT angiography,75574,2015,44980
+Coronary CT angiography,75574,2016,52375
+Coronary CT angiography,75574,2017,59881
+Coronary CT angiography,75574,2018,70202
+Coronary CT angiography,75574,2019,88760
+Coronary CT angiography,75574,2020,85193
+Coronary CT angiography,75574,2021,112914
+Coronary CT angiography,75574,2022,130771
+Coronary CT angiography,75574,2023,168245
+Coronary CT angiography,75574,2024,203163
+Coronary CT angiography,75574,2025,250947
+AI blood-flow estimate from coronary CT (FFR-CT),75580,2024,28969
+AI blood-flow estimate from coronary CT (FFR-CT),75580,2025,45730
+Screening tomosynthesis,77063,2015,1085955
+Screening tomosynthesis,77063,2016,1950538
+Screening tomosynthesis,77063,2017,2766114
+Screening tomosynthesis,77063,2018,3628290
+Screening tomosynthesis,77063,2019,4397975
+Screening tomosynthesis,77063,2020,4155380
+Screening tomosynthesis,77063,2021,4965747
+Screening tomosynthesis,77063,2022,5181209
+Screening tomosynthesis,77063,2023,5334429
+Screening tomosynthesis,77063,2024,5402175
+Screening tomosynthesis,77063,2025,5574754
+Screening mammography,77067,2017,0
+Screening mammography,77067,2018,5983659
+Screening mammography,77067,2019,6100169
+Screening mammography,77067,2020,5117283
+Screening mammography,77067,2021,5695740
+Screening mammography,77067,2022,5670646
+Screening mammography,77067,2023,5672497
+Screening mammography,77067,2024,5624381
+Screening mammography,77067,2025,5728314
+"Remote retinal imaging, staff review",92227,2011,220
+"Remote retinal imaging, staff review",92227,2012,428
+"Remote retinal imaging, staff review",92227,2013,342
+"Remote retinal imaging, staff review",92227,2014,504
+"Remote retinal imaging, staff review",92227,2015,504
+"Remote retinal imaging, staff review",92227,2016,636
+"Remote retinal imaging, staff review",92227,2017,762
+"Remote retinal imaging, staff review",92227,2018,1584
+"Remote retinal imaging, staff review",92227,2019,1805
+"Remote retinal imaging, staff review",92227,2020,2029
+"Remote retinal imaging, staff review",92227,2021,1054
+"Remote retinal imaging, staff review",92227,2022,1059
+"Remote retinal imaging, staff review",92227,2023,1146
+"Remote retinal imaging, staff review",92227,2024,1703
+"Remote retinal imaging, staff review",92227,2025,2446
+"Remote retinal imaging, physician read",92228,2011,85
+"Remote retinal imaging, physician read",92228,2012,262
+"Remote retinal imaging, physician read",92228,2013,0
+"Remote retinal imaging, physician read",92228,2014,207
+"Remote retinal imaging, physician read",92228,2015,113
+"Remote retinal imaging, physician read",92228,2016,116
+"Remote retinal imaging, physician read",92228,2017,720
+"Remote retinal imaging, physician read",92228,2018,847
+"Remote retinal imaging, physician read",92228,2019,1053
+"Remote retinal imaging, physician read",92228,2020,809
+"Remote retinal imaging, physician read",92228,2021,4851
+"Remote retinal imaging, physician read",92228,2022,6144
+"Remote retinal imaging, physician read",92228,2023,9205
+"Remote retinal imaging, physician read",92228,2024,11990
+"Remote retinal imaging, physician read",92228,2025,15520
+Autonomous retinal AI,92229,2021,504
+Autonomous retinal AI,92229,2022,1527
+Autonomous retinal AI,92229,2023,3893
+Autonomous retinal AI,92229,2024,5319
+Autonomous retinal AI,92229,2025,7495

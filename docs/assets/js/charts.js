@@ -244,173 +244,44 @@ const Charts = (() => {
     if (showLegend) legend(F, [...overlays.map((o) => ({ label: o.label, color: o.color, dash: !!o.dash })), ...layers.map((l) => ({ label: l.label, color: l.color, box: true }))]);
   }
 
-  // ---------------------------------------------------------------- tornado
-  function tornado(el, rows, metric, { pctScale = metric.startsWith("pOver"), xLabel, yLabel = "Assumption group" } = {}) {
-    const data = rows.filter((r) => Math.abs(r[metric + "_high"] - r[metric + "_low"]) > 1e-6)
-      .sort((a, b) => Math.abs(b[metric + "_high"] - b[metric + "_low"]) - Math.abs(a[metric + "_high"] - a[metric + "_low"]));
-    const narrow = (document.querySelector(el)?.clientWidth || 700) < 560;
-    const rowH = narrow ? 42 : 30;
-    const F = frame(el, { height: data.length * rowH + (narrow ? 14 : 8) + 28 + (xLabel ? 18 : 0) + 4, margin: { t: narrow ? 14 : 8, r: narrow ? 16 : 46, b: 28, l: narrow ? 8 : 220 }, xLabel, yLabel: narrow ? null : yLabel });
-    if (!F) return;
-    const base = rows[0][metric + "_base"];
-    const vals = data.flatMap((r) => [r[metric + "_low"], r[metric + "_high"], base]);
-    const x = d3.scaleLinear().domain(d3.extent(vals)).nice().range([0, F.w]);
-    const y = d3.scaleBand().domain(data.map((r) => r.group)).range([0, data.length * rowH]).paddingInner(narrow ? 0.5 : 0.28).paddingOuter(0.2).align(1);
-    const vf = pctScale ? fmt.pct : fmt.x2;
-    F.g.append("g").attr("class", "gridline").attr("transform", `translate(0,${data.length * rowH})`).call(d3.axisBottom(x).ticks(narrow ? 4 : 6).tickSize(-data.length * rowH).tickFormat(""));
-    F.g.append("g").attr("class", "axis").attr("transform", `translate(0,${data.length * rowH})`).call(d3.axisBottom(x).ticks(narrow ? 4 : Math.floor(F.w / 70)).tickFormat(vf).tickSizeOuter(0));
-    data.forEach((r) => {
-      const g = F.g.append("g").attr("transform", `translate(0,${y(r.group)})`);
-      const lo = r[metric + "_low"], hi = r[metric + "_high"];
-      [[lo, css("--s1")], [hi, css("--s2")]].forEach(([v, c]) => {
-        const x0 = Math.min(x(base), x(v)), wd = Math.max(1.5, Math.abs(x(v) - x(base)));
-        g.append("rect").attr("x", x0).attr("width", 0).attr("height", y.bandwidth()).attr("rx", 3).attr("fill", c).attr("opacity", r.focus ? 0.95 : 0.5)
-          .on("pointermove", (ev) => tipShow(ev, r.group, [
-            { color: css("--s1"), label: "group at its 10th percentile", value: vf(lo) },
-            { color: css("--s2"), label: "group at its 90th percentile", value: vf(hi) },
-            { color: css("--ink"), label: "all assumptions uncertain", value: vf(base) },
-            { label: "parameters: " + r.members, value: "" }]))
-          .on("pointerleave", tipHide)
-          .transition().duration(reduced ? 0 : 700).attr("width", wd);
-      });
-      const t = F.g.append("text").attr("class", r.focus ? "lbl-ink" : "lbl-ink2").text((r.focus ? "● " : "") + r.group);
-      if (narrow) t.attr("x", 0).attr("y", y(r.group) - 4);
-      else t.attr("x", -10).attr("y", y(r.group) + y.bandwidth() / 2).attr("dy", "0.32em").attr("text-anchor", "end");
-    });
-    F.g.append("line").attr("x1", x(base)).attr("x2", x(base)).attr("y1", -4).attr("y2", data.length * rowH).attr("stroke", css("--ink"));
-    F.g.append("text").attr("x", x(base) + 4).attr("y", data.length * rowH).attr("dy", "-0.3em").attr("class", "lbl-ink2 halo").text("all uncertain: " + vf(base));
-  }
-
-  // ---------------------------------------------------------------- horizontal bars
-  function hbars(el, rows, { valueFmt = fmt.x2, max, colorFn, badge, height, xLabel, yLabel } = {}) {
-    const narrow = (document.querySelector(el)?.clientWidth || 700) < 520;
-    const rowH = narrow ? 38 : 26;
-    const F = frame(el, { height: height || rows.length * rowH + (narrow ? 14 : 4) + 24 + (xLabel ? 18 : 0) + 4, margin: { t: narrow ? 14 : 4, r: 48, b: 24, l: narrow ? 6 : 250 }, xLabel, yLabel: narrow ? null : yLabel });
-    if (!F) return;
-    const x = d3.scaleLinear().domain([0, max || d3.max(rows, (r) => r.value) * 1.05]).nice().range([0, F.w]);
-    const y = d3.scaleBand().domain(rows.map((r, i) => i)).range([0, rows.length * rowH]).paddingInner(narrow ? 0.5 : 0.3).paddingOuter(0.2).align(1);
-    F.g.append("g").attr("class", "gridline").attr("transform", `translate(0,${rows.length * rowH})`).call(d3.axisBottom(x).ticks(5).tickSize(-rows.length * rowH).tickFormat(""));
-    F.g.append("g").attr("class", "axis").attr("transform", `translate(0,${rows.length * rowH})`).call(d3.axisBottom(x).ticks(narrow ? 4 : 5).tickFormat(valueFmt).tickSizeOuter(0));
-    rows.forEach((r, i) => {
-      const c = colorFn ? colorFn(r) : css("--s1");
-      F.g.append("rect").attr("x", 0).attr("y", y(i)).attr("height", y.bandwidth()).attr("rx", 3).attr("width", 0).attr("fill", c)
-        .on("pointermove", (ev) => tipShow(ev, r.label, [{ color: c, label: r.tipLabel || "value", value: valueFmt(r.value) }]))
-        .on("pointerleave", tipHide)
-        .transition().duration(reduced ? 0 : 600).delay(i * 25).attr("width", Math.max(1, x(r.value)));
-      F.g.append("text").attr("x", x(r.value) + 5).attr("y", y(i) + y.bandwidth() / 2).attr("dy", "0.32em").attr("class", "lbl-ink2").text(valueFmt(r.value));
-      const lab = F.g.append("text").attr("class", "lbl-ink2");
-      const maxChars = narrow ? 44 : 40;
-      lab.text((r.label.length > maxChars ? r.label.slice(0, maxChars - 1) + "…" : r.label) + (badge ? `  [${badge(r)}]` : ""));
-      if (narrow) lab.attr("x", 0).attr("y", y(i) - 4);
-      else lab.attr("x", -8).attr("y", y(i) + y.bandwidth() / 2).attr("dy", "0.32em").attr("text-anchor", "end");
-      lab.append("title").text(r.label);
-    });
-  }
-
-  // ---------------------------------------------------------------- regulatory pipeline dot-range
-  function pipeline(el, P, { xLabel = "Year (dot = median, line = 80% range)", yLabel = "Tier of exam difficulty" } = {}) {
-    const narrow = (document.querySelector(el)?.clientWidth || 700) < 560;
-    const tiers = P.tiers, stages = P.stages, rowH = 92;
-    const F = frame(el, { height: tiers.length * rowH + 10 + 30 + (xLabel ? 18 : 0) + 4, margin: { t: 10, r: 18, b: 30, l: narrow ? 70 : 210 }, xLabel, yLabel: narrow ? null : yLabel });
-    if (!F) return;
-    const x = d3.scaleLinear().domain([2024, 2085]).range([0, F.w]);
-    const colors = [css("--s1"), css("--s2"), css("--s3"), css("--s4"), css("--s7")];
-    F.g.append("g").attr("class", "gridline").attr("transform", `translate(0,${tiers.length * rowH})`).call(d3.axisBottom(x).ticks(7).tickSize(-tiers.length * rowH).tickFormat(""));
-    F.g.append("g").attr("class", "axis").attr("transform", `translate(0,${tiers.length * rowH})`).call(d3.axisBottom(x).ticks(Math.floor(F.w / 70)).tickFormat(d3.format("d")).tickSizeOuter(0));
-    F.g.append("line").attr("x1", x(2066)).attr("x2", x(2066)).attr("y1", 0).attr("y2", tiers.length * rowH).attr("stroke", css("--axis"));
-    F.g.append("text").attr("x", x(2066) + 4).attr("y", 10).attr("class", "lbl-ink2").text("end of forecast");
-    tiers.forEach((t, j) => {
-      const y0 = j * rowH + 14;
-      F.g.append("text").attr("x", -10).attr("y", y0 + 32).attr("text-anchor", "end").attr("class", "lbl-ink").text(`Tier ${j + 1}`);
-      if (!narrow) F.g.append("text").attr("x", -10).attr("y", y0 + 48).attr("text-anchor", "end").attr("class", "lbl-ink2").text(t);
-      else F.g.append("text").attr("x", -60).attr("y", y0 + 72).attr("class", "lbl-ink2").text(t);
-      stages.forEach((s, k) => {
-        const yy = y0 + k * 13;
-        const lo = Math.max(2024, P.p10[j][k]), hi = Math.min(2085, P.p90[j][k]), med = P.p50[j][k];
-        F.g.append("line").attr("x1", x(lo)).attr("x2", x(lo)).attr("y1", yy).attr("y2", yy).attr("stroke", colors[k]).attr("stroke-width", 2.5).attr("opacity", 0.55).attr("stroke-linecap", "round")
-          .transition().duration(reduced ? 0 : 900).delay(j * 150 + k * 60).attr("x2", x(hi));
-        if (med <= 2085) {
-          F.g.append("circle").attr("cx", x(Math.max(2024, med))).attr("cy", yy).attr("r", 0).attr("fill", colors[k]).attr("stroke", css("--surface")).attr("stroke-width", 2)
-            .on("pointermove", (ev) => tipShow(ev, `Tier ${j + 1}: ${s}`, [{ color: colors[k], label: "median year", value: d3.format("d")(med) },
-              { label: "80% range", value: `${d3.format("d")(P.p10[j][k])}–${P.p90[j][k] > 2100 ? "2100+" : d3.format("d")(P.p90[j][k])}` }]))
-            .on("pointerleave", tipHide)
-            .transition().duration(reduced ? 0 : 500).delay(j * 150 + k * 60 + 300).attr("r", 5);
-        }
-      });
-    });
-    legend(F, stages.map((s, k) => ({ label: s, color: colors[k], box: true })));
-  }
-
-  // ---------------------------------------------------------------- backtest interval chart
-  function backtest(el, B, { xLabel = "Employment in 2025 relative to 2016 (1.0 = unchanged)" } = {}) {
-    const rows = B.occupations;
-    const narrow = (document.querySelector(el)?.clientWidth || 700) < 560;
-    const rowH = 64;
-    const F = frame(el, { height: rows.length * rowH + 8 + 34 + 18, margin: { t: 8, r: 20, b: 34, l: narrow ? 8 : 190 }, xLabel, yLabel: narrow ? null : "Occupation" });
-    if (!F) return;
-    const vals = rows.flatMap((r) => [r.q.p10, r.q.p90, r.actual, r.trend, r.bls]);
-    const x = d3.scaleLinear().domain([Math.min(0.9, d3.min(vals)) * 0.95, d3.max(vals) * 1.03]).nice().range([0, F.w]);
-    F.g.append("g").attr("class", "gridline").attr("transform", `translate(0,${rows.length * rowH})`).call(d3.axisBottom(x).ticks(6).tickSize(-rows.length * rowH).tickFormat(""));
-    F.g.append("g").attr("class", "axis").attr("transform", `translate(0,${rows.length * rowH})`).call(d3.axisBottom(x).ticks(6).tickFormat(d3.format(".1f")).tickSizeOuter(0));
-    F.g.append("line").attr("x1", x(1)).attr("x2", x(1)).attr("y1", 0).attr("y2", rows.length * rowH).attr("stroke", css("--axis"));
-    const sym = { actual: [d3.symbolDiamond, css("--ink"), "Actual (2025)"], bls: [d3.symbolSquare, css("--s2"), "BLS projection made in 2016"],
-      trend: [d3.symbolTriangle, css("--s3"), "Prior-decade trend"], model: [d3.symbolCircle, css("--s1"), "Structured model (median)"] };
-    rows.forEach((r, i) => {
-      const yy = i * rowH + rowH / 2;
-      const lab = F.g.append("text").attr("class", "lbl-ink").text(r.label);
-      if (narrow) lab.attr("x", 0).attr("y", yy - 18); else lab.attr("x", -10).attr("y", yy).attr("dy", "0.32em").attr("text-anchor", "end");
-      F.g.append("line").attr("x1", x(r.q.p10)).attr("x2", x(r.q.p90)).attr("y1", yy).attr("y2", yy).attr("stroke", css("--s1")).attr("stroke-width", 8).attr("opacity", 0.22);
-      F.g.append("line").attr("x1", x(r.q.p25)).attr("x2", x(r.q.p75)).attr("y1", yy).attr("y2", yy).attr("stroke", css("--s1")).attr("stroke-width", 8).attr("opacity", 0.5);
-      [["model", r.q.p50, 0], ["trend", r.trend, -14], ["bls", r.bls, 14], ["actual", r.actual, 0]].forEach(([k, v, dy]) => {
-        const [shape, c, label] = sym[k];
-        F.g.append("path").attr("d", d3.symbol().type(shape).size(k === "actual" ? 110 : 80)()).attr("transform", `translate(${x(v)},${yy + dy})`)
-          .attr("fill", c).attr("stroke", css("--surface")).attr("stroke-width", 1.5)
-          .on("pointermove", (ev) => tipShow(ev, r.label, [{ color: c, label, value: d3.format(".2f")(v) },
-            { label: "model 80% range", value: `${d3.format(".2f")(r.q.p10)}–${d3.format(".2f")(r.q.p90)}` }]))
-          .on("pointerleave", tipHide);
-      });
-    });
-    legend(F, [{ label: "Structured model 50% / 80% range", color: css("--s1"), box: true, opacity: 0.5 },
-      ...Object.values(sym).map(([, c, l]) => ({ label: l, color: c, box: true }))]);
-  }
-
-  // ---------------------------------------------------------------- history test: reconstruction vs documented episodes
+  // ---------------------------------------------------------------- market history: fit against measured indicators
   function history(el, H, { xLabel = "Year", yLabel = "Supply ÷ demand (below 1 = shortage)" } = {}) {
     const years = H.years;
     const F = frame(el, { height: 340, margin: { t: 16, r: 16, b: 28, l: 44 }, xLabel, yLabel });
     if (!F) return;
+    const lo = 0.8, hi = 1.24;
     const x = d3.scaleLinear().domain([years[0] - 0.5, years[years.length - 1] + 0.5]).range([0, F.w]);
-    const y = d3.scaleLinear().domain([0.84, 1.22]).range([F.h, 0]);
+    const y = d3.scaleLinear().domain([lo, hi]).range([F.h, 0]);
     axes(F, x, y, { yFmt: d3.format(".2f") });
     F.g.append("line").attr("x1", 0).attr("x2", F.w).attr("y1", y(1)).attr("y2", y(1)).attr("stroke", css("--ink-2")).attr("stroke-width", 1);
-    const cut = x(2014);
-    F.g.append("line").attr("x1", cut).attr("x2", cut).attr("y1", 0).attr("y2", F.h).attr("stroke", css("--muted")).attr("stroke-dasharray", "2 3");
-    F.g.append("text").attr("x", cut - 4).attr("y", 10).attr("text-anchor", "end").attr("class", "lbl-ink2 halo").text("fitted ←");
-    F.g.append("text").attr("x", cut + 4).attr("y", 10).attr("class", "lbl-ink2 halo").text("→ held out");
     const band = (b, color, op) => {
       const area = d3.area().x((d, i) => x(years[i])).y0((d, i) => y(b.p10[i])).y1((d, i) => y(b.p90[i])).curve(d3.curveMonotoneX);
       F.g.append("path").attr("d", area(years)).attr("fill", color).attr("opacity", op);
       const line = d3.line().x((d, i) => x(years[i])).y((d) => y(d)).curve(d3.curveMonotoneX);
       F.g.append("path").attr("d", line(b.p50)).attr("fill", "none").attr("stroke", color).attr("stroke-width", 2.2);
     };
-    band(H.bands_train_noadj, css("--muted"), 0.16);
-    band(H.bands_train, css("--s1"), 0.2);
-    H.episodes.forEach((e) => {
-      const [a, b] = e.years, [lo, hi] = e.band, held = e.split !== "train";
-      const c = held ? css("--s2") : css("--ink");
-      F.g.append("rect").attr("x", x(a - 0.45)).attr("width", x(b + 0.45) - x(a - 0.45)).attr("y", y(Math.min(hi, 1.22))).attr("height", y(lo) - y(Math.min(hi, 1.22)))
-        .attr("fill", "transparent").attr("stroke", c).attr("stroke-width", 1.8).attr("stroke-dasharray", held ? "5 3" : null)
-        .on("pointermove", (ev) => tipShow(ev, `${a === b ? a : a + "–" + b}: ${e.state}`, [
-          { label: held ? "held out (not used to fit)" : "used to fit", value: `${d3.format(".2f")(lo)}–${d3.format(".2f")(hi)}` },
-          { color: css("--muted"), label: "probability, accounting only", value: fmt.pct(e.p_train_noadj) },
-          { color: css("--s1"), label: "probability, with market adjustment", value: fmt.pct(e.p_train) }]))
+    band(H.bands_noadj, css("--muted"), 0.16);
+    band(H.bands, css("--c1"), 0.2);
+    const shapes = { listings_per_seeker: d3.symbolCircle, desired_workload: d3.symbolDiamond, job_ads: d3.symbolSquare,
+      hires_per_graduate: d3.symbolTriangle, relative_pay_growth: d3.symbolWye };
+    const colors = { listings_per_seeker: css("--ink"), desired_workload: css("--c2"), job_ads: css("--c3"), hires_per_graduate: css("--c4"),
+      relative_pay_growth: css("--c5") };
+    const units = { listings_per_seeker: "listings per seeker", desired_workload: "net desired change in workload", job_ads: "positions advertised",
+      hires_per_graduate: "radiologists hired", relative_pay_growth: "points, pay growth vs other physicians" };
+    const raw = (p) => p.series === "desired_workload" ? d3.format("+.1%")(p.raw) : p.series === "relative_pay_growth" ? d3.format("+.1f")(p.raw) : d3.format(",")(p.raw);
+    H.points.forEach((p) => {
+      const clipped = p.R < lo || p.R > hi;
+      F.g.append("path").attr("d", d3.symbol(shapes[p.series], 46)()).attr("transform", `translate(${x(p.year)},${y(Math.min(hi, Math.max(lo, p.R)))})`)
+        .attr("fill", colors[p.series]).attr("stroke", "var(--surface)").attr("stroke-width", 0.8).attr("opacity", clipped ? 0.5 : 0.95)
+        .on("pointermove", (ev) => tipShow(ev, `${Math.round(p.year)}: ${H.series[p.series].label}`, [
+          { label: "measured", value: `${raw(p)} ${units[p.series]}${p.kind === "upper" ? " (at most)" : p.kind === "lower" ? " (at least)" : p.kind === "min" ? " (lowest, 1995–97)" : ""}` },
+          { label: "as supply ÷ demand", value: d3.format(".2f")(p.R) + (clipped ? " (off the chart)" : "") }]))
         .on("pointerleave", tipHide);
     });
-    legend(F, [{ label: "With market adjustment (median, 80% range)", color: css("--s1"), box: true, opacity: 0.6 },
-      { label: "Accounting only", color: css("--muted"), box: true, opacity: 0.6 },
-      { label: "Documented episode used to fit", color: css("--ink"), box: true },
-      { label: "Held-out episode", color: css("--s2"), box: true }]);
+    legend(F, [{ label: "With market adjustment (median, 80% range)", color: css("--c1"), box: true, opacity: 0.6 },
+      { label: "Without", color: css("--muted"), box: true, opacity: 0.6 },
+      ...Object.keys(shapes).map((k) => ({ label: H.series[k].label, color: colors[k], box: true }))]);
   }
 
-  return { fan, lines, stacked, tornado, hbars, pipeline, backtest, history, fmt, css, tipShow, tipHide };
+  return { fan, lines, stacked, history, fmt, css, tipShow, tipHide };
 })();

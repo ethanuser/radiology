@@ -1,0 +1,22 @@
+technology,permitted,permit_event,time,share,sd,source,note
+cad_mammography,2001.25,Medicare payment for CAD (April 2001),2001.5,0.040,0.02,fenton_2013;fenton_2014,"Share of Medicare screening mammograms using CAD; 3.5%-4.8% across studies."
+cad_mammography,2001.25,Medicare payment for CAD (April 2001),2003.5,0.269,0.04,radbiz_cad_2007,"SEER-Medicare, women 68-89."
+cad_mammography,2001.25,Medicare payment for CAD (April 2001),2006.5,0.605,0.04,fenton_2013,
+cad_mammography,2001.25,Medicare payment for CAD (April 2001),2008.5,0.74,0.03,rao_2010,"4,305,595 of 5,827,326 Medicare Part B screening mammograms."
+cad_mammography,2001.25,Medicare payment for CAD (April 2001),2009.5,0.797,0.03,fenton_2014,
+ehr_hospitals,2009.12,HITECH Act subsidies (February 2009),2008.5,0.094,0.02,onc_2016,"Share of non-federal acute care hospitals with at least a basic EHR (before the subsidies: the curve starts from this level)."
+ehr_hospitals,2009.12,HITECH Act subsidies (February 2009),2009.5,0.122,0.02,onc_2016,
+ehr_hospitals,2009.12,HITECH Act subsidies (February 2009),2010.5,0.156,0.02,onc_2016,
+ehr_hospitals,2009.12,HITECH Act subsidies (February 2009),2011.5,0.276,0.02,onc_2016,
+ehr_hospitals,2009.12,HITECH Act subsidies (February 2009),2012.5,0.444,0.02,onc_2016,
+ehr_hospitals,2009.12,HITECH Act subsidies (February 2009),2013.5,0.594,0.02,onc_2016,
+ehr_hospitals,2009.12,HITECH Act subsidies (February 2009),2014.5,0.755,0.02,onc_2016,
+ehr_hospitals,2009.12,HITECH Act subsidies (February 2009),2015.5,0.838,0.02,onc_2016,
+dbt_facilities,2015.0,Category I CPT code and Medicare payment for screening tomosynthesis (January 2015),2016.45,0.28,0.03,itn_dbt_2018,"Share of FDA-certified mammography facilities with a tomosynthesis unit (MQSA): 2,444 of 8,740 in June 2016."
+dbt_facilities,2015.0,Category I CPT code and Medicare payment for screening tomosynthesis (January 2015),2017.92,0.444,0.04,itn_dbt_2018,"3,866 facilities with tomosynthesis on 1 December 2017, against about 8,700 certified facilities (denominator approximate, so wider error)."
+dbt_facilities,2015.0,Category I CPT code and Medicare payment for screening tomosynthesis (January 2015),2026.83,0.952,0.02,fda_mqsa_2026,"8,702 of 9,140 certified facilities on 1 November 2026."
+ffdm_units,2002.25,Medicare payment codes for digital mammography (2002),2003.8,0.04,0.02,nasem_2005,"Facilities offering digital mammography, October 2003 (facility share; later points are unit shares)."
+ffdm_units,2002.25,Medicare payment codes for digital mammography (2002),2004.8,0.06,0.02,nasem_2005,
+ffdm_units,2002.25,Medicare payment codes for digital mammography (2002),2009.25,0.50,0.08,butler_2009,"Read from a slide; uncertain, so wider error."
+ffdm_units,2002.25,Medicare payment codes for digital mammography (2002),2011.25,0.76,0.04,butler_2011,
+ffdm_units,2002.25,Medicare payment codes for digital mammography (2002),2016.5,0.98,0.02,kish_2016,

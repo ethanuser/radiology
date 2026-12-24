@@ -1,12 +1,17 @@
-"""Hindcast: run the method from 2016 and score it against what happened by 2025.
+"""Hindcast: run the method from a 2016 base year and score it against what happened by 2025.
+
+Information date. The base-year (2016) employment counts and the BLS 2016-26 projections were both published on 24 October
+2017, so this is a forecast of 2025 made with information available in late 2017, about eight years ahead, not in 2016.
+(Through v1.6 it was described as using only information available in 2016.) A stricter test would use the 2014-24
+projections, published December 2015, with 2014 base counts.
 
 Protocol (fixed before looking at outcomes, one protocol for the three occupations; capability dates were judged in 2026):
-  * Baseline (non-AI) growth = an equal-weight combination of two forecasts available in 2016:
+  * Baseline (non-AI) growth = an equal-weight combination of two forecasts available by late 2017:
       - the BLS 2016-26 Employment Projection (interpolated geometrically to 2025), and
       - the prior trend (2006/2008 -> 2016 compound growth) extended 9 years.
     The spread between them sets the baseline uncertainty (forecast combination; disagreement = uncertainty).
   * An AI layer identical in structure to the main model: a share of work exposed to automation (mapped from
-    Frey & Osborne's 2013 automation probability, the most-cited exposure estimate available in 2016),
+    Frey & Osborne's 2013 automation probability, the most-cited exposure estimate available at the time),
     a capability S-curve whose timing uses the SAME AI-regime mixture as the main model, an adoption lag
     (longer where regulation applies), and a demand rebound (Jevons) term set by the occupation's demand
     elasticity class.
@@ -55,7 +60,7 @@ def _logistic(t, mid, width):
 def hindcast_occupation(key: str, n: int = 20000, seed: int = 2016) -> dict:
     o = OCCUPATIONS[key]
     rng = np.random.default_rng(seed)
-    # forecasts available in 2016
+    # forecasts available by October 2017 (2016 base-year data)
     trend = (o["base_emp"] / o["prior_emp"]) ** (1 / (BASE - o["prior_year"]))
     bls_idx = (1 + o["bls_10yr"]) ** (H / 10)
     trend_idx = trend ** H
@@ -94,5 +99,5 @@ def run_backtest() -> dict:
     # Frey & Osborne as a ranking: does higher automation probability go with weaker employment growth?
     fo = [r["fo_prob"] for r in occ] + [0.0042]
     growth = [r["actual"] for r in occ] + [None]
-    return dict(base=BASE, end=END, occupations=occ, mae_log=mae,
+    return dict(base=BASE, end=END, info_date="October 2017", occupations=occ, mae_log=mae,
                 coverage80=float(np.mean([r["in80"] for r in occ])), fo_rank=list(zip(fo, growth)))

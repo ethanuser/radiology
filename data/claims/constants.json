@@ -1,0 +1,9 @@
+{
+ "meps_share_65_plus": 0.4,
+ "work_rvu_per_exam": {
+  "MRI": 1.438,
+  "SONOGRAM": 0.648,
+  "XRAYS": 0.207,
+  "MAMMOG": 0.695
+ }
+}

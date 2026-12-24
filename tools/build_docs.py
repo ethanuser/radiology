@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import csv
 import json
 import re
 import shutil
@@ -37,6 +38,8 @@ def _by(df: pd.DataFrame, key: str) -> dict:
 
 
 sm = _by(pd.read_csv(OUT / "summary_by_year.csv"), "year")
+snt = _by(pd.read_csv(OUT / "summary_non_tai.csv"), "year")  # without the transformative branch (v2.0 layer 1)
+br = json.loads((OUT / "bridge.json").read_text())
 pr = _by(pd.read_csv(OUT / "probabilities_by_year.csv"), "year")
 jv = _by(pd.read_csv(OUT / "jevons_by_year.csv"), "year")
 rg = _by(pd.read_csv(OUT / "regimes.csv"), "regime")
@@ -49,6 +52,11 @@ x = json.loads((OUT / "extra_metrics.json").read_text())
 bt = json.loads((OUT / "backtest.json").read_text())
 rb = json.loads((OUT / "robustness.json").read_text())
 hist = json.loads((OUT / "history.json").read_text())
+mkt = json.loads((OUT / "market_fit.json").read_text())
+cl = json.loads((OUT / "claims.json").read_text(), object_hook=lambda d: {int(k) if k.isdigit() else k: v for k, v in d.items()})
+clm = {m["modality"]: m for m in cl["modalities"]}
+cl_sd = json.loads((ROOT / "model" / "claims_fit.json").read_text())["shift_sd"]
+cal = json.loads((ROOT / "model" / "calibration.json").read_text())
 lab = x["labor"]
 YEARS5 = (2030, 2035, 2045, 2055, 2066)
 
@@ -57,17 +65,20 @@ def pct(v, d=0):
     v = float(v) * 100
     if 0 < v < 0.5 and d == 0:
         return "<1%"
-    if v == 0:
+    if abs(v) < 0.5 * 10 ** -d:  # also -0.3% -> "0%", never "-0%"
         return "0%"
     return f"{v:.{d}f}%"
 
 
 def num(v, d=2):
-    return f"{float(v):.{d}f}"
+    return f"{float(v):.{d}f}".replace("-", "−")
 
 
 def chg(v, d=0):
-    return f"{(float(v) - 1) * 100:+.{d}f}%".replace("-", "−")
+    out = f"{(float(v) - 1) * 100:+.{d}f}%"
+    if float(out[:-1]) == 0:  # "+0%" or "-0%": say unchanged rather than print a signed zero
+        return "about unchanged (0%)"
+    return out.replace("-", "−")
 
 
 def yr(v):
@@ -99,17 +110,19 @@ def headline_table():
         ("  FTE demand: P25–P75", iqr("demand", f2)),
         ("**FTE supply** (2026 demand = 1): median (P10–P90)", band("supplyd", f2)),
         ("  FTE supply: P25–P75", iqr("supplyd", f2)),
-        ("**Supply ÷ demand** (2026 ≈ 0.94): median (P10–P90)", band("ratio", f2)),
+        (f"**Supply ÷ demand** (2026 ≈ {num(mkt['main']['ratio2026']['p50'])}): median (P10–P90)", band("ratio", f2)),
         ("  Supply ÷ demand: P25–P75", iqr("ratio", f2)),
         ("**AI productivity** (work per radiologist-hour, 2026 = 1)", band("productivity", f2)),
         ("  AI productivity: P25–P75", iqr("productivity", f2)),
         ("**AI-first / autonomous share** of interpretive work", band("autonomous", fp)),
         ("  AI-first share: P25–P75", iqr("autonomous", fp)),
-        ("P(demand < 2026 level)", [pct(sm[y]["p_demand_below_today"]) for y in YEARS5]),
+        ("P(demand < 2026 level), after the market adjustment", [pct(sm[y]["p_demand_below_today"]) for y in YEARS5]),
+        ("  P(workload < 2026 level) before the market adjustment", [pct(sm[y]["p_work_below_today_pre"]) for y in YEARS5]),
         ("P(demand < 80% of 2026)", [pct(sm[y]["p_demand_below_80"]) for y in YEARS5]),
         ("P(demand < 50% of 2026)", [pct(sm[y]["p_demand_below_50"]) for y in YEARS5]),
         ("P(supply > demand)", [pct(sm[y]["p_supply_exceeds_demand"]) for y in YEARS5]),
         ("**P(meaningful oversupply: S/D > 1.10)**", [pct(sm[y]["p_oversupply"]) for y in YEARS5]),
+        ("  P(meaningful oversupply), stall, trend and fast AI only", [pct(snt[y]["p_oversupply"]) for y in YEARS5]),
         ("  P(surplus of 10%+ before the market adjustment)", [pct(sm[y]["p_oversupply_pre"]) for y in YEARS5]),
         ("  P(meaningful oversupply) if surpluses are not absorbed (§8.4)", [pct(rb["structures"]["shortage_only"][str(y)]["p_over"]) for y in YEARS5]),
         ("P(severe oversupply: S/D > 1.25)", [pct(sm[y]["p_severe_oversupply"]) for y in YEARS5]),
@@ -139,9 +152,11 @@ def regimes_md():
     rows = ["| AI regime | Weight | Timeline multiplier M | Median demand 2035 / 2045 / 2055 | AI productivity 2045 | "
             "AI-first share 2045 | P(oversupply) 2035 / 2045 / 2055 |", "|---|---|---|---|---|---|---|"]
     mdesc = {"Stall": "1.6–3.0", "Trend": "≈0.65–1.6 (median 1)", "Fast": "0.40–0.65", "Transformative": "0.25–0.45 + ceilings lifted"}
+    from model.fmt import largest_remainder
+    w = dict(zip(REGIME_NAMES, largest_remainder([rg[nm]["weight"] for nm in REGIME_NAMES])))
     for name in REGIME_NAMES:
         r = rg[name]
-        rows.append(f"| {name} | {pct(r['weight'])} | {mdesc[name]} | {num(r['D2035_p50'])} / {num(r['D2045_p50'])} / "
+        rows.append(f"| {name} | {w[name]}% | {mdesc[name]} | {num(r['D2035_p50'])} / {num(r['D2045_p50'])} / "
                     f"{num(r['D2055_p50'])} | {num(r['P2045_p50'])}× | {pct(r['auto2045_p50'])} | "
                     f"{pct(r['pOver2035'])} / {pct(r['pOver2045'])} / {pct(r['pOver2055'])} |")
     return "\n".join(rows)
@@ -208,65 +223,132 @@ def _cites(keys):
     return "[" + "; ".join(f"@{k}" for k in keys) + "]"
 
 
-def history_episodes_md():
-    rec, rec0 = hist["reconstruction"], hist["no_adjustment"]
-    rows = ["| Years | Documented state | Evidence | Band for supply ÷ demand | Used to | Accounting only | With market adjustment |",
-            "|---|---|---|---|---|---|---|"]
-    for e, e0 in zip(rec["episodes"], rec0["episodes"]):
-        a, b = e["years"]
-        yrs = f"{a}" if a == b else f"{a}–{b}"
-        rows.append(f"| {yrs} | {e['state']} | {e['evidence']} {_cites(e['sources'])} | {num(e['band'][0])}–{num(e['band'][1])} | "
-                    f"{'fit' if e['split'] == 'train' else '**check (held out)**'} | {pct(e0['p_train'])} | {pct(e['p_train'])} |")
+MEAS = {
+    "listings_per_seeker": ("ln(listings ÷ seekers) = 2 asinh(x ÷ 2f)", "0.25–0.30 in logs"),
+    "desired_workload": ("net desired change = ln(supply ÷ demand)", "1.2 points"),
+    "job_ads": ("ln ads = a + ln V + ln workforce", "0.15 in logs"),
+    "hires_per_graduate": ("ln(hires ÷ 1,200) = c + 0.5 ln(V ÷ U)", "0.12–0.20 in logs"),
+    "relative_pay_growth": ("pay growth gap = β × x(previous year)", "2 points"),
+}
+
+
+def market_data_md():
+    rows = ["| Measurement | Years | Values | Linked to the imbalance x by | Error | Sources |", "|---|---|---|---|---|---|"]
+    obs = list(csv.DictReader(open(ROOT / "data" / "market_indicators.csv")))
+    for k, d in mkt["series"].items():
+        src = sorted({x for o in obs if o["series"] == k for x in o["source"].split(";")})
+        a, b = d["years"]
+        rows.append(f"| {d['label']} | {a}–{b} | {d['n']} | {MEAS[k][0]} | {MEAS[k][1]} | {_cites(src)} |")
+    return "\n".join(rows)
+
+
+def market_fit_md():
+    m, s0, n0 = mkt["main"], mkt["sym"], mkt["noadj"]
+    q = lambda d, k, f=num: f"{f(d[k]['p50'])} ({f(d[k]['p10'])}–{f(d[k]['p90'])})"  # noqa: E731
+    rows = ["| Quantity | Prior | Fitted: median (80%) | One limit for both sides | No adjustment |", "|---|---|---|---|---|",
+            f"| Adjustment speed λ (share of a gap closed per year) | 0–0.8 | {q(m, 'lam')} | {q(s0, 'lam')} | 0 |",
+            f"| Shortage-side limit (log) | 0–0.5 | {q(m, 'b')} | {q(s0, 'b')} | 0 |",
+            f"| Surplus-side limit (log) | 0–{num(mkt['b_up_max'])} | {q(m, 'b_up')} | (same as above) | 0 |",
+            f"| Balanced vacancy rate f | lognormal, median 0.05 | {q(m, 'f', lambda v: pct(v, 1))} | {q(s0, 'f', lambda v: pct(v, 1))} | {q(n0, 'f', lambda v: pct(v, 1))} |",
+            f"| Pay response β | lognormal, median 1 | {q(m, 'beta')} | {q(s0, 'beta')} | {q(n0, 'beta')} |",
+            f"| Supply ÷ demand, 2026 | (derived) | {q(m, 'ratio2026')} | {q(s0, 'ratio2026')} | {q(n0, 'ratio2026')} |",
+            f"| Cumulative adjustment since 1995, in 2026 (log) | (derived) | {q(m, 'adj2026')} | {q(s0, 'adj2026')} | 0 |",
+            f"| Work per person, 2022–2026 (%/yr) | 0.5–3.0 | {q(m, 'work_2022_2026', lambda v: f'{v:.1f}')} | "
+            f"{q(s0, 'work_2022_2026', lambda v: f'{v:.1f}')} | {q(n0, 'work_2022_2026', lambda v: f'{v:.1f}')} |"]
+    return "\n".join(rows)
+
+
+def bridge_md():
+    """v1.9 -> v2.0, one change at a time (model/bridge.py)."""
+    rows = ["| Step | Futures kept | Transformative share | P(oversupply) 2035 | 2045 | 2055 | Stall–fast only: 2035 | 2045 | 2055 | Median demand 2045 |",
+            "|---|---|---|---|---|---|---|---|---|---|"]
+    for r in br:
+        rows.append(f"| {r['label']} | {pct(r['kept_share'])} | {pct(r['tai_share'])} | " +
+                    " | ".join(pct(r[y]['p_over']) for y in ("2035", "2045", "2055")) + " | " +
+                    " | ".join(pct(r[y]['p_over_non_tai']) for y in ("2035", "2045", "2055")) +
+                    f" | {num(r['2045']['D_p50'])} |")
+    return "\n".join(rows)
+
+
+def fee_md():
+    """Fee-revaluation readout (model/labor.py): medians, stall–fast futures / all futures."""
+    rows = ["| Share of AI time savings recaptured by fee cuts | Year | Fee per unit of work | Studies per day for constant income | "
+            "Hours per day for those studies | Revenue per radiologist at 2026 hours (capped by available work) |",
+            "|---|---|---|---|---|---|"]
+    fa, fn = lab["fees"], lab["fees_non_tai"]
+    for k, lab_ in (("0.0", "0% (fees fixed)"), ("0.5", "50%"), ("1.0", "100% (fees fall with time saved)")):
+        for y in ("2035", "2045"):
+            g = lambda m: f"{num(fn[k][y][m]['p50'])} / {num(fa[k][y][m]['p50'])}"  # noqa: E731
+            rows.append(f"| {lab_} | {y} | {g('fee')} | {g('volume')} | {g('hours')} | {g('revenue')} |")
+    return "\n".join(rows)
+
+
+def later_risk_share():
+    """'all but 2' / 'all': how many tested variants (prior sets and non-counterfactual structures) have lower
+    oversupply risk in 2035 than in both 2045 and 2055."""
+    vs = list(rb["priors"].values()) + [v for k, v in rb["structures"].items() if k != "base" and not v["counterfactual"]]
+    bad = sum(1 for v in vs if v["2035"]["p_over"] >= min(v["2045"]["p_over"], v["2055"]["p_over"]))
+    return "all" if bad == 0 else f"all but {bad}"
+
+
+def bt_known():
+    """'9, 14, 22 and 27': measurements published by each back-test start year."""
+    v = [str(mkt["backtest"]["n_known"][str(t)]) for t in mkt["backtest"]["origins"]]
+    return ", ".join(v[:-1]) + " and " + v[-1]
+
+
+def backtest_scores_md():
+    bt = mkt["backtest"]
+    names = [("model_trend", "Accounting + adjustment, recent trend in demand (v1.6 rule)"),
+             ("model_blend", "Accounting + adjustment, halfway between recent and long-run demand growth"),
+             ("model", "Accounting + adjustment, long-run demand growth"),
+             ("noadj_trend", "Accounting only, recent trend"), ("noadj", "Accounting only, long-run"),
+             ("persistence", "Persistence: no change from the last state, drifting at the historical rate"),
+             ("balanced", "Always balanced: supply ÷ demand near 1 with the historical spread")]
+    hdr = " | ".join(f"From {t} ({bt['n_obs'][str(t)]})" for t in bt["origins"])
+    rows = [f"| Forecasting rule | All | {hdr} |", "|---|---|" + "---|" * len(bt["origins"])]
+    for k, lab_ in names:
+        rows.append(f"| {lab_} | **{num(bt['summary'][k])}** | " + " | ".join(num(bt["by_origin"][str(t)][k]) for t in bt["origins"]) + " |")
+    return "\n".join(rows)
+
+
+def adoption_md():
+    names = {"cad_mammography": "CAD for screening mammography", "ehr_hospitals": "Hospital electronic health records",
+             "dbt_facilities": "Breast tomosynthesis", "ffdm_units": "Digital mammography"}
+    rows = ["| Technology | Permitted and paid for | Years to half of eventual uptake | Shape (width) | Eventual uptake | Sources |",
+            "|---|---|---|---|---|---|"]
+    for k, f in cal["adoption"]["fits"].items():
+        rows.append(f"| {names[k]} | {f['event']} | {f['half']:.1f} | {f['width']:.1f} | {pct(f['ceiling'])} | {_cites(f['sources'])} |")
     return "\n".join(rows)
 
 
 def history_drivers_md():
     lab = {"demo": "Population and aging", "work": "Radiologist work per person", "prod": "Work capacity per radiologist",
            "supply": "Practicing radiologists (FTE)"}
-    rows = ["| Driver | Years | Range used (%/yr) | Reconstructed, all episodes: median (80%) | Sources |", "|---|---|---|---|---|"]
-    for k, d in hist["reconstruction"]["drivers"].items():
+    rows = ["| Driver | Years | Range used (%/yr) | Fitted: median (80%) | Sources |", "|---|---|---|---|---|"]
+    for k, d in mkt["main"]["drivers"].items():
         a, b = d["years"]
-        q = d["all"]
+        q = d["post"]
         src = _cites(hist["drivers_meta"][d["driver"]]["sources"])
         rows.append(f"| {lab[d['driver']]} | {a}–{b} | {d['lo']:g} to {d['hi']:g} | {q['p50']:.1f} ({q['p10']:.1f} to {q['p90']:.1f}) | {src} |")
     return "\n".join(rows)
 
 
-def history_scores_md():
-    names = {"v15": "Version 1.5 rules (no market adjustment, v1.5 spreads)",
-             hist["past"]["trained"]: f"History-trained rules (market adjustment fitted to 1995–2013; spreads × {hist['past']['best_width']:g})",
-             "persistence": "Persistence: today's balance drifts at random (2%/yr)", "balanced": "Always balanced (supply ÷ demand ≈ 1 ± 6%)"}
-    rows = ["| Forecasting rule | Fitting episodes (≤2013; in-sample for the trained rules) | Held-out episodes (2015–2025) |", "|---|---|---|"]
-    for k, lab_ in names.items():
-        s = hist["past"]["scores"][k]
-        rows.append(f"| {lab_} | {num(s['train'])} | {num(s['validate'])} |")
-    return "\n".join(rows)
-
-
-def history_pairs_md():
-    rows = ["| Forecast made in | Episode | Used to | v1.5 rules | History-trained rules | Persistence | Always balanced |",
-            "|---|---|---|---|---|---|---|"]
-    for r in hist["past"]["pairs"]:
-        a, b = r["years"]
-        yrs = f"{a}" if a == b else f"{a}–{b}"
-        rows.append(f"| {r['origin']} | {yrs} ({r['state'].lower()}) | {'fit' if r['split'] == 'train' else 'check'} | {pct(r['p_v15'])} | "
-                    f"{pct(r['p_trained'])} | {pct(r['p_persistence'])} | {pct(r['p_balanced'])} |")
-    return "\n".join(rows)
-
-
 def history_supply_md():
     s = hist["supply"]
-    rf = s["refit"]
-    refit = {(1995, 2011): rf["growth_1995_2011"], (2010, 2022): rf["growth_2010_2022"], 2014: rf["exit_2014"],
-             2019: rf["exit_2019"], 2022: rf["exit_2022"]}
-    rows = ["| Check | Measured | Model's cohort machinery | Refitted to the fitting rows | Used to |", "|---|---|---|---|---|"]
+    rows = ["| Check | Measured | v1.9 machinery (flat entry before 1995) | v2.0 (fitted; used by the forecast) |",
+            "|---|---|---|---|"]
     for h in s["headcount"]:
         a, b = h["years"]
-        rows.append(f"| Practicing radiologists, {a}→{b} | {chg(1 + h['growth'])} [@{h['source']}] | {chg(1 + h['model'])} | "
-                    f"{chg(1 + refit[(a, b)])} | {'fit' if h['split'] == 'train' else 'check'} |")
+        rows.append(f"| Practicing radiologists, {a}→{b} | {chg(1 + h['growth'])} [@{h['source']}] | {chg(1 + h['v19'])} | "
+                    f"{chg(1 + h['v20'])} |")
     for e in s["exits"]:
-        rows.append(f"| Share of radiologists leaving practice, {e['year']} | {pct(e['rate'], 1)} [@rula_2026] | {pct(e['model'], 1)} | "
-                    f"{pct(refit[e['year']], 1)} | {'fit' if e['split'] == 'train' else 'check'} |")
+        rows.append(f"| Share of radiologists leaving practice, {e['year']} | {pct(e['rate'], 1)} [@rula_2026] | "
+                    f"{pct(e['v19'], 1)} | {pct(e['v20'], 1)} |")
+    c, f = s["career"], s["flat_2055"]
+    rows.append(f"| Mean career length (years) | {c['lo']:.1f}–{c['hi']:.1f} [@christensen_supply] | {c['v19']:.1f} | {c['v20']:.1f} |")
+    rows.append(f"| Flat positions after 2024: radiologists in 2055 vs 2023 | {chg(f['target'])} [@christensen_supply] | "
+                f"{chg(f['v19'])} (with 1.20 entrants per DR position) | {chg(f['v20'])} |")
     return "\n".join(rows)
 
 
@@ -364,22 +446,26 @@ def anchor(key):
 
 
 def stage_table():
+    """Career stages, both layers: stall, trend and fast AI only / all futures."""
+    two = lambda r, k: f"{pct(r[k + '_nt'])} / {pct(r[k])}"  # noqa: E731
     rows = ["| Where you are in fall 2026 | Typical first attending year* | P(meaningful oversupply) when you start | 10 years in | 20 years in | "
-            "30 years in (or 2066) | P(demand below 2026) 10 years in | P(meaningful shortage) when you start |",
+            "30 years in (or 2066) | In at least one year from your start to 2066 | P(meaningful shortage) when you start |",
             "|---|---|---|---|---|---|---|---|"]
     for r in x["stages"]:
-        rows.append(f"| {r['label']} | {r['start']} | {pct(r['entry_p_over'])} | {pct(r['y10_p_over'])} | "
-                    f"{pct(r['y20_p_over'])} | {pct(r['y30_p_over'])} ({r['y30_year']}) | {pct(r['y10_p_below'])} | "
-                    f"{pct(r['entry_p_short10'])} |")
+        rows.append(f"| {r['label']} | {r['start']} | {two(r, 'entry_p_over')} | {two(r, 'y10_p_over')} | "
+                    f"{two(r, 'y20_p_over')} | {two(r, 'y30_p_over')} ({r['y30_year']}) | {two(r, 'p_any_over_career')} | "
+                    f"{two(r, 'entry_p_short10')} |")
     return "\n".join(rows)
 
 
-CTX = dict(_fj=_fj, m=m, anchor=anchor, stage_table=stage_table, n_params=len(PARAMS), n_sims=n_sims, n_drawn=n_drawn, len=len, sm=sm, pr=pr, jv=jv, rg=rg, tor=tor, val=val, x=x, pct=pct, num=num, chg=chg, yr=yr, ev_shrink=ev_shrink,
+from model.supply_fit import IRNM_2024  # noqa: E402
+from model.version import VERSION  # noqa: E402
+CTX = dict(cl=cl, clm=clm, cl_sd=cl_sd, version=VERSION, irnm2024=IRNM_2024, snt=snt, br=br, bridge_md=bridge_md, fee_md=fee_md, _fj=_fj, m=m, anchor=anchor, stage_table=stage_table, n_params=len(PARAMS), n_sims=n_sims, n_drawn=n_drawn, len=len, sm=sm, pr=pr, jv=jv, rg=rg, tor=tor, val=val, x=x, pct=pct, num=num, chg=chg, yr=yr, ev_shrink=ev_shrink,
            ev_n=ev_n, headline_table=headline_table, jevons_md=jevons_md, regimes_md=regimes_md, tornado_md=tornado_md,
            signposts_md=signposts_md, backtest_md=backtest_md, bt=bt, robust_md=robust_md, rb=rb, predictions_md=predictions_md, eta_md=eta_md, eta_nt=eta_nt, composition_md=composition_md, pipeline_md=pipeline_md,
            params_md=params_md, float=float, round=round, abs=abs, min=min, max=max, hist=hist, lab=lab,
-           history_episodes_md=history_episodes_md, history_drivers_md=history_drivers_md, history_scores_md=history_scores_md,
-           history_pairs_md=history_pairs_md, history_supply_md=history_supply_md, pay_md=pay_md)
+           history_drivers_md=history_drivers_md, history_supply_md=history_supply_md, pay_md=pay_md, mkt=mkt, cal=cal,
+           market_data_md=market_data_md, market_fit_md=market_fit_md, bt_known=bt_known, later_risk_share=later_risk_share, backtest_scores_md=backtest_scores_md, adoption_md=adoption_md)
 
 
 def fill(text: str) -> str:
@@ -488,7 +574,7 @@ def build_html(md_text: str):
     (ROOT / "docs" / "report.html").write_text(tpl.replace("<!--CONTENT-->", html))
     dst = ROOT / "docs" / "figures"
     dst.mkdir(exist_ok=True)
-    for f in (ROOT / "figures").glob("*.png"):
+    for f in [*(ROOT / "figures").glob("*.png"), *(ROOT / "figures").glob("*.svg")]:
         shutil.copy2(f, dst / f.name)
     print("docs/report.html written")
 
@@ -502,29 +588,31 @@ def readme_block() -> str:
     lines = ["| | " + " | ".join(map(str, ys)) + " |", "|---|" + "---|" * len(ys),
              row("FTE demand, median (P10–P90), 2026 demand = 1", band("demand", f2)),
              row("FTE supply, median, 2026 demand = 1", [f2(sm[y]["supplyd_p50"]) for y in ys]),
-             row("Supply ÷ demand, median (2026 ≈ 0.94)", [f2(sm[y]["ratio_p50"]) for y in ys]),
+             row(f"Supply ÷ demand, median (2026 ≈ {num(mkt['main']['ratio2026']['p50'])})", [f2(sm[y]["ratio_p50"]) for y in ys]),
              row("AI productivity, median", [f"{float(sm[y]['productivity_p50']):.2f}×" for y in ys]),
              row("AI-first / autonomous share, median", [pct(sm[y]["autonomous_p50"]) for y in ys]),
-             row("P(demand < 2026)", [pct(sm[y]["p_demand_below_today"]) for y in ys]),
+             row("P(demand < 2026), after the market adjustment", [pct(sm[y]["p_demand_below_today"]) for y in ys]),
+             row("P(workload < 2026) before the market adjustment", [pct(sm[y]["p_work_below_today_pre"]) for y in ys]),
              row("P(demand < 50% of 2026)", [pct(sm[y]["p_demand_below_50"]) for y in ys]),
              row("**P(meaningful oversupply, S/D > 1.10)**", [f"**{pct(sm[y]['p_oversupply'])}**" for y in ys]),
+             row("P(meaningful oversupply), stall, trend and fast AI only", [pct(snt[y]["p_oversupply"]) for y in ys]),
+             row("P(surplus of 10%+ before the market adjustment)", [pct(sm[y]["p_oversupply_pre"]) for y in ys]),
              row("P(true Jevons paradox)", [pct(jv[y]["p_jevons"]) for y in ys])]
-    h, rec = hist, hist["reconstruction"]
-    para = (f"**In one paragraph:** today's shortage most likely eases into rough balance by the mid-2030s. Meaningful oversupply is "
-            f"{pct(sm[2035]['p_oversupply'])} likely in 2035, {pct(sm[2045]['p_oversupply'])} in 2045 and {pct(sm[2055]['p_oversupply'])} in 2055, "
-            f"concentrated in futures where AI progresses very fast; outside the transformative-AI branch it is {pct(x['non_tai']['2045']['p_over'])} "
-            f"in 2045. A meaningful shortage is {pct(sm[2045]['p_shortage_10'])} likely in 2045. The main validation is radiology's own history: "
-            f"fitted to the documented job market of 1995–2013, the model's accounting alone gave the held-out 2015–2025 episodes little "
-            f"probability (Brier score {num(h['no_adjustment']['brier_validation']['train'])}); adding a market adjustment, in which work shifts "
-            f"between radiologists and other physicians and labor-saving change speeds up or slows down, so that about "
-            f"{pct(rec['lam_train']['p50'])} of an imbalance closes each year up to a limit of about {pct(rec['b_train']['p50'])}, predicted them "
-            f"far better ({num(rec['brier_validation']['train'])}). Version 1.6 adds that adjustment. History bounds it only from below, and its "
-            f"evidence for absorbing surpluses rests mostly on the 2013–2018 recovery; if the market absorbed shortages but not surpluses, the "
-            f"2045 figure would be {pct(rb['structures']['shortage_only']['2045']['p_over'])}. Even the history-trained rules did "
-            f"not beat a naive \"always balanced\" forecast on the held-out years, and for three other occupations a simple average of BLS "
-            f"projections and trends beat the full method. The direction is robust, the digits are not: under alternative priors and "
-            f"model structures the 2045 oversupply probability ranges from {pct(rb['band']['2045']['lo'])} to {pct(rb['band']['2045']['hi'])} "
-            f"(report §6.3, §8.4).")
+    ts = x["tai_split"]["2045"]
+    bts = mkt["backtest"]["summary"]
+    para = (f"**In one paragraph:** these are shares of simulated futures under the model's assumptions, not measured odds. Today's "
+            f"shortage most likely eases into rough balance by the mid-2030s. Meaningful oversupply occurs in "
+            f"{pct(sm[2035]['p_oversupply'])} of futures in 2035, {pct(sm[2045]['p_oversupply'])} in 2045 and {pct(sm[2055]['p_oversupply'])} in 2055. "
+            f"Most of it comes from one input: a transformative-AI branch weighted {pct(cal['regimes']['weights'][3])}, the probability a standing "
+            f"expert panel gives to rapid AI progress by 2030, in which {pct(ts['p_over_tai'])} of futures are oversupplied in 2045, against "
+            f"{pct(ts['p_over_other'])} of the rest. A meaningful shortage is {pct(sm[2045]['p_shortage_10'])} likely in 2045. The market's "
+            f"response is fitted to {mkt['n_obs']} measurements of radiology's job market since 1995 (job listings per seeker, desired "
+            f"workload, job ads, hires and pay): refitted at four past dates, a market adjustment forecast later measurements better than "
+            f"accounting alone (log score {num(bts['model'])} vs {num(bts['noadj'])}), but neither beat assuming a balanced market "
+            f"({num(bts['balanced'])}). If the market absorbed shortages but not surpluses, the 2045 figure would be "
+            f"{pct(rb['structures']['shortage_only']['2045']['p_over'])}. With the AI Futures Project's view of AI progress it is "
+            f"{pct(rb['priors']['ai_bullish']['2045']['p_over'])}, with mid-2025 superforecasters' {pct(rb['priors']['ai_skeptic']['2045']['p_over'])}; "
+            f"across all tested alternatives {pct(rb['band']['2045']['lo'])} to {pct(rb['band']['2045']['hi'])} (report §4.6, §6.3, §8.4).")
     return "\n".join(lines) + "\n\n*Numbers from the default run (`python run_model.py`, seed 20261007), regenerated by `tools/build_docs.py`.*\n\n" + para
 
 

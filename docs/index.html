@@ -1,637 +1,324 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-motion="calm">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Radiology 2066 · Will AI take radiology jobs?</title>
-<meta name="description" content="A probabilistic Monte Carlo forecast of the U.S. diagnostic radiology workforce, 2026–2066: imaging demand, AI time savings, regulation, Jevons effects, radiologist supply, and how the market and pay adjust. For anyone considering, training in, or practicing radiology.">
+<title>Radiology 2066: Will AI take radiology jobs?</title>
+<meta name="description" content="For radiologists and trainees: how likely is a surplus of U.S. radiologists, when, and what would change the answer. 40,000 simulated futures, checked against the job market since 1995 and Medicare claims from 2010 to 2025.">
 <meta property="og:title" content="Radiology 2066: a probabilistic forecast of the radiologist workforce">
-<meta property="og:description" content="20,000 simulated futures of U.S. diagnostic radiology under AI, tested against the radiology job market since 1995, with every assumption graded and sourced.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Cpath d='M6 22 C11 20 13 12 16 12 C19 12 21 16 26 9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:description" content="40,000 simulated futures of U.S. diagnostic radiology under AI, tested against the radiology job market since 1995, with every assumption graded and sourced.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='0' fill='%232a78d6'/%3E%3Cpath d='M6 22 C11 20 13 12 16 12 C19 12 21 16 26 9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=1.6">
-<script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<!-- a reading site: interface sounds start off (the kit's default is on) -->
+<script>try { if (!localStorage.getItem("radiology.sound")) localStorage.setItem("radiology.sound", '{"on":false}'); } catch (e) {}</script>
+<link rel="stylesheet" href="vendor/ui-kit/kit.css?v=2.1.0">
+<script src="vendor/ui-kit/kit.js?v=2.1.0" data-app="radiology"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=2.1.0">
 </head>
 <body data-page="main" data-root=".">
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="topnav" aria-label="Sections">
   <div class="wrap">
-    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--s1)"/><path d="M6 22 C11 20 13 12 16 12 C19 12 21 16 26 9" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Radiology 2066</a>
+    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="var(--c1)"/><path d="M6 22 C11 20 13 12 16 12 C19 12 21 16 26 9" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Radiology 2066</a>
     <div class="navlinks">
-      <a href="#answer">Answer</a>
-      <a href="#terms">Key terms</a>
-      <a href="#story">Timeline</a>
-      <a href="#careers">Careers</a>
-      <a href="#ai">Why</a>
-      <a href="#market">Market</a>
+      <a href="#read">Your read</a>
+      <a href="#impression">Impression</a>
+      <a href="#findings">Findings</a>
       <a href="#uncertainty">How sure</a>
-      <a href="#signposts">What to watch</a>
-      <a href="#explore">Explore</a>
-      <a href="#forecast">All numbers</a>
-      <a href="#methods">Methods</a>
-      <a href="report.html">Full report</a>
+      <a href="#signposts">Follow-up</a>
+      <a href="#methods">Technique</a>
     </div>
-    <a class="iconbtn" href="https://github.com/ethanuser/radiology" aria-label="Source code on GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
-    <button class="iconbtn" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+    <div class="toolbar">
+      <a class="icon-btn" href="report.html" title="Full technical report"><i data-icon="book"></i></a>
+      <a class="icon-btn" href="https://github.com/ethanuser/radiology" title="Model and data on GitHub"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path class="f" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" type="button" data-theme-toggle></button>
+    </div>
   </div>
   <div class="progress" id="progress"></div>
 </nav>
 
 <main id="main">
-<!-- =========================================================== HERO -->
-<header class="hero" id="top">
+<header class="lead" id="top"><span class="anchor" id="answer"></span>
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <div class="kicker">A probabilistic forecast · 2026 → 2066</div>
-        <h1>Will AI take radiology jobs?</h1>
-        <p class="dek">We simulated <b data-v="F.n_drawn" data-f="int">20,000</b> possible futures of the U.S. radiologist workforce, modeling
-          imaging demand, how much time AI saves, regulation, the new imaging AI creates, and the training pipeline. The forecast is for
-          anyone considering, training in, or practicing diagnostic radiology.</p>
-        <p class="byline">Version 1.6 · October 2026 · <a href="report.html">Full technical report</a> · <a href="https://github.com/ethanuser/radiology">Python model &amp; data</a> ·
-          Drafted with an AI assistant (Claude) from cited public sources. Not career advice.</p>
-      </div>
-      <figure class="hero-chart" style="margin:0">
-        <div class="cap">Radiologist <span style="color:var(--s1);font-weight:650">demand</span> vs <span style="color:var(--s2);font-weight:650">supply</span>,
-          indexed so 2026 demand = 1 (about <span data-v="F.fte2026" data-f="r100"></span> radiologists at today's average hours). Median line, 80% range shaded;
-          dashed line, demand with no further radiology AI. Supply starts below demand because we estimate a shortage today.</div>
-        <div id="heroChart" class="chart" role="img" aria-label="Fan chart of radiologist demand and supply, 2026 to 2066"></div>
-      </figure>
-    </div>
-    <div class="tiles">
-      <div class="tile"><div class="label">Chance of <a href="#term-oversupply">meaningful oversupply</a> (10%+ more radiologists than the work needs) in 2035</div>
-        <div class="value" data-v="SUM.2035.p_oversupply" data-f="pct" data-count>–</div>
-        <div class="sub"><span data-v="F.robust.band.2035.lo" data-f="pct"></span>–<span data-v="F.robust.band.2035.hi" data-f="pct"></span> under <a href="#uncertainty">other defensible assumptions</a></div></div>
-      <div class="tile"><div class="label">Chance of meaningful oversupply in 2045</div>
-        <div class="value" data-v="SUM.2045.p_oversupply" data-f="pct" data-count>–</div>
-        <div class="sub"><span data-v="F.robust.band.2045.lo" data-f="pct"></span>–<span data-v="F.robust.band.2045.hi" data-f="pct"></span> under other defensible assumptions</div></div>
-      <div class="tile"><div class="label">Chance of meaningful oversupply in 2055</div>
-        <div class="value" data-v="SUM.2055.p_oversupply" data-f="pct" data-count>–</div>
-        <div class="sub"><span data-v="F.robust.band.2055.lo" data-f="pct"></span>–<span data-v="F.robust.band.2055.hi" data-f="pct"></span> under other defensible assumptions</div></div>
-    </div>
+    <dl class="examhead">
+      <div><dt>Exam</dt><dd>U.S. radiologist supply and demand, 2026 to 2066</dd></div>
+      <div><dt>Technique</dt><dd><span data-v="F.n_drawn" data-f="int"></span> simulated futures, <span data-v="F.n_params" data-f="int"></span> graded inputs</dd></div>
+      <div><dt>Comparison</dt><dd>Job market since 1995, Medicare claims 2010 to 2025</dd></div>
+    </dl>
+    <h1>Will AI take radiology jobs?</h1>
+    <p class="answer">Probably not. Today's shortage most likely eases into balance by the mid-2030s. By 2045 we put the chance of a
+      <a href="#term-oversupply">real surplus</a>, over 10% too many radiologists, at <b><span data-v="SUM.2045.p_oversupply" data-f="pct"></span></b>, or <b><span data-v="X.non_tai.2045.p_over" data-f="pct"></span></b> if AI stops short of doing nearly all
+      cognitive work.</p>
   </div>
 </header>
 
-<!-- =========================================================== SHORT ANSWER -->
-<section class="block" id="answer" style="padding-top:36px">
-  <div class="wrap narrow">
-    <h2>The short answer</h2>
-    <p class="muted small sans">Reading tips: "§" links go to the method behind a claim, superscript numbers show the source when you hover or tap them, and a
-      "Back to where you were" button appears after any jump.</p>
-    <p><b>Probably not. Today's shortage most likely eases into rough balance, and the chance of at least 10% more radiologists than the work
-      needs stays modest: about <span data-v="SUM.2045.p_oversupply" data-f="pct"></span> in 2045 and <span data-v="SUM.2055.p_oversupply" data-f="pct"></span>
-      in 2055, mostly in futures with <a href="#term-regimes">transformative AI</a>.</b> This relies on one assumption with thin evidence: that in a
-      surplus, work flows back to radiologists from other doctors, as it seems to have after 2013. If it doesn't, the 2045 figure is
-      <span data-v="F.robust.structures.shortage_only.2045.p_over" data-f="pct"></span> (<a href="#learned">why</a>).</p>
-    <p><b>The next decade.</b> The market will most likely be close to balance: slightly short until about 2030, slightly over after that. In 2035,
-      <a href="#term-oversupply">meaningful oversupply</a> (<b data-v="SUM.2035.p_oversupply" data-f="pct"></b>) is more likely than a meaningful shortage
-      (<b data-v="SUM.2035.p_shortage_10" data-f="pct"></b>), but both are unlikely.<a class="mlink" href="#m-market" title="Method: market adjustment">§</a></p>
-    <p id="why"><b>Why.</b> Imaging keeps growing, but demand for radiologists grows more slowly, because AI absorbs much of the growth. In the median future in 2045:</p>
-    <ol class="margins">
-      <li><b>With no further radiology AI, radiologist work would be <span data-v="X.baseline.2045.p50" data-f="gr"></span> higher than today</b><br><span class="ink2">An older
-        population, more imaging per person and bigger studies.<a class="mlink" href="#m-baseline" title="Method: baseline demand">§</a></span></li>
-      <li><b>AI saves <span data-v="X.time_saved.2045.p50" data-f="pct"></span> of radiologist time</b><br><span class="ink2">Drafting and measurement first,
-        then <a href="#term-ai">AI-first reading</a> of simpler exams as regulation and payment allow (<a href="#ai">details</a>).</span></li>
-      <li><b>New work AI creates gives back about <span data-v="JEV.2045.offset_p50" data-f="pct"></span> of that saving</b><br><span class="ink2">So demand
-        for radiologists ends up <span data-v="SUM.2045.demand_p50" data-f="gr"></span> above today, including the market adjustment in step 4. AI is unlikely to
-        create more radiologist work than it saves (<a href="#jevons">why</a>).</span></li>
-      <li><b>Supply grows faster, from <span data-v="F.series.Sd.p50.0" data-f="x2"></span> today to <span data-v="SUM.2045.supplyd_p50" data-f="x2"></span>, catching up with demand, so the
-        median future is near balance (<span data-v="SUM.2045.ratio_p50" data-f="x2"></span>)</b><br><span class="ink2">When supply and demand drift apart, the market closes part of the
-        gap each year: work shifts between radiologists and other doctors, and labor-saving tools spread faster or slower, as in 1995–2025
-        (<a href="#market">how we know</a>). The market can absorb a gap of up to about <span data-v="F.adj_max.q50" data-f="pct"></span> of demand, so a 10%+ surplus needs
-        supply to outrun demand by roughly 30% first. Ordinary AI progress, partly offset by growing imaging and new work, rarely gets there; transformative AI
-        can.<a class="mlink" href="#m-market" title="Method: market adjustment">§</a></span></li>
-    </ol>
-    <p><b>The risk rises until about 2055 and then levels off</b> (<span data-v="SUM.2055.p_oversupply" data-f="pct"></span> in 2055,
-      <span data-v="SUM.2066.p_oversupply" data-f="pct"></span> in 2066). Nearly all of it comes from AI, most of it from transformative AI
-      (<a href="#ai-share">how much</a>). A renewed meaningful shortage is
-      also possible (<span data-v="SUM.2045.p_shortage_10" data-f="pct"></span> in 2045, <span data-v="SUM.2066.p_shortage_10" data-f="pct"></span> in 2066), mostly where imaging per person grows fast.</p>
-    <p><b>What it means.</b> People entering practice in the next decade will most likely start in a market close to balance. If a surplus comes,
-      it would most likely be felt as lower pay relative to other physicians and fewer openings for new graduates, not layoffs
-      (<a href="#pay">pay and hiring</a>). Even in balanced futures, radiologists' pay premium over other physicians likely shrinks, by about
-      <span data-v="F.pay45_change" data-f="pct"></span> by 2045, as today's shortage premium fades. <a href="#careers">By career stage →</a></p>
-    <p><b>How sure.</b> Trust the direction more than the digits. The percentages show what follows from our assumptions; they are not odds with a
-      track record. Under other defensible assumptions the 2045 figure ranges from <span data-v="F.robust.band.2045.lo" data-f="pct"></span> to
-      <span data-v="F.robust.band.2045.hi" data-f="pct"></span> (<a href="#uncertainty">details</a>).</p>
-
-  </div>
-</section>
-
-<!-- =========================================================== KEY TERMS -->
-<section class="block" id="terms">
+<section class="instrument" id="read" aria-labelledby="readH"><span class="anchor" id="explore"></span><span class="anchor" id="careers"></span><span class="anchor" id="story"></span>
   <div class="wrap">
-    <h2>Key terms</h2>
-    <div class="glossary">
-      <div class="gcard" id="term-ranges"><h4>Medians, ranges and P(X)</h4>
-        <p>Every number comes from the <span data-v="F.n_sims" data-f="int"></span> of <span data-v="F.n_drawn" data-f="int"></span> simulated futures not already
-          contradicted by events. The <b>median</b> is the middle value; the <b>80% range</b> holds the
-          middle 80% (10th to 90th percentile). <b>P(X)</b>, or "chance of X", is the share of futures in which X happens in that year.</p></div>
-      <div class="gcard" id="term-demand"><h4>Demand and supply (FTEs)</h4>
-        <p><b>Demand</b>: full-time-equivalent radiologists (FTEs) needed to read the imaging patients and doctors want from radiologists, given the AI
-          in use and after the <a href="#term-market">market adjustment</a> (during a shortage demand drifts down toward supply; during a surplus, up).
-          <b>Supply</b>: practicing radiologists × the hours each works. Both are indexed so <b>2026 demand = 1.00</b>, the work of about
-          <span data-v="F.fte2026" data-f="r100"></span> full-time radiologists at today's hours; about <span data-v="X.supply.head_2026_p50" data-f="r100"></span> practice today, so supply ≈
-          <span data-v="F.series.R.p50.0" data-f="x2"></span>.</p></div>
-      <div class="gcard" id="term-ratio"><h4>Supply ÷ demand</h4>
-        <p>The single best summary of the job market: <b>below 1</b> is a shortage, <b>above 1</b> a surplus. We estimate about
-          <b data-v="F.series.R.p50.0" data-f="x2"></b> today (80% range <span data-v="F.ratio0.q10" data-f="x2"></span>–<span data-v="F.ratio0.q90" data-f="x2"></span>),
-          combining pay, vacancies and workload<sup class="cite" data-ref="rula_2026,dibble_2025"></sup> with a <a href="#history">reconstruction of the job market since
-          1995</a>; no measured national figure exists.</p></div>
-      <div class="gcard" id="term-oversupply"><h4>Meaningful oversupply and shortage</h4>
-        <p>Supply ÷ demand <b>above 1.10</b> (at least 10% more radiologists than the work needs) or <b>below 0.90</b>, a convention for a clearly
-          noticeable imbalance. For scale, our reconstruction puts the 2012–13 market, when new graduates struggled to find jobs,<sup class="cite" data-ref="bluth_2014,pfeifer_2017"></sup>
-          at about <span data-v="LAB.r_2012" data-f="x2"></span>, so meaningful oversupply is about twice that surplus. It is a pressure indicator, not an unemployment rate.</p></div>
-      <div class="gcard" id="term-market"><h4>Market adjustment</h4>
-        <p>In effect it pulls supply ÷ demand back toward 1, but only so far. When radiologists are scarce, other doctors take on more of the reading and
-          labor-saving tools spread faster; the model assumes the reverse when radiologists are plentiful. Each year about <span data-v="F.adj_speed.q50" data-f="pct"></span> of a gap closes (80% range
-          <span data-v="F.adj_speed.q10" data-f="pct"></span>–<span data-v="F.adj_speed.q90" data-f="pct"></span>), a speed fitted to radiology's job market since 1995. History shows the market
-          can absorb a gap of at least about 10% of demand; our central limit of about <span data-v="F.adj_max.q50" data-f="pct"></span>
-          (range <span data-v="F.adj_max.q10" data-f="pct"></span>–<span data-v="F.adj_max.q90" data-f="pct"></span>) is partly judgment, and the evidence that surpluses are absorbed rests
-          mostly on one recovery, 2013–2018 (<a href="#market">details</a>). Demand figures include it.</p></div>
-      <div class="gcard" id="term-ai"><h4>AI-assisted vs AI-first reading</h4>
-        <p><b>AI-assisted</b>: the radiologist reads; AI drafts, measures and flags. <b>AI-first</b>: AI reads and reports first; a radiologist audits,
-          signs or handles escalations, which in the main model still takes about a fifth of the usual time on average (spot checks, escalations and
-          sign-off, not a full review of every case). <b>AI time saved</b> combines both (saving a third of the time = 1.5× as much work per hour).</p></div>
-      <div class="gcard" id="term-regimes"><h4>AI-progress regimes</h4>
-        <p>How fast general AI improves is the largest unknown, so each future falls into one of four regimes: <b>Stall</b>
-          (<span data-v="F.regimes.weights.0" data-f="pct"></span> of futures: radiology AI takes 1.6–3 times as long as under Trend), <b>Trend</b> (<span data-v="F.regimes.weights.1" data-f="pct"></span>:
-          today's pace), <b>Fast</b> (<span data-v="F.regimes.weights.2" data-f="pct"></span>: about twice as fast), and <b>Transformative AI</b> (<span data-v="F.regimes.weights.3" data-f="pct"></span>:
-          AI eventually does nearly all of a radiologist's cognitive work). The weights are judgment calls, shown after removing futures already contradicted by
-          events; change them in the <a href="#explore">explorer</a>.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================== STAGE SELECTOR -->
-<section class="block stagebar" id="you">
-  <div class="wrap narrow">
-    <h3 style="margin-top:0">Optional: put yourself on the timeline</h3>
-    <div class="controls"><label class="lab" for="stageSelect">I am currently a…</label><select id="stageSelect"></select></div>
-    <p class="sans small ink2" id="stageSummary"></p>
-  </div>
-</section>
-
-<!-- =========================================================== SCROLLYTELLING -->
-<section class="block" id="story" style="padding-top:28px">
-  <div class="wrap">
-    <h2>Year by year, 2026–2066</h2>
-    <p class="lede">Each chapter follows the median future; the panel beside it shows the full range for that year and updates as you scroll.</p>
-    <div class="scrolly">
-      <div class="story">
-        <article class="chapter" data-year="2026" data-tag="Today">
-          <div class="yearlabel">2026 · Today</div>
-          <h3>A specialty that was supposed to be automated is short of people</h3>
-          <p>In 2016 Geoffrey Hinton, a pioneer of deep learning, said we should stop training radiologists because AI would soon outperform them.<sup class="cite" data-ref="hinton_2016"></sup>
-            Ten years later, diagnostic-radiology programs offered a record 1,241 positions and filled 97.6% of them.<sup class="cite" data-ref="nrmp_2026"></sup>
-            Average pay rose 6.6% in a year,<sup class="cite" data-ref="doximity_2026"></sup> and workforce projections still show a shortage a decade out.<sup class="cite" data-ref="rula_2026"></sup></p>
-          <p>AI has not gone away. More than 1,600 AI devices are FDA-listed, about three-quarters in radiology,<sup class="cite" data-ref="fda_ai_2026"></sup>
-            but few are used at scale.<sup class="cite" data-ref="wu_2024"></sup> Measured time savings range from none to 42% depending on the task and
-            the study.<sup class="cite" data-ref="wenderott_2024,huang_2025,hong_2025"></sup><a class="mlink" href="#m-ai" title="Method: AI time savings">§</a></p>
-          <div class="callout">Starting point: <a href="#term-ratio">supply ÷ demand</a> ≈ <b data-v="F.series.R.p50.0" data-f="x2"></b> (we estimate a shortage of about
-            <b data-v="F.ratio0_gap" data-f="pct"></b>), AI saving almost no radiologist time yet, and about <b data-v="X.supply.head_2026_p50" data-f="r100"></b>
-            practicing radiologists.</div>
-          <p class="stage-note sans small" data-year="2026" hidden></p>
-        </article>
-        <article class="chapter" data-year="2030" data-tag="AI writes the first draft">
-          <div class="yearlabel">2030</div>
-          <h3>AI writes the first draft</h3>
-          <p>In the median future, AI-drafted reports, automatic measurements and protocoling tools (which choose how each scan is done) save about
-            <b data-v="X.time_saved.2030.p50" data-f="pct"></b> of radiologist time. That is well below the one-third that a leading task-based analysis
-            calls the five-year potential,<sup class="cite" data-ref="langlotz_2025"></sup> because adopting tools takes years even after they work.<sup class="cite" data-ref="lehman_2015"></sup><a class="mlink" href="#m-ai" title="Method: adoption">§</a></p>
-          <p>Measured against 2026 demand, <a href="#term-demand">demand</a> is <b data-v="SUM.2030.demand_p50" data-f="x2"></b> and supply
-            <b data-v="SUM.2030.supplyd_p50" data-f="x2"></b>, and the shortage has mostly eased: the median supply ÷ demand is <b data-v="SUM.2030.ratio_p50" data-f="x2"></b>
-            (medians don't divide exactly).
-            Demand dips slightly because AI saves about <span data-v="X.time_saved.2030.p50" data-f="pct"></span> of time and, while radiologists are scarce, some work
-            shifts to other doctors. Unlike workforce projections, which leave out AI and assume work cannot shift, the model includes both.
-            Meaningful oversupply in 2030 is <b data-v="SUM.2030.p_oversupply" data-f="pct"></b> likely.<a class="mlink" href="#m-market" title="Method: market adjustment">§</a></p>
-          <div class="callout">AI that reports normal chest X-rays on its own (<a href="#tiers-detail">tier 1</a>) is already approved in Europe.<sup class="cite" data-ref="oxipit_2022"></sup>
-            In the median future the FDA authorizes such AI-first reading around 2029, but payment and liability acceptance take until the early 2030s.<a class="mlink" href="#m-pipeline" title="Method: regulatory pipeline">§</a></div>
-          <p class="stage-note sans small" data-year="2030" hidden></p>
-        </article>
-        <article class="chapter" data-year="2035" data-tag="Roughly balanced">
-          <div class="yearlabel">2035</div>
-          <h3>Roughly balanced</h3>
-          <p>AI now saves a median <b data-v="X.time_saved.2035.p50" data-f="pct"></b> of radiologist time and reads <b data-v="SUM.2035.autonomous_p50" data-f="pct"></b>
-            of interpretive work <a href="#term-ai">AI-first</a>, mostly tier-1 normal radiographs and negative screens. Demand is <b data-v="SUM.2035.demand_p50" data-f="x2"></b>
-            and supply <b data-v="SUM.2035.supplyd_p50" data-f="x2"></b>; the median supply ÷ demand is <b data-v="SUM.2035.ratio_p50" data-f="x2"></b>.</p>
-          <p>Meaningful oversupply is <b data-v="SUM.2035.p_oversupply" data-f="pct"></b> likely. Most of that risk is in the <a href="#term-regimes">transformative-AI regime</a>,
-            where AI saves about half of radiologist time by 2035; outside it, oversupply is <b data-v="X.non_tai.2035.p_over" data-f="pct"></b> likely.<a class="mlink" href="#m-uncertainty" title="Method: regimes">§</a></p>
-          <p class="stage-note sans small" data-year="2035" hidden></p>
-        </article>
-        <article class="chapter" data-year="2045" data-tag="Mostly balanced">
-          <div class="yearlabel">2045</div>
-          <h3>Near balance in most futures; a clear surplus mainly with transformative AI</h3>
-          <p>In most futures, AI-first reading of all radiographs and screening exams (tiers 1–2) has cleared validation, the FDA, liability and
-            payment.<a class="mlink" href="#m-pipeline" title="Method: regulatory pipeline">§</a> AI saves a median <b data-v="X.time_saved.2045.p50" data-f="pct"></b>
-            of radiologist time. The job has less dictation and more consultation, procedures and checking AI output.</p>
-          <p>The median supply ÷ demand, <b data-v="SUM.2045.ratio_p50" data-f="x2"></b>, is near balance, because the market adjustment absorbs moderate gaps.
-            Meaningful oversupply (<b data-v="SUM.2045.p_oversupply" data-f="pct"></b>) is more likely than a meaningful shortage (<b data-v="SUM.2045.p_shortage_10" data-f="pct"></b>)
-            and comes mostly from transformative AI. How a surplus would be felt: <a href="#pay">pay and hiring</a>.</p>
-          <p class="stage-note sans small" data-year="2045" hidden></p>
-        </article>
-        <article class="chapter" data-year="2055" data-tag="Complex reads automate">
-          <div class="yearlabel">2055</div>
-          <h3>Complex reads begin to be automated</h3>
-          <p>In the median future, AI-first reading of most CT and MRI (tier 3) becomes payable in the early 2050s. The AI-first share is
-            <b data-v="SUM.2055.autonomous_p50" data-f="pct"></b>, with a very wide range (<span data-v="SUM.2055.autonomous_p10" data-f="pct"></span>–<span data-v="SUM.2055.autonomous_p90" data-f="pct"></span>).</p>
-          <p>Median supply ÷ demand is <b data-v="SUM.2055.ratio_p50" data-f="x2"></b>. Meaningful oversupply
-            is <b data-v="SUM.2055.p_oversupply" data-f="pct"></b> likely and a meaningful shortage <b data-v="SUM.2055.p_shortage_10" data-f="pct"></b>.</p>
-          <p class="stage-note sans small" data-year="2055" hidden></p>
-        </article>
-        <article class="chapter" data-year="2066" data-tag="A different job">
-          <div class="yearlabel">2066</div>
-          <h3>A different job</h3>
-          <p>The median AI-first share is <b data-v="SUM.2066.autonomous_p50" data-f="pct"></b>, yet AI saves only about <b data-v="X.time_saved.2066.p50" data-f="pct"></b>
-            of radiologist time: interpretation and report drafting are about 60% of the job, and AI-first reads still need audit or sign-off.</p>
-          <p>The market absorbs moderate gaps. Where AI moved very fast, the gap is too large to absorb, and residency programs cut back only after several
-            years, so supply overshoots. Meaningful oversupply is <b data-v="SUM.2066.p_oversupply" data-f="pct"></b> likely. The forecast cannot say which future will happen; it says how
-            likely each is and <a href="#signposts">what to watch</a>.</p>
-          <p class="stage-note sans small" data-year="2066" hidden></p>
-        </article>
+    <div class="panel">
+      <div class="p-ctl">
+        <h2 id="readH">Your read</h2>
+        <p class="p-sub">Set what you believe. The futures that match are recounted.</p>
+        <div class="ctl"><div class="ctl-l">AI progress<span class="info" title="How fast general AI improves. Weights when set to Any come from an expert panel"><i data-icon="info"></i></span></div>
+          <div class="seg" id="cAI" aria-label="AI progress"><button type="button" role="radio" aria-checked="true" data-value="0">Any</button><button type="button" role="radio" aria-checked="false" data-value="1" title="Radiology AI takes 1.6 to 3 times as long as today's pace implies">Stall</button><button type="button" role="radio" aria-checked="false" data-value="2" title="Today's pace continues">Trend</button><button type="button" role="radio" aria-checked="false" data-value="3" title="About twice today's pace">Fast</button><button type="button" role="radio" aria-checked="false" data-value="4" title="Transformative AI: does nearly all of a radiologist's cognitive work">Leap</button></div></div>
+        <div class="ctl"><div class="ctl-l">Imaging growth per person<span class="info" title="Lowest, middle and highest third of futures. The past decade was close to the middle or high third"><i data-icon="info"></i></span></div>
+          <div class="seg" id="cImg" aria-label="Imaging growth per person"><button type="button" role="radio" aria-checked="true" data-value="0">Any</button><button type="button" role="radio" aria-checked="false" data-value="1">Low</button><button type="button" role="radio" aria-checked="false" data-value="2">Middle</button><button type="button" role="radio" aria-checked="false" data-value="3">High</button></div></div>
+        <div class="ctl"><div class="ctl-l">In a surplus, work returns from other doctors<span class="info" title="The least certain part of the model. As fitted: what the job market since 1995 suggests"><i data-icon="info"></i></span></div>
+          <div class="seg" id="cRet" aria-label="In a surplus, work returns from other doctors"><button type="button" role="radio" aria-checked="true" data-value="0">As fitted</button><button type="button" role="radio" aria-checked="false" data-value="1">Up to 10%</button><button type="button" role="radio" aria-checked="false" data-value="2">Never</button></div></div>
+        <div class="ctl"><div class="ctl-l">You start practice</div><div id="stagePick"></div></div>
+        <div class="p-foot"><button class="btn sm" type="button" id="readReset" hidden><i data-icon="reset"></i>Reset</button>
+          <button class="icon-btn sm" type="button" id="readLink" title="Copy a link to this read"><i data-icon="link"></i></button></div>
       </div>
-      <aside class="dash" id="dash" aria-live="polite">
-        <div class="dash-head"><div class="dash-year" id="dYear">2026</div><div class="dash-tag" id="dTag">Today</div></div>
-        <div class="dash-chart chart" id="dashChart"></div>
-        <div class="dash-legend"><span class="key"><i style="background:var(--s1)"></i>FTE demand</span><span class="key"><i style="background:var(--s2)"></i>FTE supply</span><span class="key"><i class="box" style="background:var(--s1);opacity:.2"></i>80% range</span></div>
-        <div class="stats">
-          <div class="stat"><div class="l"><a href="#term-ratio">Supply ÷ demand</a></div><div class="v" id="dRatio">–</div><div class="r" id="dRatioR"></div></div>
-          <div class="stat"><div class="l"><a href="#term-oversupply">P(meaningful oversupply)</a></div><div class="v" id="dOver">–</div><div class="meter"><span id="dOverM"></span></div></div>
-          <div class="stat"><div class="l"><a href="#term-ai">AI time saved</a></div><div class="v" id="dSaved">–</div><div class="r" id="dSavedR"></div></div>
-          <div class="stat"><div class="l"><a href="#term-demand">FTE demand</a></div><div class="v" id="dDem">–</div><div class="r" id="dDemR"></div></div>
-          <div class="stat"><div class="l"><a href="#term-ai">AI-first share</a></div><div class="v" id="dAuto">–</div><div class="r" id="dAutoR"></div></div>
-        </div>
-        <div class="career" aria-hidden="true"><div class="track" id="careerTrack"></div></div>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================== CAREERS -->
-<section class="block" id="careers">
-  <div class="wrap">
-    <h2>What it means at each career stage</h2>
-    <p class="lede">When you enter practice determines which part of the forecast matters to you. Pick your stage <a href="#you">above</a> to highlight your row.</p>
-    <div class="tablewrap"><table id="stageTable"></table></div>
-    <p class="sans small muted">*Assumes a 1-year fellowship (most U.S. radiologists do one); subtract a year without it, and add one for each gap or research
-      year. Each column is the chance in that one year. Oversupply is near zero for anyone starting before about 2030, because the model starts from a shortage.
-      Today's shortage is smaller than the 10% cutoff for "meaningful", so meaningful shortage at the start is rare. Each figure can move by
-      Later figures can be several times higher or lower under other defensible assumptions (<a href="#uncertainty">How sure?</a>).</p>
-    <div class="callout sans" id="practicing" style="font-size:15.5px"><b>Already practicing?</b> Your horizon is the years to retirement. About 2.5% of
-      radiologists retire or leave each year,<sup class="cite" data-ref="rula_2026"></sup> so a slow fall in demand is absorbed by hiring fewer new graduates.
-      Demand falls faster than that 2.5% a year at some point between 2035 and 2066 in <span data-v="X.displacement.p_any_decline_faster_than_attrition_2035_2066" data-f="pct"></span> of futures, nearly
-      all with transformative AI. But new graduates keep arriving, so oversupply can grow even when demand is flat: severe oversupply (25% or more too
-      many radiologists) lasting five or more years at some point before 2066 occurs in <span data-v="X.displacement.p_sustained_severe_surplus" data-f="pct"></span> of futures
-      (this counts any stretch over 40 years; in a single year such as 2045, severe oversupply is <span data-v="SUM.2045.p_severe_oversupply" data-f="pct"></span>).</div>
-    <h3>How the job changes</h3>
-    <ol class="margins">
-      <li><b>What the job involves</b><span class="lik">follows most directly from our task assumptions</span><br><span class="ink2">Drafting, measurement and protocoling shrink; consultation, procedures and AI oversight grow (see <a href="#day">How a radiologist's day changes</a>).</span></li>
-      <li><b>Workload intensity</b><span class="lik">likely while short</span><br><span class="ink2">In shortage futures, time saved becomes more studies per hour rather than shorter days.<sup class="cite" data-ref="zamani_2026"></sup></span></li>
-    </ol>
-    <p class="sans small ink2"><b>Skills that are harder to automate, by assumption.</b> The model assumes procedures (median AI time-saving ceiling ≈7%)
-      and consultation (≈24%) are the least automatable tasks; this is an input, not a finding.</p>
-    <h3 id="pay">How a surplus or shortage would be felt: pay and hiring</h3>
-    <p class="sans small ink2">This section translates the supply ÷ demand forecast into pay and hiring, using how radiologists' pay moved in past shortages and
-      surpluses. It is not a separate forecast of wages. Radiologists' pay rose faster than other physicians' while they were scarce (2001–2006, 2022–2025) and fell
-      behind while they were plentiful (2009–2014).<sup class="cite" data-ref="mgma_2007,mgma_2011,amga_2015,doximity_2025,doximity_2026"></sup> Fitted to 2001–2014,
-      that pattern is consistent with the 2022–2025 pay surge, but only after we recoded the earlier pay data, and it rests on a few mild imbalances, so treat
-      these figures as rough.<a class="mlink" href="#m-pay" title="Method: pay">§</a></p>
-    <div class="two">
-      <div class="chart-card"><div class="title">Radiologist pay relative to other physicians</div><div class="subtitle">Ratio of radiologists' pay to other physicians' pay, 2026 = 1. Median with 50% and 80% ranges.
-        Shows the effect of shortage or surplus, including today's premium fading; not fee changes.</div><div id="payChart" class="chart"></div></div>
-      <div class="card sans" style="font-size:15px;align-self:start;margin-top:22px">
-        <p>By 2045, in the median future, radiologists' pay relative to other physicians is about <b data-v="F.pay45_change" data-f="pct"></b> lower than today, as the
-          premium built up during today's shortage erodes. It is at
-          least 10% lower in <b data-v="LAB.by_year.2045.p_pay_down10" data-f="pct"></b> of futures, and in the worst tenth about <span data-v="LAB.by_year.2045.pay_p10" data-f="x2"></span> times
-          today's relative level; it is at least 10% higher in <b data-v="LAB.by_year.2045.p_pay_up10" data-f="pct"></b>.
-          Pay falls in most futures because today's shortage premium fades, and a lasting surplus of any size pushes it down further.</p>
-        <p>A job market for new graduates at least as weak as 2012–13, when hiring was flat and new graduates struggled to find jobs,<sup class="cite" data-ref="bluth_2014,pfeifer_2017"></sup>
-          has a <b data-v="LAB.by_year.2045.p_weak_hiring" data-f="pct"></b> chance in 2045. In other AI-exposed jobs, early-career employment fell first.<sup class="cite" data-ref="canaries_2025"></sup>
-          For scale, absorbing a 15% surplus by hiring alone would mean roughly halving new-graduate entry for about <span data-v="X.surplus_arith.years_half_entry" data-f="x0"></span>
-          years; by hours alone, about <span data-v="X.surplus_arith.hours_cut" data-f="pct"></span> fewer hours each.</p>
-        <p><b>Who keeps AI's time savings</b> is a fee question the model does not settle, and the chart leaves it out. If fees per exam stay fixed, saving
-          <span data-v="X.time_saved.2045.p50" data-f="pct"></span> of the time per exam lets a radiologist earn about <span data-v="F.hour_gain_2045" data-f="pct"></span> more per hour;
-          if Medicare and insurers cut fees in proportion, payers keep the gain.</p>
+      <div class="p-waf">
+        <div class="waf-h"><b id="wafYear">2045</b><span>100 futures</span></div>
+        <div id="waffle" role="img" aria-label="100 squares, one per future"></div>
+        <ul class="counts" id="counts"></ul>
+      </div>
+      <div class="p-time">
+        <div id="timeChart"></div>
+        <div class="yr"><button class="icon-btn sm" type="button" id="yrPlay" title="Play 2026 to 2066"><i data-icon="play"></i></button>
+          <input type="range" id="yrRange" min="2026" max="2066" step="1" value="2045" aria-label="Year"></div>
+        <p class="p-say" id="say" aria-live="polite"></p>
       </div>
     </div>
-
+    <details class="fold"><summary>Every career stage in one table</summary>
+      <div class="tablewrap"><table id="stageTable"></table></div>
+      <p class="small muted">*With a one-year fellowship. <a href="#term-stagetable">How to read this table</a></p></details>
   </div>
 </section>
 
-<!-- =========================================================== AI & REGULATION -->
-<section class="block" id="ai">
-  <div class="wrap">
-    <h2>Why: AI time savings and the regulatory pipeline</h2>
-    <p id="tiers-detail"><b>Tiers of exam difficulty.</b> Interpretive work is split into four tiers that AI could take over one after another:
-      <b>1</b> normal radiographs and negative screens (≈7% of interpretive work), <b>2</b> other radiographs and screening (≈17%), <b>3</b> most CT, MRI,
-      ultrasound and nuclear medicine (≈47%), <b>4</b> the hardest remaining work (≈29%). The grouping is our own, not a standard classification
-      (<a href="report.html#sec-pipeline">why</a>), so we also test <a href="report.html#sec-robust">automation in any order</a>.</p>
-    <p class="lede">Being able to read a study is not the same as being allowed and paid to read it. For AI-first reading of each tier, the model
-      chains: technical capability → clinical validation → FDA authorization → liability and payment → hospital adoption → actual time saved.<a class="mlink" href="#m-pipeline" title="Method: pipeline">§</a></p>
-    <div class="callout sans" style="font-size:15px">What can today's AI do compared with radiologists, and what can't it? Two good overviews: a review of AI image
-      interpretation in the <i>New England Journal of Medicine</i><sup class="cite" data-ref="rajpurkar_2023"></sup> and an accessible essay on why AI has not
-      replaced radiologists.<sup class="cite" data-ref="mousa_2025"></sup> The <a href="report.html#sec-evidence">full report</a> summarizes the 2024–2026 studies.</div>
-    <div class="two">
-      <div class="chart-card"><div class="title">AI time saved</div><div class="subtitle">Share of radiologist time that AI removes</div><div id="prodChart" class="chart"></div></div>
-      <div class="chart-card"><div class="title">AI-first share</div><div class="subtitle">Share of interpretive work where AI reads first</div><div id="autoChart" class="chart"></div></div>
-    </div>
-    <div class="chart-card">
-      <div class="title">From capability to time saved, by tier of exam difficulty</div>
-      <div class="subtitle">Dot = median year each stage is reached; line = 80% range.</div>
-      <div id="pipelineChart" class="chart"></div>
-      <div class="note">Anchors: autonomous normal-chest-X-ray AI approved in the EU in 2022;<sup class="cite" data-ref="oxipit_2022"></sup> AI could safely self-report ~8–18% of chest X-rays;<sup class="cite" data-ref="plesner_2023,plesner_2024"></sup>
-        MASAI, a Swedish randomized trial of AI-supported mammography screening, took ~5 years from enrollment to its main result;<sup class="cite" data-ref="gommers_2026"></sup> no autonomous radiology read is FDA-authorized yet;<sup class="cite" data-ref="fda_ai_2026,aidoc_2026"></sup>
-        jurors penalize radiologists who overrule AI;<sup class="cite" data-ref="bernstein_2025"></sup> mammography computer-aided detection spread within years of Medicare payment.<sup class="cite" data-ref="lehman_2015"></sup></div>
-    </div>
-    <div class="chart-card" id="day">
-      <div class="title">How a radiologist's day changes</div>
-      <div class="subtitle">Share of radiologist working time by task, mean across futures. This follows most directly from our assumptions about which tasks AI can do.<sup class="cite" data-ref="langlotz_2025,dhanoa_2013,autor_2024"></sup></div>
-      <div id="compChart" class="chart"></div>
-    </div>
-  </div>
+<section class="wrap rr" id="impression">
+  <h2>Impression</h2>
+  <ol class="imp">
+    <li><span><b>Shortage now, balance by the mid-2030s.</b> Supply covers about <span data-v="F.series.R.p50.0" data-f="pct"></span> of demand today and <span data-v="SUM.2035.ratio_p50" data-f="pct"></span> in 2035
+      (<a href="#term-ranges">median</a>).</span></li>
+    <li><span><b>A surplus is possible, not expected.</b> About <span data-v="F.tai_share_2045" data-f="pct"></span> of the 2045 risk comes from
+      <a href="#term-regimes">transformative AI</a>, which would upend other cognitive specialties too.</span></li>
+    <li><span><b>The work changes before the headcount does.</b> AI saves a median <span data-v="X.time_saved.2035.p50" data-f="pct"></span> of radiologist time by 2035.
+      <a href="#term-ai">AI reading first</a> covers only <span data-v="SUM.2045.autonomous_p50" data-f="pct"></span> of interpretation by 2045.</span></li>
+    <li><span><b>Growing use of imaging holds demand up.</b> Radiologist work per Medicare patient has risen <span data-v="CL.growth.medicare" data-f="x1"></span>% a year since 2013.</span></li>
+    <li><span><b>Fees may matter as much as jobs.</b> If payers take back all the time AI saves, the same income needs
+      <span data-v="F.fee_volume_2045" data-f="x1"></span> times today's daily reads by 2045.</span></li>
+  </ol>
 </section>
 
-<!-- =========================================================== JEVONS -->
-<section class="block" id="jevons">
-  <div class="wrap">
-    <h2>Why: the Jevons question</h2>
-    <p class="lede" id="term-jevons">Could cheaper, faster AI reads create so much new imaging that radiologists end up busier? Economists call that a
-      <b>Jevons paradox</b>: making something more efficient raises total use of it, as with coal in 19th-century Britain.<sup class="cite" data-ref="jevons_1865"></sup>
-      In the median future, new work offsets about <span data-v="JEV.2045.offset_p50" data-f="pct"></span> of the time AI saves, and exceeds the saving in only
-      <span data-v="JEV.2045.p_jevons" data-f="pct"></span> of futures by 2045.<a class="mlink" href="#m-jevons" title="Method: Jevons accounting">§</a> That depends on new uses nobody
-      can yet measure, such as image-derived biomarkers: with three times as many new imaging uses and twice the new radiologist tasks, the chance
-      that new work exceeds the time saved rises from <span data-v="JEV.2045.p_jevons" data-f="pct"></span> to <span data-v="F.robust.structures.open_demand.2045.p_jevons" data-f="pct"></span> (report §8.4).</p>
-    <div class="two">
-      <div class="chart-card"><div class="title">How much of the saving is offset?</div><div class="subtitle">New work ÷ time saved: median and 80% range. Above 1 = a true <a href="#term-jevons">Jevons paradox</a>.</div><div id="offsetChart" class="chart"></div></div>
-      <div class="card sans" style="font-size:15px;align-self:start;margin-top:22px">
-        <h4 style="font-family:var(--sans);font-size:16px">Why cheaper reads don't create much demand</h4>
-        <p>The radiologist's fee is only ~20–25% of an exam's price,<sup class="cite" data-ref="pc_share"></sup> and imaging demand barely responds to price
-          (a 10% cut in the patient's out-of-pocket price raises use by about 2%, and most of a fee cut would fall on payers, not patients).<sup class="cite" data-ref="manning_1987,brot_goldberg_2017"></sup> So halving interpretation cost adds only about 1–2% more exams.</p>
-        <p>The bigger channels are new uses (opportunistic screening on CTs done for other reasons,<sup class="cite" data-ref="lee_2026"></sup> raising lung-screening uptake from 18%<sup class="cite" data-ref="bandi_2024"></sup>),
-          new radiologist tasks,<sup class="cite" data-ref="acemoglu_restrepo_2019"></sup> faster scanners<sup class="cite" data-ref="johnson_2023"></sup> and faster turnaround.<sup class="cite" data-ref="larson_2011"></sup>
-          AI also adds some radiologist work, such as oversight and follow-up of incidental findings,<sup class="cite" data-ref="kwee_2025"></sup> which the model includes.
-          Technologist shortages cap the extra exams.<sup class="cite" data-ref="asrt_2025"></sup></p>
+<section class="wrap" id="findings">
+  <h2>Findings</h2>
+    <section class="finding" id="demand"><span class="anchor" id="baseline"></span>
+      <h3 class="f-l">Imaging demand</h3>
+      <div class="f-b">
+        <p class="f-h">Each patient brings more to read</p>
+        <div class="f-g"><div class="f-c"><div class="seg" id="imgView" aria-label="Chart"><button type="button" role="radio" aria-checked="true" data-value="growth">Growth</button><button type="button" role="radio" aria-checked="false" data-value="who">Who reads</button></div><div id="imgChart"></div></div>
+        <div class="f-t"><p>At fixed work RVUs, CT, mammography and MRI drove the rise<sup class="cite" data-ref="cms_psps,cms_enrollment"></sup>. Medicare Advantage grew at least as fast<sup class="cite" data-ref="cms_ma_physician"></sup>.
+          For all ages the pace is closer to <span data-v="CL.growth.all_ages.0" data-f="x1"></span>% a year<sup class="cite" data-ref="meps"></sup>, in line with the <span data-v="CL.growth.model_assumes" data-f="x1"></span>% the model starts from.<a class="mlink" href="#m-baseline" aria-label="How we model baseline demand"><i data-icon="sigma"></i></a></p></div></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================== MARKET ADJUSTMENT & HISTORY -->
-<section class="block" id="market">
-  <div class="wrap">
-    <h2>Why: the market adjusts</h2>
-    <p class="lede">Training a radiologist takes years, but radiology's job market has repeatedly closed shortages and surpluses within a few years: other doctors
-      read more while radiologists were scarce, and labor-saving tools spread faster.<sup class="cite" data-ref="levin_2011,bhargavan_2009,sunshine_2007"></sup> Version 1.6 adds
-      this <a href="#term-market">market adjustment</a> and tests it against radiology's own history.</p>
-    <h3 id="history">Testing against radiology's own history</h3>
-    <div class="narrow" style="margin:0">
-      <p>We reconstructed radiology's job market from 1995 to 2026 from published growth in imaging, productivity and the workforce, and compared it with eight
-        documented episodes, such as the mid-1990s glut, the 2000 shortage, the 2012–13 surplus for new graduates and today's shortage, each recorded at the time
-        in job ads and workforce surveys.<sup class="cite" data-ref="forman_2000,sunshine_2007,meghea_2005,bluth_2014,dibble_2025"></sup> To make the test fair, we tuned the model only
-        on 1995–2013, then checked whether it predicted 2015–2025 without having seen those years (we did set the input ranges in 2026, knowing what
-        happened, so the test is not perfectly blind).<a class="mlink" href="#m-validation" title="Method: validation">§</a></p>
-    </div>
-    <div class="chart-card">
-      <div class="title">Supply ÷ demand, reconstructed, against the documented job market</div>
-      <div class="subtitle">Each box is the range of supply ÷ demand consistent with what was documented at the time. Grey: the earlier model, with no market
-        adjustment. Blue: with the market adjustment. Solid boxes were used for tuning; dashed boxes were kept aside as the test. Hover over a box for the
-        probability each version gave it.</div>
-      <div id="historyChart" class="chart"></div>
-    </div>
-    <div class="narrow" style="margin:0">
-      <p id="learned"><b>What we learned.</b> The earlier model tracked supply and demand with no way for the market to respond. It matched 1995–2013 but
-        predicted a surplus through the 2010s; in fact the market recovered by 2016 and was short by 2022.</p>
-      <p><b>History supports:</b></p>
-      <ul>
-        <li>a market adjustment that is at least moderately fast and absorbs gaps of at least about 10% of demand;</li>
-        <li>tuned only on 1995–2013, it made the error on the test years less than half as large, mostly by pulling the market back toward balance.</li>
-      </ul>
-      <p><b>History can't tell us:</b></p>
-      <ul>
-        <li>how fast or large the adjustment could get, because past gaps never exceeded about 10–15%; the upper ends we use are judgments;</li>
-        <li>whether surpluses are really absorbed: that rests mostly on one recovery (2013–2018), and how work flows back to radiologists is assumed. If they
-          are not, the 2045 oversupply chance is <span data-v="F.robust.structures.shortage_only.2045.p_over" data-f="pct"></span>.</li>
-      </ul>
-      <p><b>One caution:</b> on the test years, our forecasts did worse than two naive guesses, a balanced market and no change from the last known state
-        (there were only three test episodes). Those guesses can say nothing about AI, which
-        is why we model it, but treat the long-range numbers as reasoned judgment, not a proven track record (<a href="report.html#sec-history">full test</a>).</p>
-      <h3 id="changes">What this changed</h3>
-      <p>Version 1.5 put the 2045 oversupply chance at 42%. Three changes driven by this history bring it to <span data-v="SUM.2045.p_oversupply" data-f="pct"></span>:</p>
-      <ul>
-        <li>recent imaging growth per person rises from 0.6% to 1.2% a year, between v1.5's claims-based estimate and the 1.8% the history implies, with a wider
-          range, because wider ranges predicted past years better;</li>
-        <li>today's shortage is slightly milder, as reconstructed;</li>
-        <li>the market adjustment is added.</li>
-      </ul>
-      <p>Removing the market adjustment while keeping the other two gives <span data-v="F.robust.structures.no_adjustment.2045.p_over" data-f="pct"></span> (the "no market
-        adjustment" row under <a href="#uncertainty">How sure?</a>). That split is approximate, because the first two were themselves estimated with the adjustment on.
-        So most of the drop from 42% comes from the market absorbing surpluses, the part of the adjustment history supports least.</p>
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================== HOW SURE -->
-<section class="block" id="uncertainty">
-  <div class="wrap">
-    <h2>How sure?</h2>
-    <p class="lede">The real uncertainty is in our assumptions and model design, so the table re-runs the forecast under other defensible choices.</p>
-    <div class="tablewrap"><table id="robustTable"></table></div>
-    <div class="narrow" style="margin:0">
-      <p><b>What holds and what doesn't.</b> The direction holds in every row: oversupply risk is lower in 2035 than later and comes mostly from transformative
-        AI. The exact numbers do not: the 2045 figure ranges from <span data-v="F.robust.band.2045.lo" data-f="pct"></span> to <span data-v="F.robust.band.2045.hi" data-f="pct"></span>, mostly because of
-        assumptions about AI speed, imaging growth and the market adjustment. These ranges cover a chosen set of alternatives, not every plausible future.</p>
-      <p id="ai-share"><b>How much of the risk is AI?</b> Nearly all of it; about <span data-v="F.tai_share_2045" data-f="pct"></span> of the 2045 risk is in the
-        transformative-AI regime. With no further radiology AI, today's shortage would persist (a meaningful shortage in
-        <span data-v="F.robust.structures.no_ai.2045.p_short10" data-f="pct"></span> of futures in 2045) and oversupply would be rare
-        (<span data-v="F.robust.structures.no_ai.2045.p_over" data-f="pct"></span> in 2045, <span data-v="F.robust.structures.no_ai.2055.p_over" data-f="pct"></span> in 2055). Two ways to slice
-        the same risk. By AI speed: most of it is in the transformative regime. By AI type: until about 2040 nearly all of it comes from assistive tools, which
-        need no new FDA approval; in the transformative regime they alone can cause a surplus. AI-first reading adds the rest from the 2040s.</p>
-      <p><b>The starting point is reconstructed, not measured.</b> Today's balance (≈<span data-v="F.series.R.p50.0" data-f="x2"></span>) combines market signals with the
-        <a href="#history">history reconstruction</a>. With little or no shortage today, the 2045 oversupply chance would be
-        <span data-v="F.robust.structures.no_shortage_today.2045.p_over" data-f="pct"></span> (<a href="#robust-no_shortage_today">row above</a>).</p>
-    </div>
-    <div class="narrow" style="margin:0">
-      <p id="backtest"><b>Backtest on other jobs.</b> Run from 2016 for software developers, interpreters and translators, and medical transcriptionists, a simplified version of this method put every 2025 outcome inside its ranges, but a simple
-        average of the official Bureau of Labor Statistics projection and the past trend was more accurate: our AI adjustment over-predicted job losses in medical
-        transcription.<sup class="cite" data-ref="bls_ooh_2008_mt,bls_ooh_2018_mt,bls_ooh_2026_mt,frey_osborne_2013"></sup> (<a href="report.html#sec-backtest">details</a>;
-        <a href="report.html#sec-approaches">why a structured model</a>)</p>
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================== SIGNPOSTS -->
-<section class="block" id="signposts">
-  <div class="wrap">
-    <h2>What would change the forecast</h2>
-    <p class="lede">If we observe X, how likely is meaningful oversupply? Some signals arrive within a few years, others later. Each row shows the chance
-      of meaningful oversupply in the futures where that signal occurs; the small figure is how often the signal occurs.</p>
-    <div class="tablewrap"><table id="signpostTable"></table></div>
-    <p class="sans small ink2" id="levers"><b>These are signals, not levers.</b> Early payment for AI-first reads mostly tells you that AI is moving fast,
-      and fast AI is what raises the risk; on its own, faster regulation changes the 2045 figure much less (report §8.1).</p>
-    <h3 id="predictions">Checkable predictions</h3>
-    <p class="sans small ink2">Archived with this release (October 2026), with how each will be checked, so the forecast can be scored later.</p>
-    <div class="tablewrap"><table id="predictionTable"></table></div>
-  </div>
-</section>
-
-<!-- =========================================================== EXPLORER -->
-<section class="block" id="explore">
-  <div class="wrap">
-    <h2>Explore the simulated futures</h2>
-    <p class="lede">Filter a random sample of 1,500 of the <span data-v="F.n_sims" data-f="int"></span> futures by what you believe, or re-weight the
-      <a href="#term-regimes">AI regimes</a>. Everything updates instantly; numbers can differ from the rest of the page by a few points because of sampling.</p>
-    <div class="explorer">
-      <div class="filters card" id="filters">
-        <fieldset><legend>AI-progress regime</legend><div class="chips" data-filter="regime"><button data-v="any" aria-pressed="true">Any</button><button data-v="0">Stall</button><button data-v="1">Trend</button><button data-v="2">Fast</button><button data-v="3">Transformative</button></div></fieldset>
-        <fieldset><legend>Regulation, liability &amp; payment</legend><div class="chips" data-filter="reg_lag"><button data-v="any" aria-pressed="true">Any</button><button data-v="lo">Fast-track</button><button data-v="mid">Typical</button><button data-v="hi">Slow</button></div><div class="hint">Fastest, middle and slowest third of futures by time from capability to payment for AI-first radiograph reads</div></fieldset>
-        <fieldset><legend>Imaging growth per person</legend><div class="chips" data-filter="util_g0"><button data-v="any" aria-pressed="true">Any</button><button data-v="lo">Low</button><button data-v="mid">Mid</button><button data-v="hi">High</button></div></fieldset>
-        <fieldset><legend>New AI-enabled imaging uses</legend><div class="chips" data-filter="new_max"><button data-v="any" aria-pressed="true">Any</button><button data-v="lo">Few</button><button data-v="mid">Some</button><button data-v="hi">Many</button></div><div class="hint">Many new uses mostly occur in fast-AI futures (see <a href="#levers">signals, not levers</a>)</div></fieldset>
-        <fieldset><legend>Residency position growth</legend><div class="chips" data-filter="slot_g"><button data-v="any" aria-pressed="true">Any</button><button data-v="lo">Flat</button><button data-v="mid">Moderate</button><button data-v="hi">Fast</button></div><div class="hint">All filters except the regime split futures into thirds</div></fieldset>
-        <fieldset><legend>Your regime weights</legend><div id="weights"></div><div class="hint">Defaults are the share of futures in each regime (<span data-v="F.regimes.weights.0" data-f="pct"></span> / <span data-v="F.regimes.weights.1" data-f="pct"></span> /
-          <span data-v="F.regimes.weights.2" data-f="pct"></span> / <span data-v="F.regimes.weights.3" data-f="pct"></span>). Used when regime = Any.</div><button class="iconbtn" id="resetW" type="button" style="margin-top:8px">Reset weights</button></fieldset>
+    </section>
+    <section class="finding" id="ai"><span class="anchor" id="regulation"></span>
+      <h3 class="f-l">AI time savings</h3>
+      <div class="f-b">
+        <p class="f-h">AI saves time long before it may read alone</p>
+        <div class="f-g"><div class="f-c"><div id="tierChart"></div></div>
+        <div class="f-t"><p>Drafting and triage tools assist a radiologist, so they arrive first: a median <span data-v="X.time_saved.2035.p50" data-f="pct"></span> of radiologist time by 2035 and
+          <span data-v="X.time_saved.2045.p50" data-f="pct"></span> by 2045.<a class="mlink" href="#m-ai" aria-label="How we model AI time savings"><i data-icon="sigma"></i></a> An AI-first read must clear every step above, exam class by exam class. None is FDA-authorized
+          in radiology today<sup class="cite" data-ref="fda_ai_2026"></sup>.<a class="mlink" href="#m-pipeline" aria-label="How we model regulation and adoption"><i data-icon="sigma"></i></a></p>
+        <p>Payment alone does not bring fast uptake. Retinal screening AI has had its own billing code since 2021; traditional Medicare paid for <span data-v="CL.paid_ai.retina.2025" data-f="int"></span> such reads in 2025<sup class="cite" data-ref="cms_psps"></sup>.</p></div></div>
       </div>
-      <div>
-        <div class="matchcount" id="matchCount"></div>
-        <div class="mini-tiles" id="exTiles"></div>
-        <div class="chart-card" style="margin-top:8px"><div class="title">Demand and supply in the matching futures</div><div class="subtitle">Median, 80% range, and 24 individual futures (thin lines)</div><div id="exChart" class="chart"></div></div>
-        <div class="chart-card"><div class="title">Supply ÷ demand in the matching futures</div><div id="exRatio" class="chart"></div></div>
+    </section>
+    <section class="finding" id="net"><span class="anchor" id="jevons"></span>
+      <h3 class="f-l">Net demand</h3>
+      <div class="f-b">
+        <p class="f-h">Growth and new work roughly cancel what AI saves</p>
+        <div class="f-g"><div class="f-c"><div class="ctlrow"><div class="seg" id="stepYear" aria-label="Year"><button type="button" role="radio" aria-checked="false" data-value="2035">2035</button><button type="button" role="radio" aria-checked="true" data-value="2045">2045</button><button type="button" role="radio" aria-checked="false" data-value="2055">2055</button></div><div class="seg" id="stepScope" aria-label="Futures"><button type="button" role="radio" aria-checked="true" data-value="all">All futures</button><button type="button" role="radio" aria-checked="false" data-value="no_tai">Without transformative AI</button></div></div><div id="stepChart"></div></div>
+        <div class="f-t"><p>New work comes from faster turnaround, added follow-up and new uses of old scans.<a class="mlink" href="#m-jevons" aria-label="How we model induced work"><i data-icon="sigma"></i></a> It rarely exceeds the time saved: AI leaves
+          radiologists busier overall, a <a href="#term-jevons">Jevons paradox</a>, in <span data-v="JEV.2045.p_jevons" data-f="pct"></span> of futures in 2045.</p>
+        <p>These bars are averages. A few futures with very large savings pull them past the medians quoted above.</p></div></div>
       </div>
-    </div>
+    </section>
+    <section class="finding" id="history"><span class="anchor" id="market"></span>
+      <h3 class="f-l">Job market</h3>
+      <div class="f-b">
+        <p class="f-h">The market has corrected itself before</p>
+        <div class="f-g"><div class="f-c"><div id="historyChart" class="chart"></div></div>
+        <div class="f-t"><p>Shortage around 2000, surplus around 2012, shortage again now. Pay, hiring and who reads all shifted until each eased.<a class="mlink" href="#m-market" aria-label="How we model the market adjustment"><i data-icon="sigma"></i></a>
+          Medicare claims show reads moving between specialties in the expected direction, but by about half or less of what our fit implies.</p>
+        <p>With the market refitted to those claims, the 2045 surplus chance is <span data-v="F.robust.structures.claims_market.2045.p_over" data-f="pct"></span>. If surplus work never came back
+          to radiologists, it would be <span data-v="F.robust.structures.shortage_only.2045.p_over" data-f="pct"></span>.</p></div></div>
+      </div>
+    </section>
+    <section class="finding" id="pay">
+      <h3 class="f-l">Pay and fees</h3>
+      <div class="f-b">
+        <p class="f-h">Who keeps the time AI saves decides your workload</p>
+        <div class="f-g"><div class="f-c"><div id="feeChart"></div></div>
+        <div class="f-t"><p>Medicare already cuts work RVUs for assumed efficiency<sup class="cite" data-ref="cms_pfs_2026,sir_pfs_2027"></sup>. Separately, as the shortage eases, radiologist pay relative to other physicians
+          most likely drifts down, by a median <span data-v="F.pay45_change" data-f="pct"></span> by 2045, with a wide range.<a class="mlink" href="#m-pay" aria-label="How we model pay"><i data-icon="sigma"></i></a></p></div></div>
+      </div>
+    </section>
+    <section class="finding" id="job">
+      <h3 class="f-l">The job itself</h3>
+      <div class="f-b">
+        <p class="f-h">Less drafting, more checking and consulting</p>
+        <div class="f-g"><div class="f-c"><div id="compChart" class="chart"></div></div>
+        <div class="f-t"><p>Interpretation stays the largest task, falling from <span data-v="F.composition.interp.0" data-f="pct"></span> to <span data-v="F.composition.interp.19" data-f="pct"></span> of working time by 2045. Procedures and
+          consultation save the least time, so their share grows.</p></div></div>
+      </div>
+    </section>
+</section>
+
+<section class="wrap rr" id="uncertainty"><span class="anchor" id="learned"></span><span class="anchor" id="forecast"></span>
+  <h2>How sure</h2>
+  <div>
+    <p class="f-h">Trust the direction more than the digits</p>
+    <div class="seg" id="robYear" aria-label="Year"><button type="button" role="radio" aria-checked="false" data-value="2035">2035</button><button type="button" role="radio" aria-checked="true" data-value="2045">2045</button><button type="button" role="radio" aria-checked="false" data-value="2055">2055</button></div>
+    <div id="robChart"></div>
+    <p>Each square is the forecast redone under another defensible assumption or model design.<a class="mlink" href="#m-uncertainty" aria-label="How we model uncertainty"><i data-icon="sigma"></i></a> Three things move it most:</p>
+    <ul class="movers">
+      <li><b>AI progress.</b> The weights rest on one expert panel<sup class="cite" data-ref="leap_2026"></sup>.</li>
+      <li><b>Whether surplus work returns.</b> The evidence is one recovery, 2013 to 2018, and claims from Medicare alone.</li>
+      <li><b>Imaging growth.</b> The past is now measured. The future is still a judgment.</li>
+    </ul>
+    <p>Tested on its own past, the model beat simple accounting but not the plain guess that the market stays balanced.<a class="mlink" href="#m-validation" aria-label="How we model validation"><i data-icon="sigma"></i></a> That guess says nothing about AI,
+      which is why we model it. It is a national average: local and subspecialty markets will differ.</p>
   </div>
 </section>
 
-<!-- =========================================================== FORECAST (reference) -->
-<section class="block" id="forecast">
-  <div class="wrap">
-    <h2>All the numbers</h2>
-    <p class="lede">The full forecast for reference.</p>
-    <div class="chart-card">
-      <div class="title">Radiologist FTE demand and supply</div>
-      <div class="subtitle">Both indexed so 2026 demand = 1. Median line with 50% and 80% ranges; dashed line, demand with no further radiology AI. Hover for values.</div>
-      <div id="mainChart" class="chart"></div>
-    </div>
-    <div class="two">
-      <div class="chart-card"><div class="title">Supply ÷ demand</div><div class="subtitle">Below 1 = shortage; above 1.10 = <a href="#term-oversupply">meaningful oversupply</a></div><div id="ratioChart" class="chart"></div></div>
-      <div class="chart-card"><div class="title">Chance of oversupply or falling demand, by year</div><div class="subtitle">Share of the simulated futures</div><div id="probChart" class="chart"></div></div>
-    </div>
-    <div class="tablewrap"><table id="headlineTable"></table></div>
-    <p class="sans small muted">Median (10th–90th percentile). Demand and supply are indexed so 2026 demand = 1. The median of supply ÷ demand is not exactly median supply
-      divided by median demand, because the two move together across futures.</p>
+<section class="wrap rr" id="signposts">
+  <h2>Follow-up</h2>
+  <div>
+    <p class="f-h">What should change your mind</p>
+    <div id="signChart"></div>
+    <details class="fold"><summary>Dated predictions we will be scored on</summary>
+      <div class="tablewrap"><table id="predictionTable"></table></div>
+      <p class="small muted">Archived with release <span data-v="X.predictions_release" data-f="str"></span> and never edited.</p></details>
   </div>
 </section>
 
-<!-- =========================================================== METHODS -->
-<section class="block" id="methods">
-  <div class="wrap">
-    <h2>How the model works</h2>
-    <p class="lede">Five pieces are modeled separately and then linked, with a market adjustment that closes part of any gap between supply and demand. Each arrow carries uncertain inputs drawn from probability distributions, and the
-      pieces are correlated: faster AI raises time savings <i>and</i> creates new imaging uses <i>and</i> speeds up scanners. Click a box for details.</p>
-    <div class="model-grid" id="model">
-      <div class="card diagram" id="diagram"></div>
-      <div class="card detail" id="diagramDetail"></div>
+<section class="wrap rr" id="methods">
+  <h2>Technique</h2>
+  <div>
+    <p class="f-h">Seven linked parts, each open to inspection</p>
+    <div class="flow" id="flow">
+      <div class="fg fg-d"><h4>Work to be done</h4><a class="mlink node" href="#m-baseline"><b>Imaging growth</b><span>population, aging, use</span></a><a class="mlink node" href="#m-ai"><b>AI time savings</b><span>task by task</span></a><a class="mlink node" href="#m-jevons"><b>New work from AI</b><span>follow-up, new uses</span></a><a class="mlink node" href="#m-pipeline"><b>Clearance and uptake</b><span>when AI may read first</span></a></div>
+      <div class="fg"><h4>Radiologists</h4><a class="mlink node" href="#m-supply"><b>Supply</b><span>residency, hours, retirement</span></a></div>
+      <div class="fg"><h4>What the balance moves</h4><a class="mlink node" href="#m-market"><b>Market adjustment</b><span>who reads, how much</span></a><a class="mlink node" href="#m-pay"><b>Pay</b><span>relative to other physicians</span></a></div>
     </div>
+    <h3>Prior reports</h3>
+    <dl class="prior">
+      <div><dt>2016, Hinton</dt><dd>Stop training radiologists.<sup class="cite" data-ref="hinton_2016"></sup> In 2026 programs filled 98% of a record 1,241 positions.<sup class="cite" data-ref="nrmp_2026"></sup></dd></div>
+      <div><dt>2025 to 2026, Neiman Institute</dt><dd>With technology held fixed, the shortage stays about as it is to 2055.<sup class="cite" data-ref="rula_2026,christensen_supply"></sup> Given the same assumptions, our model says so too.</dd></div>
+      <div><dt>2025, Langlotz</dt><dd>AI could cut radiologist hours by a third within five years if every foreseeable tool were adopted.<sup class="cite" data-ref="langlotz_2025"></sup>
+        We expect adoption to take longer: a median <span data-v="X.time_saved.2035.p50" data-f="pct"></span> by 2035.</dd></div>
+    </dl>
+    <p class="acts"><a class="btn" href="report.html"><i data-icon="book"></i>Full report</a><a class="btn" href="https://github.com/ethanuser/radiology"><i data-icon="external"></i>Code and data</a></p>
+    <details class="fold" id="refsBox"><summary>Sources cited here</summary><ol class="refs" id="refList"></ol></details>
   </div>
-  <div class="wrap narrow" style="margin-top:28px">
-    <h3 style="margin-top:0">Methods in brief</h3>
-    <p>The "§" links above point here. The <a href="report.html">full report</a> has every equation, table and source. We simulated
-      <span data-v="F.n_drawn" data-f="int"></span> futures and kept the <span data-v="F.n_sims" data-f="int"></span> not already contradicted by events (such as an FDA-authorized
-      autonomous radiology read before now); with that many, simulation noise is under half a point.</p>
-    <h3 id="m-baseline">Baseline demand</h3>
-    <p>Radiologist work grows with demographics (+0.52%/yr, from projections<sup class="cite" data-ref="christensen_util"></sup> adjusted for lower immigration<sup class="cite" data-ref="cbo_2026"></sup>),
-      imaging per person (starting near <span data-v="F.util.q50" data-f="x1"></span>%/yr and slowing, combining recent claims-based trends<sup class="cite" data-ref="christensen_util,rosenkrantz_2025"></sup>
-      with the <a href="#history">history reconstruction</a>) and work per exam (0.4%/yr, slowing<sup class="cite" data-ref="mcdonald_2015"></sup>),
-      minus up to 15% displaced by blood tests and other alternatives. Today's shortage (median <span data-v="F.series.R.p50.0" data-f="x2"></span>, 80% range
-      <span data-v="F.ratio0.q10" data-f="x2"></span>–<span data-v="F.ratio0.q90" data-f="x2"></span>) combines workforce projections and market signals<sup class="cite" data-ref="rula_2026,zamani_2026,parikh_2026"></sup>
-      with the history reconstruction.
-      <a href="report.html#sec-baseline">Report §4.1</a></p>
-    <h3 id="m-ai">AI time savings</h3>
+</section>
+
+<div id="peeks" hidden>
+  <div data-peek="term-oversupply"><h4>Surplus and shortage</h4>
+    <p>\(R\) is supply divided by demand, in <b>FTEs</b> (one radiologist at today's average hours). A surplus is \(R &gt; 1.10\): at least 10% more radiologists than the work needs. Shortage is \(R &lt; 0.90\). It is a convention for a clearly
+      noticeable imbalance, a pressure indicator rather than an unemployment rate.</p>
+    <p>For scale, the 2012–13 market, when new graduates struggled to find jobs,<sup class="cite" data-ref="bluth_2014,pfeifer_2017"></sup>
+      was about <span data-v="LAB.r_2012" data-f="x2"></span>, so this surplus is about twice that surplus.</p></div>
+  <div data-peek="term-ai"><h4>AI-assisted and AI-first reading</h4>
+    <p><b>AI-assisted</b>: the radiologist reads; AI drafts, measures and flags.</p>
+    <p><b>AI-first</b>: AI reads and reports first; a radiologist audits, signs or handles escalations, still about a fifth of the usual time on average.</p>
+    <p><b>AI time saved</b> combines both. Saving a share \(s\) of the time multiplies work per hour by \(\tfrac{1}{1-s}\): saving a third gives \(1.5\times\).</p></div>
+  <div data-peek="term-regimes"><h4>AI-progress regimes</h4>
+    <p>How fast general AI improves is the largest unknown, so each future falls into one of four regimes:</p>
+    <ul class="regimes">
+      <li><b>Stall</b> <span data-v="F.regimes.weights.0" data-f="pct"></span>: radiology AI takes 1.6 to 3 times as long as under Trend</li>
+      <li><b>Trend</b> <span data-v="F.regimes.weights.1" data-f="pct"></span>: today's pace</li>
+      <li><b>Fast</b> <span data-v="F.regimes.weights.2" data-f="pct"></span>: about twice as fast</li>
+      <li><b>Transformative AI</b> <span data-v="F.regimes.weights.3" data-f="pct"></span>: AI eventually does nearly all of a radiologist's cognitive work</li>
+    </ul>
+    <p>Weights come from a standing panel of AI experts and superforecasters (2026), after removing futures already contradicted by events. Set your own view in <a href="#read">Your read</a>.</p></div>
+  <div data-peek="term-ranges"><h4>Medians, ranges and chances</h4>
+    <p>Every number comes from the <span data-v="F.n_sims" data-f="int"></span> of <span data-v="F.n_drawn" data-f="int"></span> simulated futures not already
+      contradicted by events. The <b>median</b> is the middle value; the <b>80% range</b> runs from the 10th to the 90th percentile.
+      A <b>chance</b> such as \(P(R &gt; 1.10)\) is the share of futures in which it happens in that year.</p></div>
+  <div data-peek="term-jevons"><h4>Jevons paradox</h4>
+    <p>Making something more efficient can raise total use of it, as with coal in 19th-century Britain.<sup class="cite" data-ref="jevons_1865"></sup>
+      For radiology it would mean \(\text{new work} &gt; \text{time saved}\), so AI leaves radiologists busier.</p></div>
+  <div data-peek="term-stagetable"><h4>Reading this table</h4>
+    <p>Start years assume a 1-year fellowship (most U.S. radiologists do one): subtract a year without it, and add one for each gap or research year. Each cell shows <b>stall, trend and fast AI only / all futures</b>.</p>
+    <p>Each column is the chance in that one year, except the last, which counts futures with at least one such year between your start and 2066;
+      there the surplus usually lasts decades, because most of those futures are transformative-AI ones.</p>
+    <p>The chance is near zero for anyone starting before about 2030, because the model starts from a shortage. Later figures can be several times higher
+      or lower under other defensible assumptions (<a href="#uncertainty">How sure?</a>).</p></div>
+
+  <div data-peek="m-baseline" data-report="sec-baseline"><h4>Baseline demand</h4>
+    <p>Radiologist work grows with demographics (0.52% a year, from projections<sup class="cite" data-ref="christensen_util"></sup> adjusted for lower immigration<sup class="cite" data-ref="cbo_2026"></sup>),
+      imaging per person (starting near <span data-v="F.util.q50" data-f="x1"></span>% a year and slowing<sup class="cite" data-ref="christensen_util,rosenkrantz_2025"></sup>)
+      and work per exam (0.4% a year, slowing<sup class="cite" data-ref="mcdonald_2015"></sup>), minus up to 15% displaced by blood tests and other alternatives.</p>
+    <p>Check: Medicare claims show <span data-v="CL.growth.medicare" data-f="x1"></span>% a year per older patient since 2013. Household survey data show slower growth under 65, so all ages
+      together come to about <span data-v="CL.growth.all_ages.0" data-f="x1"></span>%.<sup class="cite" data-ref="cms_psps,meps"></sup></p>
+    <p>Today's shortage (median <span data-v="F.series.R.p50.0" data-f="x2"></span>) comes from the <a href="#history">fitted market history</a>, which for
+      recent years rests mainly on measured pay.<sup class="cite" data-ref="doximity_2026,rula_2026,parikh_2026"></sup></p></div>
+  <div data-peek="m-ai" data-report="sec-ai"><h4>AI time savings</h4>
     <p>Radiologist time is split into five tasks: interpretation 42%, drafting and measurement 18%, consultation 13%, administration 15%, procedures
-      12%.<sup class="cite" data-ref="langlotz_2025,dhanoa_2013"></sup> Each has an uncertain maximum AI time saving, a capability curve and an adoption curve.
-      Maximums are anchored on measured effects: 15.5% faster documentation in live use,<sup class="cite" data-ref="huang_2025"></sup> 42% faster reading in a
+      12%.<sup class="cite" data-ref="langlotz_2025,dhanoa_2013"></sup> Each has an uncertain maximum AI time saving, a capability curve and an adoption curve:</p>
+    <div class="formula">\[ \text{time saved} = \sum_{\text{tasks}} \text{share} \times \text{maximum} \times \text{capability} \times \text{adoption} \]</div>
+    <p>Maximums are anchored on measured effects: 15.5% faster documentation in live use,<sup class="cite" data-ref="huang_2025"></sup> 42% faster reading in a
       reader study,<sup class="cite" data-ref="hong_2025"></sup> and no significant pooled saving in real-world deployments.<sup class="cite" data-ref="wenderott_2024,liu_2026"></sup>
-      AI also adds oversight work.<sup class="cite" data-ref="humlum_2025"></sup> Adoption speeds up while there is a shortage. <a href="report.html#sec-ai">Report §4.2</a></p>
-    <h3 id="m-pipeline">Regulation and adoption</h3>
-    <p>Each of the four <a href="#tiers-detail">tiers</a> must pass validation, FDA authorization, and liability and payment acceptance before AI-first reading
-      can begin, and an AI-first study still needs about a fifth of the radiologist's time for audit and sign-off (far less in the transformative-AI regime).
-      Lags are anchored on MASAI (~5 years),<sup class="cite" data-ref="gommers_2026"></sup> the scarcity of clinical validation,<sup class="cite" data-ref="chouffani_2024"></sup>
-      autonomous retinal AI (3 years from FDA to payment),<sup class="cite" data-ref="abramoff_2018"></sup> liability research,<sup class="cite" data-ref="mello_2024,bernstein_2025"></sup>
-      and the spread of computer-aided detection and electronic health records.<sup class="cite" data-ref="lehman_2015,adler_milstein_2017"></sup>
-      Tier sizes come from autonomous-AI studies.<sup class="cite" data-ref="plesner_2023,plesner_2024,lauritzen_2024"></sup> <a href="report.html#sec-pipeline">Report §4.3</a></p>
-    <h3 id="m-jevons">Jevons accounting</h3>
-    <p>New work created by AI = cheaper reads (price elasticity ≈ −0.2<sup class="cite" data-ref="manning_1987,aron_dine_2013"></sup> × fee share ≈ 20%<sup class="cite" data-ref="pc_share"></sup>)
-      + faster turnaround + scanner throughput + new uses + follow-up of AI-found findings + new radiologist tasks − AI utilization management − reads shifting
-      to other doctors, capped by scanner capacity. Time saved = baseline work × share of time AI saves. A Jevons paradox means new work exceeds time saved.
-      <a href="report.html#sec-jevons">Report §4.4</a></p>
-    <h3 id="m-supply">Supply</h3>
-    <p>A cohort model tracks radiologists by years in practice (mean career ≈ 35 years; measured attrition 2.0–2.5%/yr in 2019–2022<sup class="cite" data-ref="rula_2026"></sup>), calibrated so that flat residency positions
-      reproduce the Neiman Institute's +25.7% by 2055.<sup class="cite" data-ref="christensen_supply"></sup> Positions (1,241 in 2026<sup class="cite" data-ref="nrmp_2026"></sup>) grow
-      about <span data-v="F.slot.q50" data-f="x1"></span>%/yr, a little below the 2010–2025 pace,<sup class="cite" data-ref="malhotra_2026"></sup> and react to the market with a lag.
-      New residents enter practice ~6 years after matching. <a href="report.html#sec-supply">Report §4.5</a></p>
-    <h3 id="m-market">Market adjustment</h3>
-    <p>Each year about <span data-v="F.adj_speed.q50" data-f="pct"></span> of the remaining gap between supply and demand closes (80% range
-      <span data-v="F.adj_speed.q10" data-f="pct"></span>–<span data-v="F.adj_speed.q90" data-f="pct"></span>) as work shifts between radiologists and other doctors and labor-saving tools
-      spread faster or slower, up to a limit of about <span data-v="F.adj_max.q50" data-f="pct"></span> of demand (<span data-v="F.adj_max.q10" data-f="pct"></span>–<span data-v="F.adj_max.q90" data-f="pct"></span>).
-      History bounds both only from below (fitted on 1995–2013, checked on 2015–2025); the upper ends are judgments
-      (<a href="#history">history test</a>).<sup class="cite" data-ref="sunshine_2007,levin_2011,bhargavan_2009"></sup> Beyond the limit, a gap persists until residency
-      positions respond. <a href="report.html#sec-market">Report §4.7</a></p>
-    <h3 id="m-pay">Pay readout</h3>
-    <p>Radiologist pay relative to other physicians changes each year in proportion to the imbalance (β ≈ <span data-v="LAB.beta.0" data-f="x2"></span>–<span data-v="LAB.beta.1" data-f="x2"></span>
-      per unit of log supply ÷ demand; fitted to 2001–2014 and refitted on all years; it matches 2022–2025 only after we recoded the earlier pay data). Each
-      year it also closes 5–20% of its gap to a normal level between today's and about 15% below it, before the recent shortage premium (both judgments).
-      Imbalances beyond ±5% are treated as ±5%, since the fit saw only small ones. It does not feed back
-      into supply or demand. <a href="report.html#sec-margins">Report §9.2</a></p>
-    <h3 id="m-uncertainty">Uncertainty and regimes</h3>
+      AI also adds oversight work.<sup class="cite" data-ref="humlum_2025"></sup></p></div>
+  <div data-peek="m-pipeline" data-report="sec-pipeline"><h4>Regulation and adoption</h4>
+    <p>Each of four tiers of exams must pass validation, FDA authorization, and liability and payment acceptance before AI-first reading
+      can begin; an AI-first study still needs about a fifth of the radiologist's time.</p>
+    <p>Lags are anchored on MASAI (about 5 years),<sup class="cite" data-ref="gommers_2026"></sup> the scarcity of clinical validation,<sup class="cite" data-ref="chouffani_2024"></sup>
+      autonomous retinal AI (3 years from FDA to payment),<sup class="cite" data-ref="abramoff_2018"></sup> liability research<sup class="cite" data-ref="mello_2024,bernstein_2025"></sup>
+      and the spread of computer-aided detection and electronic health records.<sup class="cite" data-ref="lehman_2015,adler_milstein_2017"></sup></p></div>
+  <div data-peek="m-jevons" data-report="sec-jevons"><h4>Induced work (Jevons accounting)</h4>
+    <p>Cheaper reads add few exams, because demand barely responds to price (elasticity \(\varepsilon \approx -0.2\)) and the read is a small share \(s\) of an exam's price:</p>
+    <div class="formula">\[ \text{extra exams} \approx |\varepsilon| \times s \times \text{cost cut} = 0.2 \times 0.2 \times 50\% = 2\% \]</div>
+    <p>The model adds faster turnaround, scanner throughput, new uses, follow-up of AI-found findings and new radiologist tasks, minus utilization management and reads
+      shifting to other doctors, capped by scanner capacity.<sup class="cite" data-ref="manning_1987,aron_dine_2013,pc_share"></sup>
+      A Jevons paradox means \(\text{new work} &gt; \text{time saved}\).</p></div>
+  <div data-peek="m-supply" data-report="sec-supply"><h4>Supply</h4>
+    <p>A cohort model tracks radiologists by years in practice (careers average about 35 years; attrition 2.0–2.5% a year in 2019–2022<sup class="cite" data-ref="rula_2026"></sup>),
+      calibrated so that flat residency positions reproduce the Neiman Institute's +25.7% by 2055.<sup class="cite" data-ref="christensen_supply"></sup></p>
+    <p>Positions (1,241 in 2026<sup class="cite" data-ref="nrmp_2026"></sup>) grow about <span data-v="F.slot.q50" data-f="x1"></span>% a year<sup class="cite" data-ref="malhotra_2026"></sup>
+      and react to the market with a lag. New residents enter practice about 6 years after matching.</p></div>
+  <div data-peek="m-market" data-report="sec-market"><h4>Market adjustment</h4>
+    <p>In a shortage, other doctors read more of their own imaging and radiologists work faster; in a surplus, radiologists win back that imaging,
+      take on new services and work at a less hurried pace. Each year a share \(k\) of the remaining gap \(g\) closes, up to a limit:</p>
+    <div class="formula">\[ g_{t+1} = (1-k)\, g_t \]</div>
+    <p>\(k\) is about <span data-v="F.adj_speed.q50" data-f="pct"></span> (80% range <span data-v="F.adj_speed.q10" data-f="pct"></span>–<span data-v="F.adj_speed.q90" data-f="pct"></span>).
+      The limit is about <span data-v="F.adj_up.q50" data-f="pct"></span> more work for radiologists in a surplus and <span data-v="F.adj_down.q50" data-f="pct"></span> less
+      in a shortage, counted from 1995 and fitted with \(k\) to 33 measurements (<a href="#history">history test</a>). The surplus limit is capped at the imaging
+      other doctors read.<sup class="cite" data-ref="sunshine_2007,levin_2011,maitino_2003"></sup> Beyond it, a gap persists until residency positions respond.</p>
+    <p>Check: in Medicare claims<sup class="cite" data-ref="cms_psps"></sup> reads moved in the direction this predicts, but only about half as much or less. Hours, pace and hiring can absorb the rest, but claims cannot show them.</p></div>
+  <div data-peek="m-pay" data-report="sec-margins"><h4>Pay</h4>
+    <p>Radiologist pay relative to other physicians changes each year in proportion to the imbalance:</p>
+    <div class="formula">\[ \Delta \ln(\text{pay}) = -\beta \ln R \]</div>
+    <p>with \(\beta\) drawn from a lognormal distribution matching the 1995–2025 market fit (80% range <span data-v="LAB.beta.0" data-f="x2"></span>–<span data-v="LAB.beta.1" data-f="x2"></span>, median <span data-v="LAB.beta_p50" data-f="x2"></span>), estimated jointly from six single years of pay data. Each year pay also closes 5–20% of its gap to a normal level (a judgment).
+      Imbalances beyond \(\pm 5\%\) count as \(\pm 5\%\), since the fit saw only small ones. Pay does not feed back into supply or demand.</p></div>
+  <div data-peek="m-uncertainty" data-report="sec-uncertainty"><h4>Uncertainty and regimes</h4>
     <p><span data-v="F.n_params" data-f="int"></span> uncertain inputs are drawn from explicit distributions and correlated through three shared factors: AI progress,
-      regulatory friction and appetite for imaging. The AI factor picks one of the four <a href="#term-regimes">regimes</a>. Each input is graded anchored or
-      subjective (<a href="#assumptions">see all</a>). <a href="report.html#sec-uncertainty">Report §4.6</a></p>
-    <h3 id="m-validation">Validation</h3>
-    <p>The supply model reproduces published projections, unit tests check the accounting identities, the model is tested against <a href="#history">radiology's
-      job market since 1995</a> with a time split between fitting and held-out years, and a <a href="#backtest">2016→2025 backtest</a> of three other jobs compares a
-      simplified version of the method with official projections and trends. <a href="report.html#sec-validation">Report §6</a></p>
-    <h3 id="m-sensitivity">Sensitivity analysis</h3>
-    <p>Alternative assumptions and model designs (the table under <a href="#uncertainty">How sure?</a>) and, in the report, a tornado chart that pins groups
-      of inputs at their 10th and 90th percentiles, variance shares and evidence-class attribution. <a href="report.html#sec-sensitivity">Report §8</a></p>
-  </div>
-</section>
-
-<!-- =========================================================== ASSUMPTIONS -->
-<section class="block" id="assumptions">
-  <div class="wrap">
-    <h2>Every assumption, graded</h2>
-    <p class="lede">Each input, its distribution and percentiles, and where it comes from. <span class="grade A">A</span> anchored on data plus judgment,
-      <span class="grade S">S</span> subjective. Be most skeptical of the S rows: they account for most of the uncertainty.</p>
-    <div class="controls">
-      <div class="seg" role="group" aria-label="Filter by evidence" id="gradeFilter"><button data-g="all" aria-pressed="true">All</button><button data-g="A">Anchored</button><button data-g="S">Subjective</button></div>
-      <select id="groupFilter" aria-label="Filter by component"><option value="all">All components</option></select>
-      <input type="search" id="paramSearch" placeholder="Search parameters" aria-label="Search parameters">
-    </div>
-    <div class="tablewrap" style="max-height:640px"><table id="paramTable"></table></div>
-  </div>
-</section>
-
-<!-- =========================================================== REFERENCES -->
-<section class="block" id="sources">
-  <div class="wrap narrow">
-    <h2>References</h2>
-    <p class="sans small ink2">AMA style, numbered in order of first appearance. Hover or tap a citation number in the text to see what the source supports
-      and open it at the passage. "↩" links return to each place a source is cited.</p>
-    <ol class="refs" id="refList"></ol>
-  </div>
-</section>
+      regulatory friction and appetite for imaging. The AI factor picks one of four <a href="#term-regimes">regimes</a>. Each input is graded anchored or subjective.</p></div>
+  <div data-peek="m-validation" data-report="sec-validation"><h4>Validation</h4>
+    <p>The supply model reproduces published projections, unit tests check the accounting, the model is refit at four past dates against
+      <a href="#history">radiology's job market since 1995</a>, and a 2016 to 2025 backtest on three other jobs compares a
+      simplified version of the method with official projections and trends.</p></div>
+</div>
 </main>
 
 <footer><div class="wrap">
-  <p>Radiology 2066 · A probabilistic forecast of the U.S. diagnostic radiology workforce · October 2026 · <a href="https://github.com/ethanuser/radiology">Source</a> · <a href="report.html">Report</a></p>
-  <p>Model, code and text drafted with an AI assistant (Claude, Anthropic) from public sources; numbers are generated by the model in the repository. Not career, financial or medical advice.</p>
+  <p>Radiology 2066. A probabilistic forecast of the U.S. diagnostic radiology workforce, version <span data-v="F.version" data-f="str">2.1.0</span>, December 2026. <a href="https://github.com/ethanuser/radiology">Source</a>, <a href="report.html">Report</a></p>
+  <p>Model, code and text drafted with an AI assistant (Claude, Anthropic) from public sources and reviewed by GPT 6.2 Astra and Gemini 4 Neon; numbers are generated by the model in the repository. Not career, financial or medical advice.</p>
 </div></footer>
 
-<button class="backpill" id="backPill" type="button" hidden>↩ Back to where you were</button>
+<button class="backpill" id="backPill" type="button" hidden><i data-icon="back"></i>Back to where you were</button>
 <div class="tooltip" id="tooltip" role="tooltip"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="assets/js/charts.js?v=1.6"></script>
-<script src="assets/js/backnav.js?v=1.6"></script>
-<script src="assets/js/app.js?v=1.6"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="assets/js/charts.js?v=2.1.0"></script>
+<script src="assets/js/backnav.js?v=2.1.0"></script>
+<script src="assets/js/app.js?v=2.1.0"></script>
+<script src="assets/js/read.js?v=2.1.0"></script>
 </body>
 </html>

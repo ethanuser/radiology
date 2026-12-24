@@ -1,0 +1,90 @@
+% Shared preamble of main.tex (technical report / supplement) and manuscript.tex.
+% Each document inputs its own generated/unicode*.tex after this file.
+
+% ---------------------------------------------------------------- packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array,calc,multirow}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\captionsetup[table]{position=top}
+\usepackage[raggedright]{titlesec}   % section titles wrap without hyphenation
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}   % max width= for figures
+\graphicspath{{../figures/}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[shortlabels]{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{etoolbox}
+\usepackage{fancyvrb}
+% Citation style: numbered superscripts in order of first citation (AMA, as JACR, Radiology and AJR use).
+% Set \Harvardtrue for author-date.
+\newif\ifHarvard
+\Harvardfalse
+\ifHarvard
+\usepackage[authoryear,round,semicolon]{natbib}
+\else
+\usepackage[numbers,super,sort&compress]{natbib}
+\fi
+% Link colours and page back-references (same scheme as the biomaterials review and the 4D-vessel preprint):
+% internal links red, citations, DOIs and URLs light blue; each reference ends with the pages citing it.
+\definecolor{refblue}{RGB}{82,154,255}
+% \fasttrue drops the back-references, which cost an extra bibtex+pdflatex cycle (for short compile timeouts).
+\newif\iffast
+\fastfalse
+\iffast
+\usepackage{hyperref}
+\else
+\usepackage[pagebackref]{hyperref}
+\fi
+\hypersetup{colorlinks=true,breaklinks=true,citecolor=refblue,linkcolor=red,urlcolor=refblue,
+  pdfauthor={Ethan Nguyen}}
+\AtBeginDocument{\hypersetup{citecolor=refblue,linkcolor=red,urlcolor=refblue}}
+\usepackage{doi}   % clickable DOIs in the reference list
+\usepackage{xurl}  % long URLs break anywhere
+\iffast\else
+\renewcommand*{\backref}[1]{}
+\renewcommand*{\backrefalt}[4]{\ifcase#1 \or\space#2\else\space#2\fi}
+\renewcommand*{\backrefsep}{, }
+\renewcommand*{\backreftwosep}{, }
+\renewcommand*{\backreflastsep}{, }
+\fi
+\makeatletter\def\NAT@force@numbers{}\makeatother
+% \citeplain{a,b}: full-size numbers without superscript, for table cells that hold only citations
+\makeatletter
+\newcommand{\citeplain}[1]{\begingroup\NAT@superfalse\setcitestyle{open={},close={}}\citep{#1}\endgroup}
+\makeatother
+% Compact bibliography layout
+\setlength{\bibsep}{1pt plus 0.2ex}
+\AtBeginEnvironment{thebibliography}{\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}}
+
+% ---------------------------------------------------------------- pandoc support
+\newcounter{none}   % pandoc's uncaptioned longtables use \LTcaptype{none}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\AtBeginEnvironment{longtable}{\footnotesize\renewcommand{\arraystretch}{1.15}}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\@verbatim{\footnotesize}\makeatother   % code blocks fit the text width
+\setcounter{secnumdepth}{0}   % section numbers are part of the report's headings
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip plus 2pt}
+
+% ---------------------------------------------------------------- cross-references
+% \secref{4.3} prints a red "§4.3" link. \figref{fig:x} prints a red "Figure N" link; its first call drops an
+% anchor, and \backlink{fig:x} at the end of the caption links back to that first mention.
+\newcommand{\secref}[1]{\hyperref[sec:#1]{\S#1}}
+\makeatletter
+\newcommand{\@firstmention}[1]{%
+  \@ifundefined{mention@#1}{\global\@namedef{mention@#1}{}\phantomsection\label{mention:#1}}{}}
+\newcommand{\figref}[1]{\@firstmention{#1}\hyperref[#1]{Figure~\ref*{#1}}}
+\newcommand{\tabref}[1]{\@firstmention{#1}\hyperref[#1]{Table~\ref*{#1}}}
+\newcommand{\backlink}[1]{(first cited on \hyperref[mention:#1]{p.~\pageref*{mention:#1}})}
+\makeatother

@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+% Technical report (and, via supplement.tex, the manuscript's Supplementary Appendix). The body is generated from report/REPORT.src.md by
+% paper/build_tex.py (run `make -C paper`); edit the report source, not generated/*.tex.
+% References: Zotero collection "Radiology Workforce Forecast", auto-exported by Better BibTeX to references.bib
+% (do not hand-edit; add entries to model/references.py and run tools/zotero_sync.py).
+
+\input{preamble}
+\input{generated/version}
+\input{generated/unicode}
+\hypersetup{pdftitle={Will AI Shrink the Radiology Job Market? Technical report}}
+
+% ---------------------------------------------------------------- front matter
+% supplement.tex defines \supplement and inputs this file: same content, titled as the manuscript's appendix.
+\ifdefined\supplement
+\title{\textbf{Supplementary Appendix}\\[4pt]
+\large Technical report for ``Will AI Shrink the Market for Radiologists? A Scenario-Decomposition Model of U.S. Radiologist
+Supply and Demand, 2026--2066''}
+\date{Version \modelversion, \today}
+\else
+\title{\textbf{Will AI Shrink the Radiology Job Market?\\
+\large A Probabilistic Forecast of the U.S. Diagnostic-Radiology Workforce, 2026--2066}}
+\date{Technical report, version \modelversion, \today}
+\fi
+\author{Ethan Nguyen\\\small Carle Illinois College of Medicine}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.9\linewidth}\small
+\textbf{How to read this document.} Every model result is produced by the Monte Carlo model in the project repository
+(\url{https://github.com/ethanuser/radiology}) and inserted when the document is built, so re-running the model regenerates
+them; an interactive version is at \url{https://ethanuser.github.io/radiology/}. Red links go to sections and figures
+(superscript section marks link a claim to the method or evidence behind it); blue superscripts are references, and each
+reference ends with the pages that cite it. Probabilities are conditional on the model's assumptions: read them as
+structured, model-based judgment, not a calibrated statistical forecast (\secref{8.4} shows how much they move). The model
+and text were drafted with an AI assistant (Claude, Anthropic) from the cited sources, reviewed externally by two further AI
+systems (GPT 6.2 Astra, OpenAI; Gemini 4 Neon, Google), and checked by the author. This is not career, financial or
+medical advice.
+\end{minipage}
+\end{center}
+
+{\small\hypersetup{linkcolor=black}\setcounter{tocdepth}{1}\tableofcontents}
+\clearpage
+
+\input{generated/body}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\ifHarvard\bibliographystyle{plainnat}\else\bibliographystyle{radiology}\fi
+\bibliography{references,generated/clean_keys,generated/pending}
+
+\clearpage
+\appendix
+\input{generated/appendix}
+
+\end{document}

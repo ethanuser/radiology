@@ -1,0 +1,11 @@
+# Exact versions that produced release 2026-11-v1.8 (Python 3.14.2). requirements.txt keeps the minimums.
+#   pip install -r requirements-lock.txt
+# Paper build (paper/): pandoc 3.8.2.1, TeX Live 2025 (pdfTeX 1.40.27, BibTeX 0.99d), latexmk.
+markdown==3.11
+matplotlib==3.11.2
+numpy==2.5.3
+pandas==3.0.6
+pillow==12.3.0
+pytest==9.1.1
+requests==2.34.2
+scipy==1.18.1

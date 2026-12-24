@@ -1,0 +1,34 @@
+series,year,year_end,value,sd,kind,source,note
+listings_per_seeker,1995,1997,0.235,0.30,min,sunshine_2008;sunshine_2007,"Lowest ratio of job listings to job seekers at the ACR Professional Bureau in the 1990s surplus. The two papers give 0.22 and 0.25 for 1993-2002 without the year; it is read as the minimum over 1995-1997, the trough of the surplus by job advertisements (the model starts in 1995)."
+listings_per_seeker,1997,1997,1.1,0.25,upper,saket_2005,"2004's ratio of 1.1 was 'the lowest level since 1997', so 1997 was at or below 1.1."
+listings_per_seeker,1998,1998,1.3,0.30,obs,sunshine_2004;saketkhoo_2003,"Reported in the text of the AJR employment-market updates (ratio rose from 1.3 in 1998 to 3.8 in 2000); the abstracts give only 1999-2000, so wider error."
+listings_per_seeker,1999,1999,3.0,0.25,lower,sunshine_2004,"'3.0 or more in 1999 and 2000'."
+listings_per_seeker,2000,2000,3.8,0.25,obs,sunshine_2004;sunshine_2007,"Peak of the shortage."
+listings_per_seeker,2002,2002,1.4,0.25,obs,sunshine_2004,"Latest value in the 2004 update."
+listings_per_seeker,2003,2003,1.1,0.25,obs,saket_2005,"'1.1 in 2004, stable over the past 2 years'."
+listings_per_seeker,2004,2004,1.1,0.25,obs,saket_2005,
+listings_per_seeker,2005,2005,1.19,0.25,obs,licurse_2006,"Up 8% from 2004."
+listings_per_seeker,2006,2006,1.15,0.30,obs,sunshine_2007,"'Approximately 1.1 to 1.2 for 2003 to 2006'; midpoint, wider error."
+listings_per_seeker,2007,2007,0.72,0.25,obs,sunshine_2007,
+listings_per_seeker,2008,2008,0.60,0.25,obs,sunshine_2008,
+desired_workload,2003,2003,0.001,0.012,obs,meghea_2005,"Net change in workload radiologists wanted if income changed in proportion: +0.1% (not different from zero). Positive = want more work = surplus; read as ln(supply/demand)."
+desired_workload,2007,2007,0.03,0.012,obs,soni_2010,"Same measure, 2007 ACR survey: about +3%, 'a 3% surplus'."
+job_ads,1998,1998,2243,0.15,obs,covey_2000,"Diagnostic radiology positions advertised in AJR and Radiology. Derived: 1999's 3,926 was a 75% increase on 1998."
+job_ads,1999,1999,3926,0.15,obs,covey_2000,
+job_ads,2000,2000,5568,0.15,obs,saketkhoo_2002;saketkhoo_2003,"Derived: 15,205 positions in 1999-2001, less 1999 and 2001."
+job_ads,2001,2001,5711,0.15,obs,saketkhoo_2003,"Derived: 2002's 5,117 was a 10.4% decrease on 2001."
+job_ads,2002,2002,5117,0.15,obs,saketkhoo_2003,"Later years are not used: print advertising moved online and the academic share rose from 34% to 45%, so the index drifts for reasons unrelated to the market."
+hires_per_graduate,2011,2011,1241,0.12,obs,bluth_2012,"Radiologists hired nationally (ACR practice-leader survey, extrapolated), against about 1,200 residents finishing training each year (stated in the surveys)."
+hires_per_graduate,2012,2012,1407,0.12,obs,bluth_2013,
+hires_per_graduate,2013,2013,1069,0.12,obs,bluth_2014,
+hires_per_graduate,2014,2014,1114,0.20,obs,bluth_2014,"Projected openings, not realized hires: wider error."
+hires_per_graduate,2015,2015,1694,0.15,obs,bluth_2016,"Derived: the 2016 projection (1,713-2,223, midpoint 1,968) was a 16.2% increase on 2015 hiring."
+hires_per_graduate,2016,2016,1803,0.12,obs,bluth_2017,"Reported range 1,569-2,037; midpoint."
+hires_per_graduate,2017,2017,1648,0.12,obs,bender_2019,"Reported range 1,434-1,861; midpoint."
+hires_per_graduate,2018,2018,1600,0.20,obs,bender_2019,"Planned hires (1,393-1,808); wider error."
+relative_pay_growth,2006,2006,3.0,2.0,obs,mgma_2007,"Radiologist pay growth minus other specialists', percentage points: +4.7% vs +1.7%."
+relative_pay_growth,2010,2010,-6.6,2.0,obs,mgma_2011,"-1.6% vs +4% to +6% for other specialties."
+relative_pay_growth,2014,2014,-4.3,2.0,obs,amga_2015,"+1.6% vs +5.9% for medical specialties."
+relative_pay_growth,2022,2022,4.0,2.0,obs,doximity_2023,"+1.6% vs -2.4% for all physicians."
+relative_pay_growth,2024,2024,3.8,2.0,obs,doximity_2025,"+7.5% vs +3.7% overall."
+relative_pay_growth,2025,2025,4.6,2.0,obs,doximity_2026,"+6.6% vs +2.0% for all physicians."

@@ -1,16 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-motion="calm">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Radiology 2066 · Personal view</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Cpath d='M6 22 C11 20 13 12 16 12 C19 12 21 16 26 9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Radiology 2066: Personal view</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='0' fill='%232a78d6'/%3E%3Cpath d='M6 22 C11 20 13 12 16 12 C19 12 21 16 26 9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=1.6">
-<script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script>try { if (!localStorage.getItem("radiology.sound")) localStorage.setItem("radiology.sound", '{"on":false}'); } catch (e) {}</script>
+<link rel="stylesheet" href="../vendor/ui-kit/kit.css?v=2.1.0">
+<script src="../vendor/ui-kit/kit.js?v=2.1.0" data-app="radiology"></script>
+<link rel="stylesheet" href="../assets/css/style.css?v=2.1.0">
 </head>
 <!-- Personal view: same data (../data/forecast.json) and script (../assets/js/app.js) as the public page.
      data-stage / data-start / data-train pin the career timeline: M1 in fall 2026, 5 years of residency, independent practice from July 2035. -->
@@ -19,7 +22,7 @@
 
 <nav class="topnav" aria-label="Sections">
   <div class="wrap">
-    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--s1)"/><path d="M6 22 C11 20 13 12 16 12 C19 12 21 16 26 9" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Radiology 2066 · personal</a>
+    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="var(--c1)"/><path d="M6 22 C11 20 13 12 16 12 C19 12 21 16 26 9" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Radiology 2066, personal</a>
     <div class="navlinks">
       <a href="#short">Short version</a>
       <a href="#story">Your timeline</a>
@@ -27,9 +30,11 @@
       <a href="#horizonSec">Career horizon</a>
       <a href="#explore">Explore</a>
       <a href="../">Public site</a>
-      <a href="../report.html">Full report</a>
     </div>
-    <button class="iconbtn" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+    <div class="toolbar">
+      <a class="icon-btn" href="../report.html" title="Full technical report"><i data-icon="book"></i></a>
+      <button class="icon-btn" type="button" data-theme-toggle></button>
+    </div>
   </div>
   <div class="progress" id="progress"></div>
 </nav>
@@ -39,26 +44,25 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <div class="kicker">Personal view · M1 in fall 2026</div>
+        <div class="kicker">Personal view, M1 in fall 2026</div>
         <h1>Your radiology forecast</h1>
-        <p class="dek">Same model, same 20,000 simulated futures as the <a href="../">public site</a>, read along your own timeline:
+        <p class="dek">Same model, same <span data-v="F.n_sims" data-f="int">20,440</span> consistent futures (of <span data-v="F.n_drawn" data-f="int">40,000</span> drawn) as the <a href="../">public site</a>, read along your own timeline:
           medical school to 2030, residency 2030–2035, and independent practice from about <b>2035</b> (2036 with a fellowship).</p>
         <p class="byline">Unlisted page; not linked from the public site. Numbers update automatically whenever the model is re-run.
           Drafted with an AI assistant (Claude). Not career advice.</p>
       </div>
       <figure class="hero-chart" style="margin:0">
-        <div class="cap"><span style="color:var(--s1);font-weight:650">Demand</span> vs <span style="color:var(--s2);font-weight:650">supply</span> of radiologists
-          (2026 demand = 1). The dashed line marks when you would start practice.</div>
+        <div class="cap"><span><span style="color:var(--c1);font-weight:650">Demand</span> and <span style="color:var(--c2);font-weight:650">supply</span> in full-time radiologists (FTEs), 2026 demand = 1; dashed line: your start of practice</span></div>
         <div id="heroChart" class="chart" role="img" aria-label="Fan chart of radiologist demand and supply with your practice start marked"></div>
       </figure>
     </div>
     <div class="tiles">
       <div class="tile"><div class="label">Chance of <a href="#term-oversupply">meaningful oversupply</a> when you finish residency (2035)</div>
         <div class="value" data-v="X.m1.p_over_2035" data-f="pct" data-count>–</div>
-        <div class="sub">any shortage: <span data-v="X.m1.p_shortage_2035" data-f="pct"></span> · after a fellowship (2036): <span data-v="X.m1.p_over_2036" data-f="pct"></span></div></div>
+        <div class="sub">any shortage: <span data-v="X.m1.p_shortage_2035" data-f="pct"></span>, after a fellowship (2036): <span data-v="X.m1.p_over_2036" data-f="pct"></span></div></div>
       <div class="tile"><div class="label">10 years into practice (2045)</div>
         <div class="value" data-v="SUM.2045.p_oversupply" data-f="pct" data-count>–</div>
-        <div class="sub">chance of meaningful oversupply</div></div>
+        <div class="sub">without transformative AI: <span data-v="X.non_tai.2045.p_over" data-f="pct"></span></div></div>
       <div class="tile"><div class="label">At least one oversupplied year during your career (2035–2066)</div>
         <div class="value" data-v="X.m1.p_any_over_2035_2066" data-f="pct" data-count>–</div>
         <div class="sub">within the first five years (2035–40): <span data-v="X.m1.p_any_over_2035_2040" data-f="pct"></span></div></div>
@@ -66,25 +70,10 @@
   </div>
 </header>
 
-<section class="block" id="terms" style="padding-top:28px">
-  <div class="wrap">
-    <h2>Three terms you need</h2>
-    <div class="glossary">
-      <div class="gcard" id="term-ratio"><h4>Supply ÷ demand</h4><p>Radiologist capacity divided by the work that needs doing. Below 1 is a shortage (today ≈
-        <b data-v="F.series.R.p50.0" data-f="x2"></b>); above 1 is a surplus. Charts measure both against <b>2026 demand = 1</b>.</p></div>
-      <div class="gcard" id="term-oversupply"><h4>Meaningful oversupply</h4><p>Supply ÷ demand above <b>1.10</b>: at least 10% more radiologists than the
-        work needs, after the market has <a href="../#term-market">adjusted</a>. For scale, the 2012–13 market, when new graduates struggled to find jobs, was about
-        <span data-v="LAB.r_2012" data-f="x2"></span> on this scale.<sup class="cite" data-ref="bluth_2014,pfeifer_2017"></sup></p></div>
-      <div class="gcard" id="term-regimes"><h4>AI-progress regimes</h4><p>Each future is <b>Stall</b> (15%), <b>Trend</b> (55%), <b>Fast</b> (18%) or
-        <b>Transformative</b> (12%: AI eventually does nearly all a radiologist's cognitive work). Most of the downside sits in the last one.
-        <a href="../#term-regimes">More →</a></p></div>
-    </div>
-  </div>
-</section>
-
 <section class="block" id="short">
   <div class="wrap narrow">
     <h2>The short version for you</h2>
+    <p class="termrow"><span>Key terms</span><a href="#term-ratio">Supply/demand ratio</a><a href="#term-oversupply">Meaningful oversupply</a><a href="#term-market">Market adjustment</a><a href="#term-regimes">AI regimes</a></p>
     <p><b>Your first job market (2035) is probably roughly balanced.</b> The chance of meaningful oversupply then is <b data-v="X.m1.p_over_2035" data-f="pct"></b>, and of a
       meaningful shortage <b data-v="SUM.2035.p_shortage_10" data-f="pct"></b>. Most of the radiologists you will compete with are already in training, imaging demand keeps
       rising with an older population, and the job market has historically closed gaps within a few years (<a href="../#history">how we know</a>).</p>
@@ -112,67 +101,67 @@
     <div class="scrolly">
       <div class="story">
         <article class="chapter" data-year="2026" data-tag="M1">
-          <div class="yearlabel">2026 · You are an M1</div>
+          <div class="yearlabel">2026: You are an M1</div>
           <h3>Radiology is short of people despite a decade of AI</h3>
-          <p>Diagnostic radiology programs offered a record 1,241 positions this year and filled 97.6%.<sup class="cite" data-ref="nrmp_2026"></sup>
+          <p>Diagnostic radiology programs offered a record 1,241 positions this year and filled 98.0%.<sup class="cite" data-ref="nrmp_2026"></sup>
             Pay rose 6.6% in a year.<sup class="cite" data-ref="doximity_2026"></sup> More than 1,600 AI devices are FDA-listed, but measured
             real-world time savings are still small.<sup class="cite" data-ref="fda_ai_2026,wenderott_2024"></sup></p>
           <p class="stage-note sans small" data-year="2026" hidden></p>
         </article>
-        <article class="chapter" data-year="2029" data-tag="M3 · choosing a specialty">
-          <div class="yearlabel">2029 · Specialty decision</div>
+        <article class="chapter" data-year="2029" data-tag="M3, choosing a specialty">
+          <div class="yearlabel">2029: Specialty decision</div>
           <h3>The most important time to update</h3>
           <p>By your M3 year you will have three more years of evidence. In the median future AI saves only a few percent of radiologist time by now.
             If multi-site studies instead show 15% or more, the forecast shifts sharply toward oversupply (see the <a href="#decisions">signposts</a>).</p>
           <p class="stage-note sans small" data-year="2029" hidden></p>
         </article>
         <article class="chapter" data-year="2032" data-tag="Residency">
-          <div class="yearlabel">2032 · Residency</div>
+          <div class="yearlabel">2032: Residency</div>
           <h3>AI writes most first drafts</h3>
           <p>You train alongside AI drafting, measurement and triage tools. Radiologist demand is up about <b data-v="SUM.2030.demand_p50" data-f="chg"></b> from
             2026 by 2030, and supply barely moves because training takes years.</p>
           <p class="stage-note sans small" data-year="2032" hidden></p>
         </article>
         <article class="chapter" data-year="2035" data-tag="You enter practice">
-          <div class="yearlabel">2035 · First job</div>
+          <div class="yearlabel">2035: First job</div>
           <h3>Probably roughly balanced</h3>
-          <p>Median supply ÷ demand is <b data-v="SUM.2035.ratio_p50" data-f="x2"></b>. AI saves about <b data-v="X.time_saved.2035.p50" data-f="pct"></b> of
+          <p>The median <a href="#term-ratio">supply/demand ratio</a> is <b data-v="SUM.2035.ratio_p50" data-f="x2"></b>. AI saves about <b data-v="X.time_saved.2035.p50" data-f="pct"></b> of
             radiologist time and reads <b data-v="SUM.2035.autonomous_p50" data-f="pct"></b> of studies AI-first. Chance of meaningful oversupply:
             <b data-v="SUM.2035.p_oversupply" data-f="pct"></b>.</p>
           <p class="stage-note sans small" data-year="2035" hidden></p>
         </article>
         <article class="chapter" data-year="2045" data-tag="10 years in">
-          <div class="yearlabel">2045 · Mid-career</div>
+          <div class="yearlabel">2045: Mid-career</div>
           <h3>Mostly balanced; surplus if AI moved very fast</h3>
           <p>Autonomous reading of radiographs and screening exams is authorized and paid for in most futures. The chance of oversupply is
             <b data-v="SUM.2045.p_oversupply" data-f="pct"></b>, mostly in fast-AI futures. If it happens, it shows up first as fewer openings and slower pay growth.</p>
           <p class="stage-note sans small" data-year="2045" hidden></p>
         </article>
         <article class="chapter" data-year="2055" data-tag="20 years in">
-          <div class="yearlabel">2055 · Senior radiologist</div>
+          <div class="yearlabel">2055: Senior radiologist</div>
           <h3>Complex reads begin to be automated</h3>
           <p>The AI-first share is a median <b data-v="SUM.2055.autonomous_p50" data-f="pct"></b> with a very wide range. Chance of oversupply
             <b data-v="SUM.2055.p_oversupply" data-f="pct"></b>; demand below half of today, <b data-v="SUM.2055.p_demand_below_50" data-f="pct"></b>.</p>
           <p class="stage-note sans small" data-year="2055" hidden></p>
         </article>
         <article class="chapter" data-year="2066" data-tag="31 years in">
-          <div class="yearlabel">2066 · End of the forecast</div>
+          <div class="yearlabel">2066: End of the forecast</div>
           <h3>A different job, and probably still a job</h3>
-          <p>Median supply ÷ demand <b data-v="SUM.2066.ratio_p50" data-f="x2"></b>, AI productivity <b data-v="SUM.2066.productivity_p50" data-f="mult"></b>.</p>
+          <p>The median ratio is <b data-v="SUM.2066.ratio_p50" data-f="x2"></b>, and each radiologist hour covers <b data-v="SUM.2066.productivity_p50" data-f="x2"></b> times today's work.</p>
           <p class="stage-note sans small" data-year="2066" hidden></p>
         </article>
       </div>
       <aside class="dash" id="dash" aria-live="polite">
         <div class="dash-head"><div class="dash-year" id="dYear">2026</div><div class="dash-tag" id="dTag">M1</div></div>
         <div class="dash-chart chart" id="dashChart"></div>
-        <div class="dash-legend"><span class="key"><i style="background:var(--s1)"></i>FTE demand</span><span class="key"><i style="background:var(--s2)"></i>FTE supply</span><span class="key"><i class="box" style="background:var(--s1);opacity:.2"></i>80% range</span></div>
+        <div class="dash-legend"><span class="key"><i style="background:var(--c1)"></i>Demand</span><span class="key"><i style="background:var(--c2)"></i>Supply</span><span class="key"><i class="box" style="background:var(--c1);opacity:.2"></i>80% range</span><span class="key">2026 demand = 1</span></div>
         <div class="stats">
-          <div class="stat"><div class="l"><a href="#term-ratio">Supply ÷ demand</a></div><div class="v" id="dRatio">–</div><div class="r" id="dRatioR"></div></div>
-          <div class="stat"><div class="l"><a href="#term-oversupply">P(oversupply)</a></div><div class="v" id="dOver">–</div><div class="meter"><span id="dOverM"></span></div></div>
+          <div class="stat"><div class="l"><a href="#term-ratio">Supply/demand</a></div><div class="v" id="dRatio">–</div><div class="r" id="dRatioR"></div></div>
+          <div class="stat"><div class="l"><a href="#term-oversupply">Chance of oversupply</a></div><div class="v" id="dOver">–</div><div class="meter"><span id="dOverM"></span></div></div>
           <div class="stat"><div class="l">AI time saved</div><div class="v" id="dSaved">–</div><div class="r" id="dSavedR"></div></div>
-          <div class="stat"><div class="l">FTE demand</div><div class="v" id="dDem">–</div><div class="r" id="dDemR"></div></div>
+          <div class="stat"><div class="l">Demand</div><div class="v" id="dDem">–</div><div class="r" id="dDemR"></div></div>
           <div class="stat"><div class="l">AI-first share</div><div class="v" id="dAuto">–</div><div class="r" id="dAutoR"></div></div>
-          <div class="stat"><div class="l">P(demand &lt; today)</div><div class="v" id="dBelow">–</div><div class="r">vs 2026</div></div>
+          <div class="stat"><div class="l">Workload below today</div><div class="v" id="dBelow">–</div><div class="r">before market adjustment</div></div>
         </div>
         <div class="career" aria-hidden="true"><div class="track" id="careerTrack"></div></div>
       </aside>
@@ -186,13 +175,13 @@
     <p class="lede">You do not have to decide now. Each step below is a chance to update on new evidence before the next commitment.</p>
     <div class="two" style="align-items:start">
       <ol class="margins">
-        <li><b>2027–28 · M2</b><br><span class="ink2">Read the first large real-world studies of AI-drafted reports. Single-digit time savings support the median forecast.</span></li>
-        <li><b>2028–29 · M3, specialty choice</b><span class="lik">biggest update</span><br><span class="ink2">Check the signposts on the right. If several have
+        <li><b>2027–28, M2</b><br><span class="ink2">Read the first large real-world studies of AI-drafted reports. Single-digit time savings support the median forecast.</span></li>
+        <li><b>2028–29, M3, specialty choice</b><span class="lik">biggest update</span><br><span class="ink2">Check the signposts on the right. If several have
           turned pessimistic, the oversupply odds for 2035 are much higher than <span data-v="X.m1.p_over_2035" data-f="pct"></span>.</span></li>
-        <li><b>Sep 2029 – Mar 2030 · applications and Match</b><br><span class="ink2">Watch the number of DR positions. A jump past ~1,400 adds supply exactly when you graduate.</span></li>
-        <li><b>2033–34 · R3–R4, fellowship choice</b><br><span class="ink2">Tasks that are slower to automate (IR and procedures, breast intervention, consultation-heavy
+        <li><b>Sep 2029 to Mar 2030, applications and Match</b><br><span class="ink2">Watch the number of DR positions. A jump past about 1,400 adds supply exactly when you graduate.</span></li>
+        <li><b>2033–34, R3–R4, fellowship choice</b><br><span class="ink2">Tasks that are slower to automate (IR and procedures, breast intervention, consultation-heavy
           subspecialties, informatics and AI governance) are hedges against the transformative scenario.</span></li>
-        <li><b>2035 · first job</b><br><span class="ink2">Geographic flexibility matters most in surplus futures, which hit new graduates first.</span></li>
+        <li><b>2035, first job</b><br><span class="ink2">Geographic flexibility matters most in surplus futures, which hit new graduates first.</span></li>
       </ol>
       <div>
         <h3 style="margin-top:0">If we observe X, how likely is oversupply?</h3>
@@ -208,12 +197,12 @@
     <div class="horizon" id="horizon"></div>
     <div class="chart-card">
       <div class="title">Chance of oversupply or falling demand, by year</div>
-      <div class="subtitle">Share of the 20,000 simulated futures; the dashed line marks your start of practice</div>
+      <div class="subtitle">Share of simulated futures; the dashed line marks your start of practice</div>
       <div id="probChart" class="chart"></div>
     </div>
     <h3>Compared with other career stages</h3>
     <div class="tablewrap"><table id="stageTable"></table></div>
-    <p class="sans small muted">This table assumes a 1-year fellowship, so your row starts in 2036; the rest of this page uses 2035 (no fellowship).</p>
+    <p class="sans small muted">This table assumes a 1-year fellowship, so your row starts in 2036; the rest of this page uses 2035 (no fellowship). Each cell shows stall, trend and fast AI only / all futures.</p>
   </div>
 </section>
 
@@ -223,39 +212,68 @@
     <p class="lede">Filter the simulated futures or change the regime weights. Your practice start stays marked.</p>
     <div class="explorer">
       <div class="filters card" id="filters">
-        <fieldset><legend>AI-progress regime</legend><div class="chips" data-filter="regime"><button data-v="any" aria-pressed="true">Any</button><button data-v="0">Stall</button><button data-v="1">Trend</button><button data-v="2">Fast</button><button data-v="3">Transformative</button></div></fieldset>
-        <fieldset><legend>Regulation, liability &amp; payment</legend><div class="chips" data-filter="reg_lag"><button data-v="any" aria-pressed="true">Any</button><button data-v="lo">Fast-track</button><button data-v="mid">Typical</button><button data-v="hi">Slow</button></div></fieldset>
-        <fieldset><legend>Imaging growth per person</legend><div class="chips" data-filter="util_g0"><button data-v="any" aria-pressed="true">Any</button><button data-v="lo">Low</button><button data-v="mid">Mid</button><button data-v="hi">High</button></div></fieldset>
-        <fieldset><legend>New AI-enabled imaging uses</legend><div class="chips" data-filter="new_max"><button data-v="any" aria-pressed="true">Any</button><button data-v="lo">Few</button><button data-v="mid">Some</button><button data-v="hi">Many</button></div></fieldset>
-        <fieldset><legend>Residency slot growth</legend><div class="chips" data-filter="slot_g"><button data-v="any" aria-pressed="true">Any</button><button data-v="lo">Flat</button><button data-v="mid">Moderate</button><button data-v="hi">Fast</button></div></fieldset>
-        <fieldset><legend>Your regime weights</legend><div id="weights"></div><button class="iconbtn" id="resetW" type="button" style="margin-top:8px">Reset weights</button></fieldset>
+        <fieldset><legend>AI-progress regime</legend><div class="seg" data-filter="regime" aria-label="AI-progress regime"><button type="button" role="radio" aria-checked="true" data-value="any">Any</button><button type="button" role="radio" aria-checked="false" data-value="0">Stall</button><button type="button" role="radio" aria-checked="false" data-value="1">Trend</button><button type="button" role="radio" aria-checked="false" data-value="2">Fast</button><button type="button" role="radio" aria-checked="false" data-value="3" title="Transformative AI">TAI</button></div></fieldset>
+        <fieldset><legend>Regulation, liability &amp; payment <span class="info" title="Fastest, middle and slowest third of futures by time from capability to payment for AI-first radiograph reads"><i data-icon="info"></i></span></legend><div class="seg" data-filter="reg_lag" aria-label="Regulation speed"><button type="button" role="radio" aria-checked="true" data-value="any">Any</button><button type="button" role="radio" aria-checked="false" data-value="lo">Fast</button><button type="button" role="radio" aria-checked="false" data-value="mid">Typical</button><button type="button" role="radio" aria-checked="false" data-value="hi">Slow</button></div></fieldset>
+        <fieldset><legend>Imaging growth per person <span class="info" title="Lowest, middle and highest third of futures"><i data-icon="info"></i></span></legend><div class="seg" data-filter="util_g0" aria-label="Imaging growth"><button type="button" role="radio" aria-checked="true" data-value="any">Any</button><button type="button" role="radio" aria-checked="false" data-value="lo">Low</button><button type="button" role="radio" aria-checked="false" data-value="mid">Mid</button><button type="button" role="radio" aria-checked="false" data-value="hi">High</button></div></fieldset>
+        <fieldset><legend>New AI-enabled imaging uses <span class="info" title="Many new uses mostly occur in fast-AI futures: a signal, not a lever"><i data-icon="info"></i></span></legend><div class="seg" data-filter="new_max" aria-label="New imaging uses"><button type="button" role="radio" aria-checked="true" data-value="any">Any</button><button type="button" role="radio" aria-checked="false" data-value="lo">Few</button><button type="button" role="radio" aria-checked="false" data-value="mid">Some</button><button type="button" role="radio" aria-checked="false" data-value="hi">Many</button></div></fieldset>
+        <fieldset><legend>Residency position growth <span class="info" title="Lowest, middle and highest third of futures"><i data-icon="info"></i></span></legend><div class="seg" data-filter="slot_g" aria-label="Residency growth"><button type="button" role="radio" aria-checked="true" data-value="any">Any</button><button type="button" role="radio" aria-checked="false" data-value="lo">Flat</button><button type="button" role="radio" aria-checked="false" data-value="mid">Moderate</button><button type="button" role="radio" aria-checked="false" data-value="hi">Fast</button></div></fieldset>
+        <fieldset><legend>Your regime weights <span class="info" title="Used when the regime is Any. Defaults are the forecast's share of futures in each regime"><i data-icon="info"></i></span></legend><div id="weights"></div>
+          <div class="filters-foot"><span class="muted">Used when regime is Any</span><button class="icon-btn sm" id="resetW" type="button" title="Reset to the forecast's weights"><i data-icon="reset"></i></button></div></fieldset>
       </div>
       <div>
         <div class="matchcount" id="matchCount"></div>
         <div class="mini-tiles" id="exTiles"></div>
         <div class="chart-card" style="margin-top:8px"><div class="title">Demand and supply in the matching futures</div><div id="exChart" class="chart"></div></div>
-        <div class="chart-card"><div class="title">Supply ÷ demand in the matching futures</div><div id="exRatio" class="chart"></div></div>
+        <div class="chart-card"><div class="title">Supply/demand ratio in the matching futures</div><div id="exRatio" class="chart"></div></div>
       </div>
     </div>
     <p class="sans small ink2" style="margin-top:20px">Methods, the test against radiology's history, every assumption and sensitivity analyses are on the <a href="../#methods">public site</a> and in the
-      <a href="../report.html">full report</a>.</p>
+      <a href="../report.html">full report</a>, with <a href="../report.html#references">every reference</a>.</p>
   </div>
 </section>
 
-<section class="block" id="sources">
-  <div class="wrap narrow">
-    <h2>References</h2>
-    <ol class="refs" id="refList"></ol>
-  </div>
-</section>
+<div id="peeks" hidden>
+  <div data-peek="term-ratio"><h4>Supply/demand ratio</h4>
+    <div class="formula">\[ R = \frac{\text{supply}}{\text{demand}} \]</div>
+    <p>The single best summary of the job market: \(R &lt; 1\) is a shortage, \(R &gt; 1\) a surplus. We estimate about
+      <b data-v="F.series.R.p50.0" data-f="x2"></b> today (80% range <span data-v="F.ratio0.q10" data-f="x2"></span>–<span data-v="F.ratio0.q90" data-f="x2"></span>),
+      combining pay, vacancies and workload<sup class="cite" data-ref="rula_2026,dibble_2025"></sup> with a <a href="../#history">reconstruction of the job market since
+      1995</a>; no measured national figure exists.</p></div>
+  <div data-peek="term-oversupply"><h4>Meaningful oversupply and shortage</h4>
+    <p>Oversupply is \(R &gt; 1.10\): at least 10% more radiologists than the work needs. Shortage is \(R &lt; 0.90\). It is a convention for a clearly
+      noticeable imbalance, a pressure indicator rather than an unemployment rate.</p>
+    <p>For scale, the 2012–13 market, when new graduates struggled to find jobs,<sup class="cite" data-ref="bluth_2014,pfeifer_2017"></sup>
+      was about <span data-v="LAB.r_2012" data-f="x2"></span>, so meaningful oversupply is about twice that surplus.</p></div>
+  <div data-peek="term-market" data-report="sec-market"><h4>Market adjustment</h4>
+    <p><b>In a shortage</b>, work flows away from radiologists: other doctors read more of their own imaging, and radiologists work faster.</p>
+    <p><b>In a surplus</b>, the reverse: radiologists win back imaging other specialists now read themselves (such as cardiologists' heart scans or orthopedists'
+      X-rays, about a third of Medicare imaging), take on new services, and work at a less hurried pace. That pool caps how much a surplus can be absorbed.</p>
+    <p>Each year a share \(k\) of the gap \(g\) closes:</p>
+    <div class="formula">\[ g_{t+1} = (1 - k)\, g_t \]</div>
+    <p>with \(k\) about <b data-v="F.adj_speed.q50" data-f="pct"></b>, fitted to 33 measurements since 1995 (80% range <span data-v="F.adj_speed.q10" data-f="pct"></span>–<span data-v="F.adj_speed.q90" data-f="pct"></span>).
+      In a surplus, at most about <span data-v="F.adj_up.q50" data-f="pct"></span> more work can flow back to radiologists. The surplus side is the weaker part:
+      its evidence rests mostly on one recovery, 2013–2018, and without it the 2045 oversupply chance is <span data-v="F.robust.structures.shortage_only.2045.p_over" data-f="pct"></span>.</p></div>
+  <div data-peek="term-regimes"><h4>AI-progress regimes</h4>
+    <p>How fast general AI improves is the largest unknown, so each future falls into one of four regimes:</p>
+    <ul class="regimes">
+      <li><b>Stall</b> <span data-v="F.regimes.weights.0" data-f="pct"></span>: radiology AI takes 1.6 to 3 times as long as under Trend</li>
+      <li><b>Trend</b> <span data-v="F.regimes.weights.1" data-f="pct"></span>: today's pace</li>
+      <li><b>Fast</b> <span data-v="F.regimes.weights.2" data-f="pct"></span>: about twice as fast</li>
+      <li><b>Transformative AI</b> <span data-v="F.regimes.weights.3" data-f="pct"></span>: AI eventually does nearly all of a radiologist's cognitive work</li>
+    </ul>
+    <p>Weights come from a standing panel of AI experts and superforecasters (2026), after removing futures already contradicted by events. Change them in the
+      <a href="#explore">explorer</a>.</p></div>
+</div>
 </main>
 
-<footer><div class="wrap"><p>Personal view of the Radiology 2066 forecast · <a href="../">Public site</a> · Not career advice.</p></div></footer>
-<button class="backpill" id="backPill" type="button" hidden>↩ Back to where you were</button>
+<footer><div class="wrap"><p>Personal view of the Radiology 2066 forecast. <a href="../">Public site</a>. Not career advice.</p></div></footer>
+<button class="backpill" id="backPill" type="button" hidden><i data-icon="back"></i>Back to where you were</button>
 <div class="tooltip" id="tooltip" role="tooltip"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="../assets/js/charts.js?v=1.6"></script>
-<script src="../assets/js/backnav.js?v=1.6"></script>
-<script src="../assets/js/app.js?v=1.6"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="../assets/js/charts.js?v=2.1.0"></script>
+<script src="../assets/js/backnav.js?v=2.1.0"></script>
+<script src="../assets/js/app.js?v=2.1.0"></script>
 </body>
 </html>

@@ -1,0 +1,219 @@
+\section{Abstract}
+
+\textbf{Purpose.} To identify which mechanisms determine whether artificial intelligence (AI) shrinks the U.S. market for radiologists, and how much each matters, rather than to issue a single 40-year projection.
+
+\textbf{Methods.} A Monte Carlo model decomposes radiologist demand and supply into baseline imaging demand, task-level AI productivity, a regulatory and adoption pipeline for autonomous reading, induced demand, a cohort model of supply, and a market adjustment that moves work between radiologists and other clinicians when they diverge. The adjustment was fitted by Markov chain Monte Carlo to 33 measurements of radiology's job market from 1995 to 2025 and tested by refitting at four past dates. 66 uncertain inputs were propagated through 20,440 simulated futures consistent with events to date. Results are reported in two layers: futures with stalled, trend or fast AI progress, where training pipelines, fees and relative pay stay coherent, and all futures, including a transformative-AI branch. Meaningful oversupply is supply exceeding demand by more than 10\%.
+
+\textbf{Results.} Refitted at past dates, the structural model forecast later measurements better than accounting alone and, on average, worse than assuming a balanced market. Today's shortage (supply ÷ demand ≈ 0.94) most likely eases into rough balance by the mid-2030s. Without the transformative branch, meaningful oversupply occurred in 5\% of futures in 2035, 12\% in 2045 and 15\% in 2055; with it, 23\%, 28\% and 30\%. The weight on that branch was the largest single driver, followed by future imaging utilization and the market adjustment. If surpluses were never absorbed, the 2045 figures were 32\% and 46\%. If fee schedules recapture AI's time savings, the same income requires about 1.32 (stall--fast) to 1.36 (all futures) times today's daily volume by 2045.
+
+\textbf{Conclusion.} A large AI-driven surplus of radiologists is a minority outcome concentrated in very rapid general AI progress; how surpluses are absorbed and who keeps AI's time savings matter about as much as headcount. The model names observable signposts for updating.
+
+\textbf{Keywords:} radiology workforce; artificial intelligence; workforce planning; scenario analysis; Monte Carlo simulation; physician payment
+
+\section{Introduction}
+
+Diagnostic radiology is the specialty most often named as a likely casualty of AI. In 2016 Geoffrey Hinton said that people ``should stop training radiologists now'' \citep{hintonGeoffHintonRadiology2016}. A decade later, diagnostic-radiology programs offered a record 1,241 positions and filled 98\% of them \citep{MatchDay20262026}, the Food and Drug Administration (FDA) lists more than 1,600 AI-enabled devices, about three-quarters in radiology \citep{usfoodanddrugadministrationArtificialIntelligenceenabledMedical2026}, and clinical use is concentrated in a handful of products \citep{wuCharacterizingClinicalAdoption2024}. Practices report a shortage \citep{rulaRadiologistShortageWorkforce2026, zamaniUSRadiologyImaging2026}, and published projections, which hold technology fixed, extrapolate it \citep{christensenProjectedUSImaging2025, christensenProjectedUSRadiologist2025}.
+
+Trainees and planners need something else: how the outlook depends on AI progress, on how the market responds to imbalances, and on payment policy, and which of these to watch. Task-based economics frames the problem: automation displaces labor from the tasks it takes over, lowers costs, raises demand, and creates new tasks \citep{acemogluAutomationNewTasks2019, bessenAutomationJobsWhen2019}. Langlotz applied it to radiology and concluded that AI is more likely to change the work than remove it \citep{langlotzEffectAIRadiologist2025}.
+
+We start from a sobering result. Structural forecasts of labor markets have a weak record, and ours is no exception: refitted at past dates, it beat accounting alone but not, on average, a naive forecast that the market stays balanced. We therefore present the model as a transparent decomposition rather than an oracle. It isolates which institutional mechanisms move the outlook (narrow assistive AI versus very rapid general AI, the regulatory pipeline for autonomous reading, how surpluses are absorbed, and fee policy), reports probabilities as structured judgment under stated assumptions, and names signposts that would update them. Code, data and the full technical report are public.
+
+\section{Methods}
+
+\subsection{Model overview}
+
+The model projects U.S. radiologist full-time-equivalent (FTE) demand and supply annually from 2026 to 2066 (\figref{fig:model}; Supplement §4). Outputs are indices relative to 2026. Each of the 66 uncertain inputs has an explicit distribution and an evidence grade (34 anchored, 32 subjective); fixed calibration targets carry the empirical backbone (Supplement §5 and Appendix A).
+
+\begin{figure}[tbp]\centering\input{model_diagram}
+\caption{Model structure. Grey arrows show how demand and supply are computed; red dashed arrows are the three feedback
+loops: the lagged residency response, faster AI adoption during a shortage, and the market adjustment.
+\backlink{fig:model}}\label{fig:model}\end{figure}
+
+\subsection{Demand and AI}
+
+Baseline demand grows with population, aging, per-capita imaging and work per exam, calibrated to a claims-based projection \citep{christensenProjectedUSImaging2025}. AI productivity follows a task-based model \citep{langlotzEffectAIRadiologist2025}: radiologist time splits into interpretation, drafting, consultation, administration and procedures, each with its own ceiling on AI time savings, capability curve and adoption curve, plus new oversight work. These assistive savings need no autonomous FDA label in any scenario: radiologist-in-the-loop tools cleared as assistive devices can save time on capability and adoption alone. Autonomous reading is modeled for four tiers of exam difficulty, from normal radiographs to the hardest cross-sectional work, as a chain from capability through clinical validation, FDA authorization and payer and liability acceptance to hospital adoption, with adoption timing fitted to four past imaging and health-IT technologies \citep{lehmanDiagnosticAccuracyDigital2015, adler-milsteinHITECHActDrove2017} (Supplement §4.2--4.3). Tier-1 capability is dated 2022--2023, when an autonomous normal-radiograph product received European marking \citep{oxipitCEMarkFirst2022}. For that to be consistent with no U.S. autonomous authorization by late 2026, the regulatory lags have heavy tails; conditioning on that non-event kept 51\% of the futures drawn. Induced demand has eight channels (cheaper and faster reads, scanner throughput, new uses, follow-up of AI findings and new tasks add work; utilization management and a shift of AI-assisted reads to other clinicians remove it), with the exam-generating channels capped by scanner capacity \citep{jevonsCoalQuestionInquiry1865} (Supplement §4.4).
+
+\subsection{Supply and the market adjustment}
+
+A cohort model tracks practicing radiologists, the pooled diagnostic, interventional and nuclear-medicine workforce that the supply projection and the market data describe. Entrants are filled diagnostic-radiology positions, one for one, which respond to the market with a lag, plus integrated interventional and nuclear-medicine positions taken from the data. The 2023 age structure and exit hazard are fitted to measured headcount growth, exit rates, career length and a published flat-positions projection \citep{rosenkrantzUSRadiologistWorkforce2016, christensenProjectedUSRadiologist2025} (Supplement §4.5, §6.3).
+
+When radiologists are scarce, some imaging work moves to other clinicians and turnaround lengthens; when they are plentiful, radiologists take work back. The market adjustment closes a share of the remaining imbalance each year, up to separate limits for shortages and surpluses, the latter capped by the share of imaging non-radiologists read. Its speed, limits and today's imbalance were fitted jointly by Markov chain Monte Carlo to 33 measurements from five series (job listings per seeker, desired workload, job advertisements, hires per graduate and relative pay), each linked to the imbalance by a stated equation; 4 independently started ensembles agreed (rank-normalized split \(\hat R \le\) 1.002) (Supplement §4.7, §6.3). Because measured gains in work per radiologist enter the history as their own driver, the adjustment represents work transfer, not faster adoption of labor-saving tools; AI enters demand through separate channels, each counted once.
+
+\subsection{Scenarios and reporting layers}
+
+Inputs are correlated through three latent factors (AI progress, regulatory friction, appetite for imaging). AI progress is a mixture of stall, trend, fast and transformative regimes weighted 26\%, 40\%, 13\% and 21\% from a standing expert panel's forecast of general AI progress \citep{forecastingresearchinstituteIntroducingLEAPLongitudinal2025, forecastingresearchinstituteSlowModerateRapid2026}; mapping its rapid-progress scenario onto a radiology branch with lifted limits on AI time savings and shorter institutional lags is our judgment. Inside that branch, a U.S. residency pipeline, Medicare fees and pay relative to other physicians, which this model holds as its setting, are unlikely to stay as they are. We therefore report two layers: the stall, trend and fast regimes, renormalized (79\% of kept futures), and the full mixture.
+
+\subsection{Outcomes, validation and sensitivity}
+
+Meaningful oversupply is supply ÷ demand above 1.10, about twice the surplus the history fit places in 2012--13, when new graduates struggled to find jobs \citep{bluth2014ACRCommission2014, pfeiferRadiologyResidentSupply2017}; a meaningful shortage is below 0.90. The market model was refitted at 2002, 2007, 2012 and 2016 using only measurements published by then and scored on later measurements against accounting alone, persistence and an always-balanced market. Sensitivity pinned assumption groups at their 10th and 90th percentiles among futures consistent with events, and robustness used 9 alternative prior sets and 25 alternative structures (Supplement §6.3, §8). A fee readout applies three explicit shares (0\%, 50\%, 100\%) of AI's time savings recaptured through fee cuts.
+
+\section{Results}
+
+\subsection{Fit to history and forecast skill}
+
+The fitted market reproduced the late-1990s shortage, the mid-2000s balance, the 2012--13 surplus and today's shortage (\figref{fig:15}): 27 of 30 point measurements lay within two standard errors. Refitted at past dates, the model with the adjustment scored −1.59 (mean log predictive density per later measurement) against −2.08 for accounting alone and −1.39 for a balanced market. It beat accounting alone in 85\% of paired comparisons and the balanced market only from 2012 and 2016. Radiology's market has corrected imbalances faster than the model explains.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig15_history}
+\caption{Supply ÷ demand for U.S. radiologists, 1995--2026, fitted to measured job-market indicators (median and 80\% range), with and without the market adjustment. Markers convert each measurement to supply ÷ demand with the fitted measurement equations. \backlink{fig:15}}\label{fig:15}
+\end{figure}
+
+\subsection{Check against Medicare claims}
+
+Two inputs that matter most outside AI, imaging growth and the market's response, were compared with Medicare's procedure summaries, which total all Part B fee-for-service claims for 2010--2025 \citep{pendingcmspsps}. These data were not used in the main fit. Radiologists' imaging work per beneficiary, valued at fixed 2025 work RVUs and adjusted for age, grew 2.5\% a year from 2013 to 2025. Bridged to all ages with the Medical Expenditure Panel Survey \citep{pendingmeps}, that is 1.5--1.6\% a year, against the 1.6\% the model starts from. Imaging work moved toward radiologists in the soft market of 2010--2018 and away from them in 2018--2025, as the model predicts, but by about half or less of the fitted amounts. Refitting the market's speed to these shifts raised 2045 oversupply to 17\% without the transformative branch and 33\% with it (main model 12\% and 28\%). We report this as a sensitivity result, because claims show who reads but not hours, pace or hiring (Supplement §6.4).
+
+\subsection{The outlook in two layers}
+
+In both layers today's shortage most likely eases into rough balance by the mid-2030s (\tabref{tab:1}, \figref{fig:1}). Without the transformative branch, median demand rose +14\% by 2045 while AI productivity reached 1.32 times its 2026 level, and meaningful oversupply was 5\% likely in 2035 and 12\% in 2045, against a meaningful shortage of 11\% and 12\%. Including that branch, oversupply was 23\% and 28\% likely. Within the transformative branch 90\% of futures were oversupplied in 2045, so the full-mixture probability moves almost one-for-one with the branch weight \(w\): about 0.12 + 0.78\(\,w\) (\figref{fig:11}). A collapse of demand below half of today's was a tail (2\% in 2045, almost all transformative).
+
+\begin{table}[tbp]\footnotesize\renewcommand{\arraystretch}{1.15}
+\caption{Headline results in two layers: median (10th--90th percentile) across simulated futures, with demand and productivity as indices relative to 2026. Probabilities are shares of simulated futures under the model's assumptions. \backlink{tab:1}}\label{tab:1}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.3564}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1287}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1287}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1287}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1287}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1287}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2030
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2035
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2045
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2055
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2066
+\end{minipage} \\
+\midrule
+\textbf{Stall, trend and fast AI (79\% of futures)} & & & & & \\
+FTE demand & 1.02 (0.97--1.08) & 1.02 (0.94--1.12) & 1.14 (1.00--1.29) & 1.22 (1.01--1.46) & 1.30 (0.99--1.69) \\
+Supply ÷ demand (2026: 0.94) & 0.95 (0.89--1.00) & 1.00 (0.90--1.07) & 1.01 (0.88--1.11) & 1.01 (0.87--1.14) & 1.01 (0.85--1.18) \\
+AI productivity & 1.04 (1.01--1.10) & 1.17 (1.07--1.31) & 1.32 (1.18--1.47) & 1.38 (1.25--1.58) & 1.44 (1.29--1.69) \\
+AI-first or autonomous share of interpretive work & 0\% & 1\% & 6\% & 15\% & 23\% \\
+P(meaningful oversupply) & \textbf{\textless1\%} & \textbf{5\%} & \textbf{12\%} & \textbf{15\%} & \textbf{17\%} \\
+P(meaningful oversupply) if surpluses are not absorbed & \textless1\% & 11\% & 32\% & 37\% & 38\% \\
+P(shortage worse than 10\%) & 15\% & 11\% & 12\% & 13\% & 14\% \\
+\textbf{All futures, including transformative AI} & & & & & \\
+FTE demand & 1.01 (0.93--1.07) & 1.00 (0.79--1.11) & 1.11 (0.71--1.27) & 1.17 (0.64--1.43) & 1.23 (0.64--1.63) \\
+Supply ÷ demand (2026: 0.94) & 0.96 (0.89--1.04) & 1.02 (0.91--1.27) & 1.02 (0.90--1.50) & 1.03 (0.90--1.57) & 1.02 (0.89--1.41) \\
+AI productivity & 1.06 (1.02--1.28) & 1.21 (1.08--1.99) & 1.36 (1.20--2.99) & 1.43 (1.26--3.96) & 1.50 (1.30--4.32) \\
+AI-first or autonomous share of interpretive work & 0\% & 1\% & 7\% & 18\% & 35\% \\
+P(meaningful oversupply) & \textbf{4\%} & \textbf{23\%} & \textbf{28\%} & \textbf{30\%} & \textbf{30\%} \\
+P(meaningful oversupply) if surpluses are not absorbed & 5\% & 29\% & 46\% & 49\% & 48\% \\
+P(shortage worse than 10\%) & 13\% & 8\% & 10\% & 10\% & 11\% \\
+FTE supply, in units of 2026 demand (all futures) & 0.97 (0.93--1.00) & 1.02 (0.97--1.05) & 1.13 (1.05--1.20) & 1.19 (1.00--1.34) & 1.24 (0.89--1.52) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig01_demand_supply}
+\caption{Radiologist FTE demand (after the market adjustment; median, 50\% and 80\% intervals) and supply (median and 80\% interval, dashed), in units of 2026 demand, all futures. \backlink{fig:1}}\label{fig:1}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig11_regimes}
+\caption{Median FTE demand by AI-progress regime (share of simulated futures in brackets), with median supply across all futures. \backlink{fig:11}}\label{fig:11}
+\end{figure}
+
+\subsection{What moves the outlook}
+
+After the speed of AI progress, the largest drivers of 2045 oversupply were future imaging utilization, the market adjustment and regulatory delay (\figref{fig:6b}). The structural choice that mattered most was how surpluses are absorbed: with no return of work to radiologists, 2045 oversupply was 32\% without the transformative branch and 46\% with it; with return capped at 10\% above today's level, 15\% and 31\%. High-efficiency assistive AI without transformative AI, with interpretation and drafting savings reaching 55\% and 80\% in the fast regime and the upper half of trend, raised oversupply without the transformative branch to 14\% in 2035 and 18\% in 2045, and combining that assistive boost with no surplus absorption gave 42\% without the transformative branch and 54\% across all futures in 2045: narrow AI alone can produce a meaningful surplus when clinical work does not flow back. Across all prior sets and structures the full-mixture 2045 probability ranged from 15\% to 67\%, most of it from the AI-progress prior (\figref{fig:14}). Induced demand offset a median 49\% of the labor AI saved by 2045 and exceeded it in only 4\% of futures.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig06b_tornado_oversupply}
+\caption{One-at-a-time sensitivity of P(meaningful oversupply) in 2045, all futures. Each assumption group is pinned at its 10th and 90th percentiles among futures consistent with events; bold rows are six commonly debated assumptions. \backlink{fig:6b}}\label{fig:6b}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[max width=\linewidth]{fig14_robustness}
+\caption{P(meaningful oversupply) in 2035, 2045 and 2055 under alternative prior sets (circles) and model structures (diamonds), all futures. \backlink{fig:14}}\label{fig:14}
+\end{figure}
+
+\subsection{Careers, pay and workload}
+
+Oversupply at the start of independent practice was unlikely for current residents (0\% / \textless1\% for fourth-years, stall--fast / all futures) and more likely for college juniors (8\% / 26\%); the chance of at least one oversupplied year before 2066 was about 24\% / 39\% at every stage (\tabref{tab:2}). The model's signals of a surplus are relative pay and the hiring market, not unemployment: across all futures median relative pay in 2045 was 0.85 times its 2026 level as today's shortage premium erodes. Fee policy can matter as much. If fees stay fixed, AI lets radiologists read today's volume in 0.76 / 0.74 of today's hours by 2045 (stall--fast / all futures, medians); if fee cuts recapture all of the time saved, hours stay the same and holding income requires 1.32 / 1.36 times today's daily volume, the workload margin that would move before headcount (Supplement §9.2).
+
+\begin{table}[tbp]\footnotesize\renewcommand{\arraystretch}{1.15}
+\caption{Probability of meaningful oversupply by training stage in fall 2026, stall, trend and fast AI only / all futures, assuming a one-year fellowship: at the start of independent practice, 10 and 20 years later, and in at least one year between the start and 2066. \backlink{tab:2}}\label{tab:2}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.2450}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1200}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.3350}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.0950}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.0950}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\linewidth - 10\tabcolsep) * \real{0.1100}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Stage in fall 2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Typical first attending year
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P(meaningful oversupply) at start
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+10 years in
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+20 years in
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+In at least one year to 2066
+\end{minipage} \\
+\midrule
+Pre-med (college junior) & 2038 & 8\% / 26\% & 13\% / 29\% & 16\% / 31\% & 24\% / 39\% \\
+Medical student, year 1 & 2036 & 6\% / 24\% & 12\% / 28\% & 15\% / 30\% & 24\% / 39\% \\
+Medical student, year 4 & 2033 & 2\% / 19\% & 11\% / 28\% & 14\% / 30\% & 24\% / 39\% \\
+Radiology resident, R1 & 2031 & \textless1\% / 9\% & 10\% / 27\% & 13\% / 29\% & 24\% / 39\% \\
+Radiology resident, R4 & 2028 & 0\% / \textless1\% & 8\% / 26\% & 13\% / 29\% & 24\% / 39\% \\
+Practicing radiologist & 2026 & 0\% / 0\% & 6\% / 24\% & 12\% / 28\% & 24\% / 39\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Discussion}
+
+The model's value is less its probabilities than what they decompose into. In futures without very rapid general AI, narrow assistive AI that saves substantial time, with no autonomous label, leaves a meaningful surplus unlikely for a decade and a minority outcome later, because imaging keeps growing and the market moves work back to radiologists as they become plentiful. The large surpluses are in the transformative branch, where the institutions this model holds fixed would not hold.
+
+\subsection{Comparison with earlier projections}
+
+Claims-based projections foresee a lasting shortage \citep{christensenProjectedUSImaging2025, christensenProjectedUSRadiologist2025, rulaRadiologistShortageWorkforce2026}. Our baseline without further AI agrees, but AI time savings and the market adjustment change the outlook. We reach Langlotz's central conclusion that AI changes rather than eliminates the work \citep{langlotzEffectAIRadiologist2025} while quantifying the tail where it does not.
+
+\subsection{Margins a national aggregate misses}
+
+\emph{Market bifurcation.} Remote interpretation of commodity studies (radiographs, routine emergency CT) is exposed to teleradiology and AI drafting; physically anchored work (image-guided procedures, breast and musculoskeletal intervention, on-site multidisciplinary consultation) is not. A national surplus could coexist with local shortages of the latter.
+
+\emph{Industrial organization.} Radiologists are consolidating into ever larger groups: the share in groups of 100 or more rose from 39\% to 51\% in four years \citep{rosenkrantzRadiologyPracticeConsolidation2020}. Large groups and national teleradiology platforms can deploy assistive AI faster and are better placed to capture its savings, which could speed both adoption and fee pressure.
+
+\emph{Apprenticeship.} If AI handles normal studies and drafts routine reports, residents see fewer of the cases that build pattern recognition, and readers of every experience level defer to wrong AI suggestions \citep{dratschAutomationBiasMammography2023}. Training may need deliberate unassisted reading.
+
+\emph{Correlated career risk.} In the transformative branch other cognitive specialties are disrupted at the same time, so that branch is a weaker reason to avoid radiology than single-specialty framing suggests.
+
+\subsection{Limitations}
+
+The model is a national aggregate, and the shortage is local and uneven \citep{rulaRadiologistShortageWorkforce2026, zamaniUSRadiologyImaging2026}. Supply is a pooled workforce whose fitted age structure balances supply-history sources that disagree. The hiring series counts moves between jobs as well as first jobs; refitting without it gave 30\% oversupplied in 2045 (main model 28\%). Subjective inputs dominate the spread, and the AI-regime weights rest on one panel. The adjustment's limits come from imbalances of about ±15\% (with posteriors above \textasciitilde0.1 mostly reflecting their uniform priors, and the imaging other clinicians read, 33\% of radiologists' own Medicare work in 2025, falling to 15\% without cardiac imaging), an extrapolation for larger AI-driven shifts. Validation is limited to 33 measurements, four start years and three other occupations. Scanner capacity caps AI-induced exams but not baseline growth; international-graduate alternate pathways and AI vendor licensing fees are outside the model; and pay and the fee readout do not feed back into supply or demand. The horizon is 40 years; the long-range probabilities are structured judgment, not measurement.
+
+\subsection{Implications and signposts}
+
+For trainees, the next decade looks more like the present than like the scenarios that dominate public discussion. For planners, the results argue against both large cuts to training positions and large expansions justified by the current shortage alone. The forecast names what to watch: multi-site real-world drafting time savings of 15\% or more under assistive clearance; FDA authorization of autonomous reads of normal studies; payment for AI-only reads and liability safe harbors; and further Medicare efficiency adjustments aimed at high-volume CT and MR codes, beyond the 2.5\% cut to work RVUs for services not billed by time that the 2026 fee schedule introduced \citep{centersformedicaremedicaidservicesMedicareMedicaidPrograms2025} and the 2027 final rule kept in force \citep{societyofinterventionalradiologyCMSReleasesCY2026}, on top of conversion-factor cuts such as 2027's 2.31\% for clinicians outside qualifying APMs as the temporary 2026 increase expired \citep{americanmedicalassociation2027MedicarePhysician2026}. Each would raise oversupply risk or workload; stalled authorizations and continued imaging growth would lower it. Each release archives checkable near-term predictions so the forecast can be scored (Supplement §9.3, §10.1).
+
+\section{Conclusion}
+
+A transparent scenario model fitted to three decades of radiology's job market finds that a large AI-driven surplus of U.S. radiologists is a minority outcome concentrated in very rapid general AI progress, and that how surpluses are absorbed and who keeps AI's time savings matter about as much as AI itself. Model, data and an interactive version are public.
+
+\section{Data and code availability}
+
+All code, data, parameter sources and the full technical report (Supplementary Appendix) are available at \url{https://github.com/ethanuser/radiology}; an interactive version is at \url{https://ethanuser.github.io/radiology/}.
+
+\section{Use of AI tools}
+
+The model code and text were drafted with the assistance of AI systems (Claude, Anthropic) from the cited sources, reviewed externally by two further AI systems (GPT 6.2 Astra, OpenAI; Gemini 4 Neon, Google), and checked by the author, who takes responsibility for the content.

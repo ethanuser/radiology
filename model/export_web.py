@@ -14,6 +14,7 @@ from pathlib import Path as _Path
 from .references import REFERENCES, USES, format_ama, href
 from .stages import STAGES
 from .simulate import REPORT_YEARS, YEARS
+from .version import VERSION
 
 QSET = (5, 10, 25, 50, 75, 90, 95)
 
@@ -31,7 +32,8 @@ def _quants(arr):
 
 
 def forecast_json(s, o, summary, probs, jev, regimes, tor, eta, ev, val) -> dict:
-    out = {"years": YEARS.tolist(), "report_years": list(REPORT_YEARS), "n_sims": int(len(o["D"])), "n_drawn": int(o.get("n_drawn", len(o["D"]))),
+    out = {"version": VERSION, "release_date": "December 2026",
+           "years": YEARS.tolist(), "report_years": list(REPORT_YEARS), "n_sims": int(len(o["D"])), "n_drawn": int(o.get("n_drawn", len(o["D"]))),
            "oversupply_threshold": OVERSUPPLY, "severe_threshold": SEVERE}
     out["series"] = {k: _quants(o[k]) for k in ("D", "S", "Sd", "R", "P", "auto", "B", "W")}
     out["series"]["time_saved"] = _quants(1 - 1 / o["P"])
@@ -75,6 +77,8 @@ def forecast_json(s, o, summary, probs, jev, regimes, tor, eta, ev, val) -> dict
         "p10": _r(np.percentile(st, 10, axis=0), 1), "p50": _r(np.percentile(st, 50, axis=0), 1),
         "p90": _r(np.percentile(st, 90, axis=0), 1),
     }
+    out["market"] = {k: {f"q{q}": _r(float(np.percentile(np.asarray(s[k]), q)), 3) for q in (10, 50, 90)}
+                     for k in ("adj_speed", "adj_max", "adj_max_up", "adj0", "ratio0")}
     out["params"] = []
     for p in PARAMS:
         q10, q50, q90 = p.quantiles()
@@ -113,24 +117,69 @@ def samples_json(s, o, n_keep: int = 1500, seed: int = 3) -> dict:
     return {"years": YEARS.tolist(), "n": n_keep, "inputs": inputs, "outputs": outputs}
 
 
-def write(out_dir: Path, forecast: dict, samples: dict):
+GRID_RETURNS = ("base", "surplus_cap10", "shortage_only")  # does surplus work come back? as fitted / up to 10% / none
+
+
+def grid_json(s, o, ratios: dict) -> dict:
+    """Chances by year for every setting of the site's "your read" panel, counted over all simulated futures.
+
+    ratios: supply / demand under each surplus rule in GRID_RETURNS, for the same futures as `o`. Cells are indexed
+    [AI regime (all, slow, trend, fast, transformative)][imaging growth (all, low, middle, high third)][surplus rule]."""
+    reg, u = o["regime"], np.asarray(s["util_g0"])
+    lo, hi = np.quantile(u, [1 / 3, 2 / 3])
+    ai = [np.ones(len(reg), bool)] + [reg == k for k in range(4)]
+    img = [np.ones(len(u), bool), u <= lo, (u > lo) & (u <= hi), u > hi]
+    pm = lambda a: np.rint(1000 * a).astype(int).tolist()  # noqa: E731  (per thousand)
+    cells = []
+    for a in ai:
+        row = []
+        for g in img:
+            k = a & g
+            row.append([dict(n=int(k.sum()), over=pm((ratios[r][k] > 1.10).mean(axis=0)), short=pm((ratios[r][k] < 0.90).mean(axis=0)),
+                             mid=pm(np.median(ratios[r][k], axis=0)), lo=pm(np.percentile(ratios[r][k], 10, axis=0)),
+                             hi=pm(np.percentile(ratios[r][k], 90, axis=0))) for r in GRID_RETURNS])
+        cells.append(row)
+    # mean demand, step by step: growth without new AI, time AI saves, work AI creates, work moving with the market
+    steps = {}
+    for scope, k in (("all", ai[0]), ("no_tai", reg != 3)):
+        m = lambda a: float(np.mean(a[k, i]))  # noqa: E731, B023
+        steps[scope] = {}
+        for y in (2035, 2045, 2055):
+            i = y - int(YEARS[0])
+            steps[scope][str(y)] = {"baseline": _r(m(o["B"]) - 1), "saved": _r(-m(o["L"])), "created": _r(m(o["I"])),
+                                    "market": _r(m(o["D"]) - m(o["D_struct"])), "demand": _r(m(o["D"])), "supply": _r(m(o["Sd"]))}
+    return {"steps": steps, "years": YEARS.tolist(), "returns": list(GRID_RETURNS), "imaging_cuts": [round(float(lo), 2), round(float(hi), 2)], "cells": cells}
+
+
+def write(out_dir: Path, forecast: dict, samples: dict, grid: dict | None = None):
     out_dir.mkdir(parents=True, exist_ok=True)
+    if grid is not None:
+        (out_dir / "grid.json").write_text(json.dumps(grid, separators=(",", ":")))
     (out_dir / "forecast.json").write_text(json.dumps(forecast, separators=(",", ":"), ensure_ascii=False))
     (out_dir / "samples.json").write_text(json.dumps(samples, separators=(",", ":")))
 
 
-def history_json(h: dict) -> dict:
-    """The parts of the history test the website shows."""
-    rec, rec0, past = h["reconstruction"], h["no_adjustment"], h["past"]
-    ep = [{k: e[k] for k in ("key", "years", "band", "state", "split", "evidence", "sources", "p_train")} |
-          {"p_train_noadj": e0["p_train"]} for e, e0 in zip(rec["episodes"], rec0["episodes"])]
+def history_json(m: dict, h: dict) -> dict:
+    """The parts of the market history fit the website shows."""
+    mn, n0 = m["main"], m["noadj"]
+    keep = ("lam", "b", "b_up", "f", "beta", "ratio2026", "adj2026", "work_2022_2026", "share_limit_binds", "b_up_bins")
     return {
-        "years": rec["years"], "bands_train": rec["bands"]["train"], "bands_train_noadj": rec0["bands"]["train"],
-        "bands_all": rec["bands"]["all"], "episodes": ep,
-        "lam_train": rec["lam_train"], "b_train": rec["b_train"], "ratio2026_all": rec["ratio2026_all"],
-        "brier": {"adjust": rec["brier_validation"]["train"], "noadj": rec0["brier_validation"]["train"]},
-        "scores": past["scores"], "best_width": past["best_width"], "trained": past["trained"],
-        "work_2022_2026": rec["drivers"]["work_2022_2026"]["all"],
-        "supply": h["supply"],
-        "pay": {"beta_train": h["pay"]["beta_train"], "beta_all": h["pay"]["beta_all"], "validation": h["pay"]["validation"]},
+        "years": mn["years"], "bands": mn["bands"], "bands_noadj": n0["bands"], "points": mn["points"],
+        "series": m["series"], "fit": {k: mn[k] for k in keep if k in mn}, "b_up_max": m["b_up_max"],
+        "backtest": m["backtest"], "supply": h["supply"],
     }
+
+
+def main():
+    """Rewrite docs/data/grid.json alone (same futures as run_model.py; seconds, not minutes)."""
+    from . import analysis
+    from .simulate import simulate
+    s, o = analysis.run()
+    ratios = {r: simulate(s, structure=r)["R"] if r != "base" else o["R"] for r in GRID_RETURNS}
+    path = _Path(__file__).resolve().parents[1] / "docs" / "data" / "grid.json"
+    path.write_text(json.dumps(grid_json(s, o, ratios), separators=(",", ":")))
+    print("wrote", path)
+
+
+if __name__ == "__main__":
+    main()

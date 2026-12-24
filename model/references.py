@@ -25,18 +25,19 @@ def WP(authors, title, series, publisher, year, doi=None, url=None, published=No
                 doi=doi, url=url, published=published)
 
 
-def WEB(authors, title, site, url, published=None, updated=None):
+def WEB(authors, title, site, url, published=None, updated=None, accessed=None):
     """Web page / news article. `authors` may be [] (AMA then starts with the title) or an organization."""
-    return dict(type="web", authors=authors, title=title, site=site, url=url, published=published, updated=updated)
+    return dict(type="web", authors=authors, title=title, site=site, url=url, published=published, updated=updated,
+                accessed=accessed)
 
 
-def REPORT(authors, title, publisher, year, url, number=None, published=None):
+def REPORT(authors, title, publisher, year, url, number=None, published=None, accessed=None):
     return dict(type="report", authors=authors, title=title, publisher=publisher, year=year, url=url, number=number,
-                published=published)
+                published=published, accessed=accessed)
 
 
-def BOOK(authors, title, publisher, year, url=None):
-    return dict(type="book", authors=authors, title=title, publisher=publisher, year=year, url=url)
+def BOOK(authors, title, publisher, year, url=None, accessed=None):
+    return dict(type="book", authors=authors, title=title, publisher=publisher, year=year, url=url, accessed=accessed)
 
 
 def VIDEO(authors, title, event, site, published, url):
@@ -70,6 +71,28 @@ REFERENCES: dict[str, dict] = {
     "smith_bindman_2025": J(["Smith-Bindman R", "Chu PW", "Azman Firdaus H", "Stewart C", "Malekhedayat M", "Alber S", "Bolch WE"],
                             "Projected lifetime cancer risks from current computed tomography imaging",
                             "JAMA Intern Med", 2025, 185, 6, "710-719", "10.1001/jamainternmed.2025.0505"),
+    # ---- Medicare claims check (v2.1, model/claims.py)
+    "cms_psps": WEB(["Centers for Medicare & Medicaid Services"], "Physician/Supplier Procedure Summary, 2010-2025", "data.cms.gov",
+                    "https://data.cms.gov/summary-statistics-on-use-and-payments/physiciansupplier-procedure-summary", accessed="December 23, 2026"),
+    "cms_enrollment": WEB(["Centers for Medicare & Medicaid Services"], "Medicare Monthly Enrollment", "data.cms.gov",
+                          "https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment", accessed="December 23, 2026"),
+    "cms_ma_physician": WEB(["Centers for Medicare & Medicaid Services"],
+                            "CMS Program Statistics: Medicare Advantage physician, non-physician practitioner and supplier, 2016-2023", "data.cms.gov",
+                            "https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-service-type-reports/cms-program-statistics-medicare-advantage-physician-non-physician-practitioner-supplier",
+                            accessed="December 23, 2026"),
+    "meps": WEB(["Agency for Healthcare Research and Quality"], "Medical Expenditure Panel Survey, household component public use files, 2013-2023",
+                "meps.ahrq.gov", "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files.jsp", accessed="December 23, 2026"),
+    "christensen_tat_2026": J(["Christensen EW", "Drake AR", "Rula EY", "Yuan CX", "Wald C", "Johnson MH", "Nicola GN"],
+                              "National turnaround time trends for Medicare fee-for-service beneficiaries, 2014-2023", "J Am Coll Radiol",
+                              2026, 23, 7, "1244-1252", "10.1016/j.jacr.2026.02.038"),
+    "drake_tat_2026": J(["Drake AR", "Yuan CX", "Wald C", "Nicola GN", "Johnson MH", "Rula EY", "Christensen EW"],
+                        "National turnaround time trends for Medicare fee-for-service beneficiaries: updated through 2024", "J Am Coll Radiol",
+                        2026, 23, 12, "2308-2311", "10.1016/j.jacr.2026.06.015"),
+    "christensen_self_2025": J(["Christensen EW", "Liu CM", "Rula EY", "Rao VM"],
+                               "Self-interpretation of imaging studies by ordering providers: frequency and associated provider and practice characteristics",
+                               "AJR Am J Roentgenol", 2025, 224, 6, "e2532769", "10.2214/AJR.25.32769"),
+    "cutler_2026": J(["Cutler DM", "Klarnet L"], "Scanning the health care system in the US", "JAMA Health Forum", 2026, 7, 4, "e261235",
+                     "10.1001/jamahealthforum.2026.1235"),
     "rosenkrantz_2025": J(["Rosenkrantz AB", "Cummings RW"],
                           "Utilization of emergency department imaging from 2013 to 2023: a national Medicare analysis",
                           "Radiology", 2025, 316, 3, "e251395", "10.1148/radiol.251395"),
@@ -82,6 +105,13 @@ REFERENCES: dict[str, dict] = {
     "rosenkrantz_2016": J(["Rosenkrantz AB", "Hughes DR", "Duszak R Jr"],
                           "The U.S. radiologist workforce: an analysis of temporal and geographic variation by using "
                           "large national datasets", "Radiology", 2016, 279, 1, "175-184", "10.1148/radiol.2015150921"),
+    "rosenkrantz_2020": J(["Rosenkrantz AB", "Fleishon HB", "Silva E 3rd", "Bender CE", "Duszak R Jr"],
+                          "Radiology practice consolidation: fewer but bigger groups over time", "J Am Coll Radiol", 2020, 17, 3,
+                          "340-348", "10.1016/j.jacr.2019.02.030"),
+    "dratsch_2023": J(["Dratsch T", "Chen X", "Rezazade Mehrizi M", "Kloeckner R", "Mähringer-Kunz A", "Püsken M", "Baeßler B",
+                       "Sauer S", "Maintz D", "Pinto Dos Santos D"],
+                      "Automation bias in mammography: the impact of artificial intelligence BI-RADS suggestions on reader "
+                      "performance", "Radiology", 2023, 307, 4, "e222176", "10.1148/radiol.222176"),
     "sharafinski_2016": J(["Sharafinski ME Jr", "Nussbaum D", "Jha S"],
                           "Supply/demand in radiology: a historical perspective and comparison to other labor markets",
                           "Acad Radiol", 2016, 23, 2, "245-251", "10.1016/j.acra.2015.10.009"),
@@ -305,6 +335,15 @@ REFERENCES: dict[str, dict] = {
                         2025, 2, 6, None, "10.1056/AIoa2400785"),
     "mello_2024": J(["Mello MM", "Guha N"], "Understanding liability risk from using health care artificial intelligence tools",
                     "N Engl J Med", 2024, 390, 3, "271-278", "10.1056/NEJMhle2308901"),
+    "ama_pfs_2027": REPORT(["American Medical Association"],
+                           "2027 Medicare Physician Payment Schedule and Quality Payment Program final rule summary",
+                           "American Medical Association", 2026,
+                           "https://www.ama-assn.org/system/files/ama-2027-mpfs-final-rule-summary.pdf",
+                           published="November 2026", accessed="November 29, 2026"),
+    "sir_pfs_2027": WEB(["Society of Interventional Radiology"],
+                        "CMS releases CY 2027 Medicare Physician Fee Schedule final rule", "SIR News",
+                        "https://www.sirweb.org/publications/news/cms-releases-cy-2027-medicare-physician-fee-schedule-final-rule/",
+                        published="November 9, 2026", accessed="November 29, 2026"),
     "cms_pfs_2026": J(["Centers for Medicare & Medicaid Services"],
                       "Medicare and Medicaid programs; CY 2026 payment policies under the physician fee schedule and other "
                       "changes to Part B payment and coverage policies; Medicare Shared Savings Program requirements; and "
@@ -418,6 +457,77 @@ REFERENCES: dict[str, dict] = {
                         "What did forecasters get right and wrong in the largest existential risk forecasting tournament?",
                         "Forecasting Research Institute Substack",
                         "https://forecastingresearch.substack.com/p/what-did-forecasters-get-right-and", published="2025"),
+    # ===================================================================== v1.8: measured job market, diffusion, AI forecasts
+    "saket_2005": J(["Saket DD", "Nwanze CC", "Maynard CD", "Sunshine JH", "Forman HP"],
+                    "Update on the diagnostic radiologist employment market: findings through 2004", "AJR Am J Roentgenol", 2005,
+                    185, 6, "1408-1415", "10.2214/AJR.05.0815"),
+    "licurse_2006": J(["Licurse A", "Saket DD", "Sunshine JH", "Maynard CD", "Forman HP"],
+                      "Update on the diagnostic radiology employment market: findings through 2005", "AJR Am J Roentgenol", 2006,
+                      187, 3, "W249-W254", "10.2214/AJR.06.0344"),
+    "sunshine_2002": J(["Sunshine JH", "Lewis RS", "Schepps B", "Forman HP"],
+                       "Data from a professional society placement service as a measure of the employment market for physicians",
+                       "Radiology", 2002, 224, 1, "193-198", "10.1148/radiol.2241011150"),
+    "sunshine_2008": J(["Sunshine JH", "Maynard CD"], "Update on the diagnostic radiology employment market: findings through 2007-2008",
+                       "J Am Coll Radiol", 2008, 5, 7, "827-833", "10.1016/j.jacr.2008.02.007"),
+    "saketkhoo_2002": J(["Saketkhoo DD", "Covey AM", "Sunshine J", "Forman HP"],
+                        "Updated findings from a help wanted index of job advertisements and an analysis of the policy implications: "
+                        "is the job-market shortage for diagnostic radiologists stabilizing?", "AJR Am J Roentgenol", 2002, 179, 4,
+                        "851-858", "10.2214/ajr.179.4.1790851"),
+    "saketkhoo_2003": J(["Saketkhoo DD", "Sunshine JH", "Covey AM", "Forman HP"],
+                        "Findings in 2002 from a help wanted index of job advertisements: is the job-market shortage of diagnostic "
+                        "radiologists easing?", "AJR Am J Roentgenol", 2003, 181, 2, "351-357", "10.2214/ajr.181.2.1810351"),
+    "soni_2010": J(["Soni K", "Bhargavan M", "Forman HP", "Sunshine JH"],
+                   "Who's underworked and who's overworked now? An update on radiologist shortage and surplus", "AJR Am J Roentgenol",
+                   2010, 194, 3, "697-703", "10.2214/AJR.09.2437"),
+    "sunshine_meghea_2006": J(["Sunshine JH", "Meghea C"], "How could the radiologist shortage have eased?", "AJR Am J Roentgenol",
+                              2006, 187, 5, "1160-1165", "10.2214/AJR.06.0559"),
+    "bluth_2013": J(["Bluth EI", "Truong H", "Nsiah E", "Hughes D", "Short BW"], "The 2013 ACR Commission on Human Resources workforce survey",
+                    "J Am Coll Radiol", 2013, 10, 10, "750-756", "10.1016/j.jacr.2013.06.010"),
+    "bluth_2017": J(["Bluth EI", "Bansal S", "Bender CE"], "The 2017 ACR Commission on Human Resources workforce survey",
+                    "J Am Coll Radiol", 2017, 14, 12, "1613-1619", "10.1016/j.jacr.2017.06.012"),
+    "maitino_2003": J(["Maitino AJ", "Levin DC", "Parker L", "Rao VM", "Sunshine JH"],
+                      "Practice patterns of radiologists and nonradiologists in utilization of noninvasive diagnostic imaging among "
+                      "the Medicare population 1993-1999", "Radiology", 2003, 228, 3, "795-801", "10.1148/radiol.2283021254"),
+    "petrongolo_2001": J(["Petrongolo B", "Pissarides CA"], "Looking into the black box: a survey of the matching function",
+                         "J Econ Lit", 2001, 39, 2, "390-431", "10.1257/jel.39.2.390"),
+    "goodman_weare_2010": J(["Goodman J", "Weare J"], "Ensemble samplers with affine invariance", "Commun Appl Math Comput Sci",
+                            2010, 5, 1, "65-80", "10.2140/camcos.2010.5.65"),
+    "fenton_2013": J(["Fenton JJ", "Xing G", "Elmore JG", "Bang H", "Chen SL", "Lindfors KK", "Baldwin LM"],
+                     "Short-term outcomes of screening mammography using computer-aided detection: a population-based study of "
+                     "Medicare enrollees", "Ann Intern Med", 2013, 158, 8, "580-587", "10.7326/0003-4819-158-8-201304160-00002"),
+    "fenton_2014": J(["Fenton JJ", "Lee CI", "Xing G", "Baldwin LM", "Elmore JG"],
+                     "Computer-aided detection in mammography: downstream effect on diagnostic testing, ductal carcinoma in situ "
+                     "treatment, and costs", "JAMA Intern Med", 2014, 174, 12, "2032-2034", "10.1001/jamainternmed.2014.5410"),
+    "rao_2010": J(["Rao VM", "Levin DC", "Parker L", "Cavanaugh B", "Frangos AJ", "Sunshine JH"],
+                  "How widely is computer-aided detection used in screening and diagnostic mammography?", "J Am Coll Radiol", 2010,
+                  7, 10, "802-805", "10.1016/j.jacr.2010.05.019"),
+    "radbiz_cad_2007": WEB([], "AIM: Medicare coverage fuels mammo CAD usage--appropriate?", "Radiology Business",
+                           "https://radiologybusiness.com/topics/medical-imaging/oncology-imaging/aim-medicare-coverage-fuels-mammo-cad-usage-appropriate", accessed="November 21, 2026"),
+    "onc_2016": REPORT(["Office of the National Coordinator for Health Information Technology"],
+                       "Adoption of electronic health record systems among U.S. non-federal acute care hospitals: 2008-2015",
+                       "Office of the National Coordinator for Health Information Technology", 2016,
+                       "https://www.healthit.gov/sites/default/files/briefs/2015_hospital_adoption_db_v17.pdf",
+                       number="ONC Data Brief No. 35", published="May 2016", accessed="November 21, 2026"),
+    "itn_dbt_2018": WEB(["Zagoudis J"], "Greater evidence, payment expansion driving tomosynthesis adoption", "Imaging Technology News",
+                        "https://www.itnonline.com/article/greater-evidence-payment-expansion-driving-tomosynthesis-adoption",
+                        published="March 7, 2018", accessed="November 21, 2026"),
+    "fda_mqsa_2026": WEB(["US Food and Drug Administration"], "Mammography Quality Standards Act (MQSA) national statistics", "FDA",
+                         "https://www.fda.gov/radiation-emitting-products/mammography-information-patients/mammography-quality-standards-act-mqsa-national-statistics",
+                         updated="November 9, 2026", accessed="November 21, 2026"),
+    "nasem_2005": BOOK(["Institute of Medicine", "National Research Council"], "Improving Breast Imaging Quality Standards",
+                       "National Academies Press", 2005, "https://www.nationalacademies.org/read/11308/chapter/5", accessed="November 21, 2026"),
+    "butler_2009": WEB([], "Quality control of full field digital mammography units", "AAPM meeting presentation",
+                       "https://www.aapm.org/meetings/amos2/pdf/41-10045-69940-316.pdf", accessed="November 21, 2026"),
+    "butler_2011": WEB(["Butler PF"], "Update on MQSA and mammography accreditation", "AAPM meeting presentation",
+                       "https://www.aapm.org/meetings/amos2/pdf/60-14855-85355-714.pdf", accessed="November 21, 2026"),
+    "kish_2016": WEB(["Kish C"], "Evolution of mammography quality under MQSA, lessons learned", "Prevent Cancer Foundation quantitative imaging workshop",
+                     "https://www.preventcancer.org/wp-content/uploads/2016/06/Kish-C.-Quantitative-Imaging-Workshop-6-13-16_.pdf",
+                     published="June 13, 2016", accessed="November 21, 2026"),
+    "leap_2026": WEB(["Forecasting Research Institute"], "Slow, moderate or rapid AI progress", "Longitudinal Expert AI Panel",
+                     "https://leap.forecastingresearch.org/forecasts/baseline-scenarios", updated="August 11, 2026", accessed="November 21, 2026"),
+    "aifutures_2026": WEB(["AI Futures Project"], "AI Futures Model: superhuman AI researcher forecast (Kokotajlo, August 2026)",
+                          "AI Futures Model", "https://www.aifuturesmodel.com/forecast/daniel-08-16-26?timeline=SAR",
+                          published="August 16, 2026", accessed="November 21, 2026"),
 }
 
 
@@ -449,7 +559,7 @@ def format_ama(key: str, fmt: str = "html") -> str:
     def doi(d):
         return "doi:" + (link("https://doi.org/" + d, d) if fmt == "html" else f"[{d}](https://doi.org/{d})")
 
-    acc = f"Accessed {ACCESSED}."
+    acc = f"Accessed {r.get('accessed') or ACCESSED}."
     parts: list[str] = []
     au = _authors(r.get("authors", []), r.get("group"))
     t = r["type"]
@@ -524,9 +634,19 @@ USES = {
     "rcr_2026": "UK census: 32% consultant radiologist shortfall; 75% of departments use AI clinically without an overall workload reduction.",
     "smith_bindman_2019": "Per-capita CT use grew 3.7%–5.2%/yr and MRI 1.3%–2.2%/yr in U.S. health systems before 2016; anchors utilization growth.",
     "smith_bindman_2025": "About 93 million CT exams were performed in the U.S. in 2023.",
+    "cms_psps": "Every Part B fee-for-service claim line, 2010-2025: imaging work by modality and by who read it, and use of paid AI codes.",
+    "cms_enrollment": "Part B fee-for-service beneficiaries by age, the denominator for work per person.",
+    "cms_ma_physician": "Imaging services per Medicare Advantage enrollee, 2016-2023: CT and MRI grew faster than in fee-for-service.",
+    "meps": "National household survey: imaging at office, outpatient and emergency visits by age, used to carry the Medicare trend to all ages.",
+    "christensen_tat_2026": "Mean time to interpretation of Medicare imaging rose 113% from 2014 to 2023, mostly in 2022-2023 (CT +318%).",
+    "drake_tat_2026": "Update of the turnaround-time series through 2024.",
+    "christensen_self_2025": "In 2022, ordering providers read 43.6% of their own office-based (non-breast) Medicare imaging; radiologists read 36.4%.",
+    "cutler_2026": "Argues that the cost and use of imaging are declining; the claims series in section 6.4 tests this for radiologists' work.",
     "rosenkrantz_2025": "Emergency-department CT per 100 Medicare beneficiaries nearly doubled 2013–2023 while ED visits fell.",
     "mcdonald_2015": "Images per CT/MR study rose about tenfold 1999–2010; a radiologist must read an image every 3–4 seconds. Anchors work-per-exam growth.",
     "dhanoa_2013": "Time-motion study: 36.4% of radiologist time on image interpretation; anchors the task shares.",
+    "rosenkrantz_2020": "Share of radiologists in groups of 100 or more rose from 38.6% (2014) to 50.5% (2018); the number of practices fell 14.6%.",
+    "dratsch_2023": "When an AI system suggested an incorrect BI-RADS category, readers of every experience level got far fewer of those mammograms right (inexperienced: 79.7% to 19.8% correct).",
     "rosenkrantz_2016": "Radiologists rose 39.2% from 1995 (27,906) to 2011 (38,875); trainee numbers bottomed at 3,080 in 1997 and rose 84% by 2011: the pipeline reacts to the job market.",
     "sharafinski_2016": "The radiology job market was oversupplied in the mid-2010s as positions kept expanding; domestic interest fell.",
     "shi_2015": "2015 Match: 86% of advanced DR positions filled; 55 of 166 programs unfilled; U.S. graduates took 67% of positions.",
@@ -603,7 +723,9 @@ USES = {
     "deephealth_2026": "FDA-cleared breast-ultrasound AI that generates draft reports under radiologist control (2026).",
     "bernstein_2025": "Mock jurors judged radiologists more harshly when they missed findings AI had flagged: liability shapes adoption.",
     "mello_2024": "Analysis of how liability for AI-assisted care is likely to be allocated; unsettled law slows autonomy.",
-    "cms_pfs_2026": "Medicare's 2026 fee schedule created payment for AI coronary-plaque analysis (CPT 75577): payment for AI is possible.",
+    "ama_pfs_2027": "CMS released the CY 2027 fee schedule final rule on November 4, 2026 (Federal Register, November 9): the conversion factor falls 2.31% for physicians outside qualifying APMs, 1.83% for APM participants.",
+    "sir_pfs_2027": "The CY 2027 final rule (November 4, 2026) continues the 2.5% efficiency adjustment to non-time-based services and cuts the nonqualifying-APM conversion factor to $32.6286.",
+    "cms_pfs_2026": "Medicare's 2026 fee schedule created payment for AI coronary-plaque analysis (CPT 75577), and cut work RVUs and physician time 2.5% for services not billed by time (the efficiency adjustment).",
     "pc_share": "The radiologist's professional fee is roughly 20%–25% of Medicare global imaging payments, less where facility fees apply.",
     "acemoglu_restrepo_2018": "Task framework: automation displaces labor from tasks; new tasks reinstate it.",
     "acemoglu_restrepo_2019": "Displacement, productivity and reinstatement effects of automation on labor demand.",
@@ -628,7 +750,7 @@ USES = {
     "karger_2023": "Long-run tournament: domain experts and superforecasters disagreed most about AI.",
     "fri_xpt_2025": "Superforecasters and domain experts had nearly identical overall accuracy; both underestimated AI benchmark progress (9.7% vs 24.6% average probability on observed outcomes); median aggregation beat individuals.",
     "grace_2025": "Survey of 2,778 AI researchers: 50% odds of human-level task performance by 2047; full automation of jobs much later.",
-    "leap_2025": "Expert panel forecasts of AI's impact are far below AI-lab leaders' predictions.",
+    "leap_2025": "Expert panel forecasts of AI's impact are far below AI-lab leaders' predictions; first-wave superforecasters gave rapid progress by 2030 14%.",
     "ai2027": "Scenario of very rapid AI progress; used only to inform the fast/transformative regimes.",
     "metr_2025": "Length of tasks frontier AI can complete doubled ~every 7 months (2019–2024).",
     "metr_2026": "Updated time-horizon measurements and their limitations (faster growth after 2023).",
@@ -645,4 +767,30 @@ USES = {
     "bls_ooh_2026_sw": "Software developers: 1,717,800 jobs in 2025.",
     "bls_ooh_2026_tr": "Interpreters and translators: 73,900 jobs in 2025.",
     "bls_ooh_2026_mt": "Medical transcriptionists: 42,000 jobs in 2025.",
+    "sunshine_2002": "Listings per job seeker at the ACR placement service tracked total jobs available (r = 0.76) and relative income in 1990-1998.",
+    "saket_2005": "Job listings per job seeker at the ACR placement service: 1.1 in 2003 and 2004, the lowest since 1997.",
+    "licurse_2006": "Listings per job seeker rose 8% in 2005; advertised jobs fell to their lowest since 1998.",
+    "sunshine_2008": "Listings per job seeker fell to 0.60 in 2008, against 0.22-3.8 in the preceding decade.",
+    "saketkhoo_2002": "15,205 diagnostic radiology positions were advertised in 1999-2001.",
+    "saketkhoo_2003": "5,117 positions advertised in 2002, 10.4% fewer than in 2001.",
+    "soni_2010": "Radiologists wanted about 3% more work in 2007 if pay moved in proportion: a 3% surplus, against balance in 2003.",
+    "sunshine_meghea_2006": "The 2000 shortage eased mainly because work per hour rose about 15% in 2000-2003.",
+    "bluth_2013": "1,407 radiologists hired in 2012.",
+    "bluth_2017": "1,569-2,037 radiologists hired in 2016.",
+    "maitino_2003": "Non-radiologists performed 27% of Medicare noninvasive diagnostic imaging in 1993 and 33% in 1999.",
+    "petrongolo_2001": "Survey of matching functions: hires respond to labor-market tightness with an elasticity of about 0.5.",
+    "goodman_weare_2010": "The ensemble MCMC sampler used to fit the market history.",
+    "fenton_2013": "CAD use in Medicare screening mammography rose from 3.6% (2001) to 60.5% (2006).",
+    "fenton_2014": "CAD use in Medicare screening mammography reached 79.7% in 2009.",
+    "rao_2010": "CAD was used in 74% of Medicare Part B screening mammograms in 2008.",
+    "radbiz_cad_2007": "CAD prevalence in screening mammography rose from 4.8% in 2001 to 26.9% in 2003 after Medicare coverage.",
+    "onc_2016": "Hospitals with at least a basic EHR: 9.4% in 2008, 44.4% in 2012, 83.8% in 2015.",
+    "itn_dbt_2018": "2,444 of 8,740 U.S. mammography facilities had tomosynthesis in June 2016; 3,866 facilities by December 2017.",
+    "fda_mqsa_2026": "8,702 of 9,140 certified mammography facilities had tomosynthesis units on 1 November 2026.",
+    "nasem_2005": "Facilities offering digital mammography: about 4% in October 2003 and 6% in October 2004.",
+    "butler_2009": "About half of U.S. mammography units were digital in 2009 (read from a slide).",
+    "butler_2011": "Over 76% of U.S. mammography units were digital in April 2011.",
+    "kish_2016": "About 98% of U.S. mammography units were digital by 2016.",
+    "leap_2026": "Experts and superforecasters (February-March 2026) gave rapid AI progress by 2030 about 23% and 19%; sets the regime weights.",
+    "aifutures_2026": "Model forecast: superhuman AI researcher median December 2028, 90% by November 2037.",
 }

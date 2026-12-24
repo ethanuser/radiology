@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-motion="calm">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Radiology 2066 · Technical report</title>
+<title>Radiology 2066: Technical report</title>
 <meta name="description" content="Full technical report: a probabilistic forecast of the U.S. diagnostic radiology workforce, 2026–2066, with methods, parameters, sensitivity analysis and AMA references.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Cpath d='M6 22 C11 20 13 12 16 12 C19 12 21 16 26 9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='0' fill='%232a78d6'/%3E%3Cpath d='M6 22 C11 20 13 12 16 12 C19 12 21 16 26 9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=1.6">
-<script>
-  try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-</script>
+<script>try { if (!localStorage.getItem("radiology.sound")) localStorage.setItem("radiology.sound", '{"on":false}'); } catch (e) {}</script>
+<link rel="stylesheet" href="vendor/ui-kit/kit.css?v=1.9">
+<script src="vendor/ui-kit/kit.js?v=1.9" data-app="radiology"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=1.9">
 </head>
 <body>
 <nav class="topnav" aria-label="Report navigation">
   <div class="wrap">
     <a class="brand" href="index.html">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--s1)"/><path d="M6 22 C11 20 13 12 16 12 C19 12 21 16 26 9" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="var(--c1)"/><path d="M6 22 C11 20 13 12 16 12 C19 12 21 16 26 9" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
       Radiology 2066
     </a>
     <div class="navlinks">
@@ -31,13 +31,16 @@
       <a href="#sec-careers">Career stages</a>
       <a href="#references">References</a>
     </div>
-    <a class="iconbtn" href="https://github.com/ethanuser/radiology" aria-label="Source on GitHub">GitHub</a>
+    <div class="toolbar">
+      <a class="icon-btn" href="https://github.com/ethanuser/radiology" title="Model and data on GitHub"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path class="f" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" type="button" data-theme-toggle></button>
+    </div>
   </div>
 </nav>
 <main class="report">
 <!--CONTENT-->
 </main>
-<button class="backpill" id="backPill" type="button" hidden>↩ Back to where you were</button>
+<button class="backpill" id="backPill" type="button" hidden><i data-icon="back"></i>Back to where you were</button>
 <footer><div class="wrap">Generated from <code>report/REPORT.src.md</code> by <code>tools/build_docs.py</code>. Numbers come from the model outputs in the repository.</div></footer>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -53,7 +56,7 @@
 </script>
 <script type="module">
   import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
-  const dark = document.documentElement.dataset.theme === "dark";
+  const dark = document.documentElement.dataset.mode === "dark";
   mermaid.initialize({ startOnLoad: true, theme: dark ? "dark" : "neutral", securityLevel: "strict" });
 </script>
 </body>

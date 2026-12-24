@@ -1,0 +1,26 @@
+\documentclass[11pt]{article}
+% Journal-length manuscript. The body is generated from report/REPORT.src.md's short companion,
+% report/MANUSCRIPT.src.md, by `python paper/build_tex.py --manuscript` (run `make -C paper manuscript`);
+% edit that source, not generated/*.tex. The full technical report is its Supplementary Appendix (supplement.tex).
+
+\input{preamble}
+\input{generated/version}
+\input{generated/unicode_ms}
+\hypersetup{pdftitle={Will AI Shrink the Market for Radiologists?}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+
+\title{\textbf{Will AI Shrink the Market for Radiologists? A Scenario-Decomposition Model of U.S. Radiologist Supply and
+Demand, 2026--2066}}
+\author{Ethan Nguyen\\\small Carle Illinois College of Medicine}
+\date{Manuscript draft, version \modelversion, \today}
+
+\begin{document}
+\maketitle
+
+\input{generated/manuscript_body}
+
+\ifHarvard\bibliographystyle{plainnat}\else\bibliographystyle{radiology}\fi
+\bibliography{references,generated/clean_keys,generated/pending}
+
+\end{document}
